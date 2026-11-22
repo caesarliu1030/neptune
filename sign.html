@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>課後簽名確認｜尼普頓馬術創藝園區</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    #sig { touch-action: none; }
+  </style>
+</head>
+<body class="bg-stone-100 text-stone-800 min-h-screen flex items-center justify-center p-4 antialiased">
+  <div class="w-full max-w-3xl bg-white rounded-3xl shadow-xl border border-stone-200 p-5 sm:p-8 space-y-5">
+    <div class="text-center space-y-1">
+      <div class="w-12 h-12 rounded-full bg-amber-600 text-white flex items-center justify-center font-bold text-xl mx-auto">N</div>
+      <h1 class="text-lg font-black text-stone-900">尼普頓馬術創藝園區</h1>
+      <p class="text-xs text-stone-500">課後簽名確認</p>
+    </div>
+
+    <!-- 載入中 -->
+    <div id="state-loading" class="text-center text-sm text-stone-500 py-8">載入中…</div>
+
+    <!-- 錯誤 / 已完成 -->
+    <div id="state-error" class="hidden text-center space-y-2 py-6">
+      <div id="err-icon" class="text-4xl">⚠️</div>
+      <p id="err-msg" class="text-sm font-bold text-stone-700"></p>
+      <p class="text-xs text-stone-400">如有疑問，請聯絡園區：0983 666 676</p>
+    </div>
+
+    <!-- 簽名表單 -->
+    <div id="state-form" class="hidden space-y-4">
+      <div class="bg-stone-50 border rounded-xl p-4 text-base space-y-1">
+        <div><span class="text-stone-400">學員：</span><b id="i-member"></b></div>
+        <div><span class="text-stone-400">課堂：</span><span id="i-lesson"></span></div>
+        <div><span class="text-stone-400">項目：</span><span id="i-course"></span></div>
+        <div><span class="text-stone-400">教練：</span><span id="i-coach"></span></div>
+      </div>
+
+      <div>
+        <div class="mb-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-base font-bold text-amber-800">提醒：請簽名確認，並核對本日日期：<span id="i-today-date"></span></div>
+        <label class="block text-base font-bold text-stone-700 mb-2">請於下方框內簽名，確認已完成上課</label>
+        <canvas id="sig" width="1400" height="640" class="w-full border-2 border-dashed border-stone-300 rounded-xl bg-white" style="height:min(55vh,440px)"></canvas>
+        <div class="flex justify-between text-sm text-stone-400 mt-2">
+          <span id="i-expire"></span>
+          <button type="button" id="btn-clear" class="underline">清除重簽</button>
+        </div>
+      </div>
+
+      <div id="submit-err" class="hidden text-xs text-red-600 font-bold bg-red-50 border border-red-200 rounded-lg p-2"></div>
+
+      <button id="btn-submit" class="w-full bg-stone-900 hover:bg-amber-700 text-white font-bold py-5 rounded-xl shadow transition text-lg disabled:opacity-50">
+        確認送出簽名
+      </button>
+    </div>
+
+    <!-- 成功 -->
+    <div id="state-done" class="hidden text-center space-y-2 py-6">
+      <div class="text-5xl">✅</div>
+      <p class="text-base font-black text-emerald-700">簽名完成，謝謝您！</p>
+      <p class="text-xs text-stone-500">您可以關閉此頁面。</p>
+    </div>
+  </div>
+
+  <script>
+    // Edge Function 位置（專案網址是公開資訊；此頁不使用任何金鑰）
+    const FN_URL = 'https://imjuvuxotgsioplcbygc.supabase.co/functions/v1/sign-lesson';
+    const TOKEN = (new URLSearchParams(location.search).get('t') || '').trim();
+
+    // 避免 token 留在瀏覽器網址列歷史與被分享 / 被 Referer 帶出
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+
+    const $ = id => document.getElementById(id);
+    const show = id => { ['state-loading', 'state-error', 'state-form', 'state-done'].forEach(s => $(s).classList.toggle('hidden', s !== id)); };
+    const fail = (msg, icon) => { $('err-msg').textContent = msg; $('err-icon').textContent = icon || '⚠️'; show('state-error'); };
+
+    async function call(payload) {
+      const res = await fetch(FN_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token: TOKEN, ...payload })
+      });
+      let data = {};
+      try { data = await res.json(); } catch (e) {}
+      return { ok: res.ok, status: res.status, data };
+    }
+
+    // ---- 簽名板 ----
+    const cv = $('sig'), ctx = cv.getContext('2d');
+    let dirty = false;
+    // ---- 時間浮水印：以伺服器時間（台灣時區）燒進簽名圖檔 ----
+    let serverOffsetMs = 0, serverTimeOk = false, lesson = null;
+    function stampNow() {
+      const t = new Date(Date.now() + serverOffsetMs).toLocaleString('sv-SE', { timeZone: 'Asia/Taipei' });
+      return t + (serverTimeOk ? '' : '（裝置時間）');
+    }
+    function composeStamped() {
+      const W = cv.width, H = cv.height, band = Math.max(80, Math.round(H * 0.15)), MAXW = 720;
+      const out = document.createElement('canvas'); out.width = W; out.height = H + band;
+      const c = out.getContext('2d'), FONT = '"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif', stamp = stampNow();
+      c.fillStyle = '#fff'; c.fillRect(0, 0, W, H + band);
+      c.drawImage(cv, 0, 0);
+      c.save(); c.globalAlpha = 0.10; c.fillStyle = '#292524'; c.font = 'bold 34px ' + FONT; c.textBaseline = 'middle';
+      c.translate(W / 2, H / 2); c.rotate(-0.32);
+      const mark = '尼普頓馬術 補簽 ' + stamp, stepY = 170;
+      for (let y = -H; y <= H; y += stepY) for (let x = -W; x <= W; x += 760) c.fillText(mark, x + (Math.round(y / stepY) % 2 ? 380 : 0), y);
+      c.restore();
+      c.fillStyle = '#f5f5f4'; c.fillRect(0, H, W, band);
+      c.fillStyle = '#a8a29e'; c.fillRect(0, H, W, 2);
+      c.fillStyle = '#1c1917'; c.textBaseline = 'middle'; c.font = 'bold 34px ' + FONT;
+      c.fillText('簽名時間：' + stamp + '（台灣時間）', 24, H + band * 0.32, W - 48);
+      c.font = '30px ' + FONT; c.fillStyle = '#44403c';
+      const L = lesson || {};
+      c.fillText(`${L.member_name || ''}｜課堂 ${L.date || ''} ${L.slot || ''}｜${L.course || ''}`, 24, H + band * 0.72, W - 48);
+      const sc = document.createElement('canvas'); sc.width = MAXW; sc.height = Math.round((H + band) * MAXW / W);   // 縮小以減少檔案大小
+      const g = sc.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(out, 0, 0, sc.width, sc.height);
+      return sc;
+    }
+    function resetPad() {
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#111';
+      dirty = false;
+    }
+    (function initPad() {
+      let drawing = false;
+      const pos = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * cv.width / r.width, y: (e.clientY - r.top) * cv.height / r.height }; };
+      cv.addEventListener('pointerdown', e => { drawing = true; cv.setPointerCapture(e.pointerId); const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + 0.1, p.y); ctx.stroke(); dirty = true; e.preventDefault(); });
+      cv.addEventListener('pointermove', e => { if (!drawing) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); });
+      ['pointerup', 'pointercancel'].forEach(ev => cv.addEventListener(ev, () => { drawing = false; }));
+      $('btn-clear').onclick = resetPad;
+      resetPad();
+    })();
+
+    $('btn-submit').onclick = async () => {
+      const err = $('submit-err'); err.classList.add('hidden');
+      if (!dirty) { err.textContent = '請先在框內簽名。'; err.classList.remove('hidden'); return; }
+      const btn = $('btn-submit'); btn.disabled = true; btn.textContent = '送出中…';
+      try {
+        const r = await call({ action: 'submit', signature: composeStamped().toDataURL('image/png') });
+        if (r.ok && r.data.ok) { show('state-done'); return; }
+        if (r.status === 410 || r.status === 404) { fail(r.data.error || '連結已失效', '🔒'); return; }
+        err.textContent = r.data.error || '送出失敗，請稍後再試。'; err.classList.remove('hidden');
+      } catch (e) {
+        err.textContent = '網路連線異常，請稍後再試。'; err.classList.remove('hidden');
+      }
+      btn.disabled = false; btn.textContent = '確認送出簽名';
+    };
+
+    // ---- 初始化：驗證連結並載入課堂資訊 ----
+    (async function init() {
+      if (!/^[0-9a-f]{48}$/.test(TOKEN)) { fail('連結無效或已毀損，請聯絡園區重新取得。', '🔒'); return; }
+      try {
+        const t0 = Date.now();
+        const r = await call({ action: 'info' });
+        const t1 = Date.now();
+        if (!r.ok) { fail(r.data.error || '連結無效', r.status === 410 ? '⏰' : '🔒'); return; }
+        const d = r.data; lesson = d;
+        if (d.server_now && !isNaN(new Date(d.server_now))) { serverOffsetMs = new Date(d.server_now).getTime() - (t0 + t1) / 2; serverTimeOk = true; }
+        $('i-today-date').textContent = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Taipei' });
+        $('i-member').textContent = d.member_name;
+        $('i-lesson').textContent = `${d.date} ${d.slot}`;
+        $('i-course').textContent = d.course;
+        $('i-coach').textContent = d.coach || '-';
+        $('i-expire').textContent = '連結有效至 ' + new Date(d.expires_at).toLocaleString('zh-TW', { hour12: false, dateStyle: 'short', timeStyle: 'short' });
+        show('state-form');
+      } catch (e) {
+        fail('網路連線異常，請稍後重新整理。');
+      }
+    })();
+  </script>
+</body>
+</html>
