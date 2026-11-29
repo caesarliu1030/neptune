@@ -1,7 +1,517 @@
 <!DOCTYPE html>
-<html lang="zh-TW" class="w-full overflow-x-hidden">
-<head>
-  <meta charset="UTF-8">
+<html lang="zh-TW" class="w-full overflow-x-hidden"><head>
+  <meta charset="UTF-8"><style id="qw-theme">:root {
+  --contextual-navbar-foreground-color: #000000 !important;
+  --connection-foreground-color: #FFFFFF !important;
+  --automation-foreground-color: #FFFFFF !important;
+  --global-navbar-background-color: #F3F3F7 !important;
+  --accent-foreground-color: #FFFFFF !important;
+  --primary-foreground-color: #000000 !important;
+  --measure-foreground-color: #CB7600 !important;
+  --dimension-foreground-color: #1B84BF !important;
+  --warning-background-color: #FF9800 !important;
+  --warning-foreground-color: #000000 !important;
+  --success-background-color: #27700E !important;
+  --info-foreground-color: #FFFFFF !important;
+  --secondary-foreground-color: #000000 !important;
+  --info-background-color: #2196F3 !important;
+  --measure-background-color: #FFF8EF !important;
+  --contextual-navbar-background-color: #FFFFFF !important;
+  --accent-background-color: #4200DB !important;
+  --visualization-background-color: #6842FF !important;
+  --connection-background-color: #FF4B14 !important;
+  --secondary-background-color: #F9F9FB !important;
+  --danger-background-color: #C82745 !important;
+  --automation-background-color: #D600BA !important;
+  --success-foreground-color: #FFFFFF !important;
+  --danger-foreground-color: #FFFFFF !important;
+  --dimension-background-color: #EEF8FF !important;
+  --insight-foreground-color: #FFFFFF !important;
+  --primary-background-color: #FFFFFF !important;
+  --insight-background-color: #78008A !important;
+  --visualization-foreground-color: #FFFFFF !important;
+  --global-navbar-foreground-color: #5A5A5B !important;
+  --chat-column-base: 720px !important;
+  --chat-column-max: clamp(888px, 50vw, 1200px) !important;
+  --color-bg: #faf9fc !important;
+  --color-navbar-bg: #f9f9fb !important;
+  --color-navbar-fg: #131920 !important;
+  --color-navbar-divider: rgba(0, 0, 0, .12) !important;
+  --color-leftnav-bg: #ffffff !important;
+  --color-bg-chat-view: #f9f9fb !important;
+  --color-bg-secondary: #ffffff !important;
+  --color-bg-tertiary: #f9fafb !important;
+  --color-bg-hover: #f3f4f6 !important;
+  --color-surface: #f9fafb !important;
+  --color-surface-hover: #f3f4f6 !important;
+  --color-surface-active: #e5e7eb !important;
+  --color-border: rgba(0, 0, 0, .12) !important;
+  --color-border-light: rgba(0, 0, 0, .06) !important;
+  --color-border-strong: #d1d5db !important;
+  --background-toggle-off-default: rgba(255, 255, 255, 0) !important;
+  --color-primary: #4200db !important;
+  --color-primary-dark: #35009e !important;
+  --color-primary-light: #8575ff !important;
+  --color-primary-bg: #e8e6ff !important;
+  --color-primary-hover-border: #35009e !important;
+  --color-nav-icon-active: #4200db !important;
+  --color-nav-hover-border: #4200db !important;
+  --color-primary-alpha-3: color-mix(in srgb, #4200db 3%, transparent) !important;
+  --color-primary-alpha-5: color-mix(in srgb, #4200db 5%, transparent) !important;
+  --color-primary-alpha-8: color-mix(in srgb, #4200db 8%, transparent) !important;
+  --color-primary-alpha-12: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-alpha-15: color-mix(in srgb, #4200db 15%, transparent) !important;
+  --color-primary-alpha-20: color-mix(in srgb, #4200db 20%, transparent) !important;
+  --color-primary-alpha-25: color-mix(in srgb, #4200db 25%, transparent) !important;
+  --color-primary-alpha-30: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-primary-alpha-40: color-mix(in srgb, #4200db 40%, transparent) !important;
+  --color-primary-alpha-50: color-mix(in srgb, #4200db 50%, transparent) !important;
+  --color-primary-alpha-60: color-mix(in srgb, #4200db 60%, transparent) !important;
+  --color-primary-subtle: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-border: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-focus-ring: #4200db !important;
+  --color-sidebar-hover: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-sidebar-hover-solid: color-mix(in srgb, #4200db 12%, #faf9fc) !important;
+  --block-selection-outline-offset: 2px !important;
+  --color-accent: #4200db !important;
+  --color-accent-foreground: #4200db !important;
+  --color-accent-dark: #35009e !important;
+  --color-accent-light: #e8e6ff !important;
+  --color-accent-inverse: #ffffff !important;
+  --color-link: #4200db !important;
+  --color-brand-ai-gradient-start: #6842ff !important;
+  --color-brand-ai-gradient-mid: #d600ba !important;
+  --color-brand-ai-gradient-end: #ff4b14 !important;
+  --color-brand-kiro: #9147ff !important;
+  --color-primary-gradient-end: #e8e6ff !important;
+  --color-primary-bg-solid: #e8e6ff !important;
+  --color-user-bubble: #F3F3F7 !important;
+  --color-user-bubble-text: #131920 !important;
+  --color-text: #131920 !important;
+  --color-text-secondary: #5e5e5e !important;
+  --color-text-tertiary: #656871 !important;
+  --color-text-muted: #656871 !important;
+  --color-text-on-primary: #ffffff !important;
+  --color-success: #00802f !important;
+  --color-success-dark: #00471e !important;
+  --color-success-light: #d9ffd6 !important;
+  --color-success-hover: #005c26 !important;
+  --color-success-bg: #e6f5eb !important;
+  --color-success-border: #b3d9bf !important;
+  --color-success-foreground: #00802f !important;
+  --color-success-dark-foreground: #00471e !important;
+  --color-success-text: #00471e !important;
+  --color-error: #db0000 !important;
+  --color-error-dark: #700000 !important;
+  --color-error-light: #ffe0e0 !important;
+  --color-error-hover: #ffe0e0 !important;
+  --color-error-bg: #fceaea !important;
+  --color-error-border: #f2cccc !important;
+  --color-error-active-border: #db0000 !important;
+  --color-error-foreground: #db0000 !important;
+  --color-error-dark-foreground: #700000 !important;
+  --color-error-inverse: #ffffff !important;
+  --color-error-text: #700000 !important;
+  --color-warning: #f2b100 !important;
+  --color-warning-dark: #573a00 !important;
+  --color-warning-light: #fffbbd !important;
+  --color-warning-hover: #db9200 !important;
+  --color-warning-bg: #fef7e6 !important;
+  --color-warning-border: #f9dfa3 !important;
+  --color-warning-foreground: #f2b100 !important;
+  --color-warning-dark-foreground: #573a00 !important;
+  --color-warning-inverse: #573a00 !important;
+  --color-surface-warning: #fffbbd !important;
+  --color-text-warning: #573a00 !important;
+  --color-info: #006ce0 !important;
+  --color-info-dark: #002a66 !important;
+  --color-info-light: #d1f1ff !important;
+  --color-info-hover: #003b8f !important;
+  --color-info-bg: #ebf3fc !important;
+  --color-info-border: #b3d1f0 !important;
+  --color-info-foreground: #006ce0 !important;
+  --color-info-dark-foreground: #002a66 !important;
+  --color-info-inverse: #ffffff !important;
+  --color-overlay: rgba(0, 0, 0, .5) !important;
+  --color-shadow: rgba(0, 0, 0, .08) !important;
+  --color-hover: rgba(0, 0, 0, .05) !important;
+  --color-tooltip-bg: rgba(0, 0, 0, .85) !important;
+  --color-tooltip-text: #ffffff !important;
+  --color-voice-purple: #8575ff !important;
+  --color-voice-purple-dark: #4200db !important;
+  --color-voice-purple-light: #8575ff !important;
+  --color-voice-red: #db0000 !important;
+  --color-voice-red-dark: #700000 !important;
+  --color-voice-amber: #f2b100 !important;
+  --color-voice-purple-glow: rgba(66, 0, 219, .4) !important;
+  --color-voice-red-glow: rgba(219, 0, 0, .4) !important;
+  --font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  --font-mono: "SF Mono", "Monaco", "Menlo", "Consolas", monospace !important;
+  --text-2xs: .5625rem !important;
+  --text-xs: .625rem !important;
+  --text-sm: .6875rem !important;
+  --text-base: .75rem !important;
+  --text-md: .8125rem !important;
+  --text-lg: .875rem !important;
+  --text-xl: 1rem !important;
+  --text-2xl: 1.125rem !important;
+  --text-3xl: 1.25rem !important;
+  --text-4xl: 1.5rem !important;
+  --text-5xl: 2rem !important;
+  --spacing-1: calc(.25rem * 1) !important;
+  --spacing-1-5: calc(.25rem * 1.5) !important;
+  --spacing-2: calc(.25rem * 2) !important;
+  --spacing-3: calc(.25rem * 3) !important;
+  --spacing-4: calc(.25rem * 4) !important;
+  --spacing-5: calc(.25rem * 5) !important;
+  --spacing-6: calc(.25rem * 6) !important;
+  --spacing-7: calc(.25rem * 7) !important;
+  --spacing-8: calc(.25rem * 8) !important;
+  --spacing-9: calc(.25rem * 9) !important;
+  --spacing-10: calc(.25rem * 10) !important;
+  --border-radius-rounded-lg: 8px !important;
+  --radius-sm: 6px !important;
+  --radius-md: 10px !important;
+  --radius-card: 12px !important;
+  --radius-lg: 16px !important;
+  --radius-pill: 8px !important;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .05) !important;
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, .08) !important;
+  --shadow-lg: 0 4px 16px 4px rgba(0, 0, 0, .16), 0 2px 6px 1px rgba(0, 0, 0, .16) !important;
+  --color-success-bg-solid: #d9ffd6 !important;
+  --color-error-bg-solid: #ffe0e0 !important;
+  --color-error-border-solid: #ffe0e0 !important;
+  --color-warning-bg-solid: #fffbbd !important;
+  --color-warning-text: #573a00 !important;
+  --color-info-bg-solid: #d1f1ff !important;
+  --color-info-bg-solid-alt: #d1f1ff !important;
+  --color-info-text: #002a66 !important;
+  --color-info-text-alt: #002a66 !important;
+  --color-emerald: #10b981 !important;
+  --color-teal: #4ecdc4 !important;
+  --color-code-bg: #F3F3F7 !important;
+  --color-code-header-bg: #f1f3f5 !important;
+  --color-code-text: #24292e !important;
+  --color-code-border: #e1e4e8 !important;
+  --color-code-muted: #6a737d !important;
+  --color-inline-code-bg: #F3F3F7 !important;
+  --color-inline-code-text: #24292e !important;
+  --color-inline-code-border: #e1e4e8 !important;
+  --color-scrollbar-thumb: #d1d5db !important;
+  --color-scrollbar-track: transparent !important;
+  --qs-data-cat-01: #4338CA !important;
+  --qs-data-cat-02: #D97706 !important;
+  --qs-data-cat-03: #0891B2 !important;
+  --qs-data-cat-04: #8B5CF6 !important;
+  --qs-data-cat-05: #15803D !important;
+  --qs-data-cat-06: #0C4A6E !important;
+  --qs-data-cat-07: #D946EF !important;
+  --qs-data-cat-08: #65A30D !important;
+  --qs-data-cat-09: #1D4ED8 !important;
+  --qs-data-cat-10: #831843 !important;
+  --qs-data-cat-11: #C2410C !important;
+  --qs-data-cat-12: #115E59 !important;
+  --qs-data-cat-other: #737373 !important;
+  --qs-content: #fff !important;
+  --qs-main: #f9f9fb !important;
+  --qs-primary-foreground: #131920 !important;
+  --qs-secondary-foreground: #656871 !important;
+  --qs-tertiary-foreground: #656871 !important;
+  --qs-placeholder-foreground: #656871 !important;
+  --qs-divider: #dedee3 !important;
+  --qs-default-border: #8c8c94 !important;
+  --qs-neutral-soft: #b4b4bb !important;
+  --qs-neutral-gray-50: #f9fafb !important;
+  --qs-tertiary-background: #f9fafb !important;
+  --qs-action-hover: #f3f3f7 !important;
+  --qs-primary-default: #4200db !important;
+  --qs-primary-dark: #35009e !important;
+  --qs-primary-medium: #8575ff !important;
+  --qs-primary-light: #e8e6ff !important;
+  --qs-primary-inverse: #fff !important;
+  --qs-success-default: #00802f !important;
+  --qs-success-dark: #00471e !important;
+  --qs-success-light: #d9ffd6 !important;
+  --qs-error-default: #db0000 !important;
+  --qs-error-dark: #700000 !important;
+  --qs-warning-default: #f2b100 !important;
+  --qs-warning-dark: #573a00 !important;
+  --qs-warning-light: #fffbbd !important;
+  --qs-info-default: #006ce0 !important;
+  --qs-info-dark: #002a66 !important;
+  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --safe-top: 0px !important;
+  --safe-bottom: 0px !important;
+  --safe-left: 0px !important;
+  --safe-right: 0px !important;
+  --qs-action-active: #e8e6ff !important;
+  --qs-action-active-hover: #b2a8ff !important;
+  --qs-action-disabled: #f3f3f7 !important;
+  --qs-active-border: #4200db !important;
+  --qs-application-navbar: #4200db !important;
+  --qs-application-navbar-dark: #35009e !important;
+  --qs-application-navbar-foreground: #fff !important;
+  --qs-application-navbar-light: #e8e6ff !important;
+  --qs-automation-dark: #660052 !important;
+  --qs-automation-default: #d600ba !important;
+  --qs-automation-light: #ffe0fb !important;
+  --qs-automation-medium: #b3008f !important;
+  --qs-automation-soft: #ff94f1 !important;
+  --qs-avatar-blue-bg: #d1f1ff !important;
+  --qs-avatar-blue-fg: #002a66 !important;
+  --qs-avatar-fuchsia-bg: #fce6ff !important;
+  --qs-avatar-fuchsia-fg: #590066 !important;
+  --qs-avatar-green-bg: #d9ffd6 !important;
+  --qs-avatar-green-fg: #00471e !important;
+  --qs-avatar-neutral-bg: #dedee3 !important;
+  --qs-avatar-neutral-fg: #131920 !important;
+  --qs-avatar-orange-bg: #ffe0d6 !important;
+  --qs-avatar-orange-fg: #661800 !important;
+  --qs-avatar-pink-bg: #ffe0fb !important;
+  --qs-avatar-pink-fg: #660052 !important;
+  --qs-avatar-primary-bg: #e8e6ff !important;
+  --qs-avatar-primary-fg: #35009e !important;
+  --qs-avatar-red-bg: #ffe0e0 !important;
+  --qs-avatar-red-fg: #700000 !important;
+  --qs-avatar-violet-bg: #f2e5ff !important;
+  --qs-avatar-violet-fg: #45008a !important;
+  --qs-avatar-yellow-bg: #fffbbd !important;
+  --qs-avatar-yellow-fg: #573a00 !important;
+  --qs-blue-100: #e2ebff !important;
+  --qs-blue-1000: #060d27 !important;
+  --qs-blue-200: #c2d5ff !important;
+  --qs-blue-300: #9fbdff !important;
+  --qs-blue-400: #7ea0fc !important;
+  --qs-blue-50: #fafbff !important;
+  --qs-blue-500: #517df6 !important;
+  --qs-blue-600: #2d5fe8 !important;
+  --qs-blue-700: #1d3cb9 !important;
+  --qs-blue-800: #162c85 !important;
+  --qs-blue-900: #102165 !important;
+  --qs-blue-950: #0b1746 !important;
+  --qs-brand: #fff !important;
+  --qs-brand-foreground: #131920 !important;
+  --qs-brand-navbar: #131920 !important;
+  --qs-brand-navbar-dark: #000 !important;
+  --qs-brand-navbar-foreground: #fff !important;
+  --qs-brand-navbar-light: #dedee3 !important;
+  --qs-coachmark: #006ce0 !important;
+  --qs-connection-dark: #661800 !important;
+  --qs-connection-default: #db3300 !important;
+  --qs-connection-light: #ffe0d6 !important;
+  --qs-connection-soft: #ff997a !important;
+  --qs-content-inverse: #333843 !important;
+  --qs-content-inverse-active: #131920 !important;
+  --qs-contrast-foreground: #131920 !important;
+  --qs-control-selected-bg: #4200db !important;
+  --qs-control-selected-hover-bg: #35009e !important;
+  --qs-darkpurple1-100: #eee1ef !important;
+  --qs-darkpurple1-1000: #130b14 !important;
+  --qs-darkpurple1-200: #dcc0dd !important;
+  --qs-darkpurple1-300: #c99ecc !important;
+  --qs-darkpurple1-400: #b57ab8 !important;
+  --qs-darkpurple1-50: #f8f2f8 !important;
+  --qs-darkpurple1-500: #97529b !important;
+  --qs-darkpurple1-600: #754078 !important;
+  --qs-darkpurple1-700: #542e57 !important;
+  --qs-darkpurple1-800: #472749 !important;
+  --qs-darkpurple1-900: #341c35 !important;
+  --qs-darkpurple1-950: #241325 !important;
+  --qs-darkpurple2-100: #f1e3fc !important;
+  --qs-darkpurple2-1000: #1b042f !important;
+  --qs-darkpurple2-200: #e7d0fb !important;
+  --qs-darkpurple2-300: #d6b0f8 !important;
+  --qs-darkpurple2-400: #be81f3 !important;
+  --qs-darkpurple2-50: #f8f1fe !important;
+  --qs-darkpurple2-500: #a652ef !important;
+  --qs-darkpurple2-600: #8e24eb !important;
+  --qs-darkpurple2-700: #7413c9 !important;
+  --qs-darkpurple2-800: #580e98 !important;
+  --qs-darkpurple2-900: #36095d !important;
+  --qs-darkpurple2-950: #260642 !important;
+  --qs-data-categorical-01: #4338ca !important;
+  --qs-data-categorical-02: #d97706 !important;
+  --qs-data-categorical-03: #0891b2 !important;
+  --qs-data-categorical-04: #8b5cf6 !important;
+  --qs-data-categorical-05: #15803d !important;
+  --qs-data-categorical-06: #0c4a6e !important;
+  --qs-data-categorical-07: #d946ef !important;
+  --qs-data-categorical-08: #65a30d !important;
+  --qs-data-categorical-09: #1d4ed8 !important;
+  --qs-data-categorical-10: #831843 !important;
+  --qs-data-categorical-11: #c2410c !important;
+  --qs-data-categorical-12: #115e59 !important;
+  --qs-data-categorical-other: #737373 !important;
+  --qs-data-divergent-negative: #ea580c !important;
+  --qs-data-divergent-positive: #4f46e5 !important;
+  --qs-data-divergent-red-green-negative: #dc2626 !important;
+  --qs-data-divergent-red-green-positive: #16a34a !important;
+  --qs-data-missing: #d4d4d4 !important;
+  --qs-data-sentiment-neutral: #737373 !important;
+  --qs-data-sentiment-warning: #9e6900 !important;
+  --qs-data-sequential-duochromatic-high: #1e1b4b !important;
+  --qs-data-sequential-duochromatic-low: #8b5cf6 !important;
+  --qs-data-sequential-monochromatic-high: #4f46e5 !important;
+  --qs-default-badge: #b4b4bb !important;
+  --qs-default-badge-dot: #656871 !important;
+  --qs-dimension: #4200db !important;
+  --qs-dimension-experimental: #4200db !important;
+  --qs-dimension-experimental-foreground: #4200db !important;
+  --qs-dimension-foreground: #fff !important;
+  --qs-disabled: #8c8c94 !important;
+  --qs-disabled-border: #dedee3 !important;
+  --qs-disabled-foreground: #b4b4bb !important;
+  --qs-divider-light: #f3f3f7 !important;
+  --qs-error-active-border: #db0000 !important;
+  --qs-error-border: #ffe0e0 !important;
+  --qs-error-foreground: #db0000 !important;
+  --qs-error-inverse: #fff !important;
+  --qs-error-light: #ffe0e0 !important;
+  --qs-error-medium: #900 !important;
+  --qs-error-soft: #ff9e9e !important;
+  --qs-focus-offset: 1px !important;
+  --qs-font-base-letter-spacing: .15px !important;
+  --qs-font-display: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-font-family: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-gradient-automation-light-stop: #ffe0fb !important;
+  --qs-gradient-automation-medium-stop: #b3008f !important;
+  --qs-gradient-automation-stop: #d600ba !important;
+  --qs-gradient-connection-light-stop: #ffe0d6 !important;
+  --qs-gradient-connection-stop: #db3300 !important;
+  --qs-gradient-insight-light-stop: #fce6ff !important;
+  --qs-gradient-insight-stop: #a000b8 !important;
+  --qs-gradient-visualization-light-stop: #f2e5ff !important;
+  --qs-gradient-visualization-stop: #7300e5 !important;
+  --qs-green-100: #ccffd8 !important;
+  --qs-green-1000: #001409 !important;
+  --qs-green-200: #a9efba !important;
+  --qs-green-300: #84d39a !important;
+  --qs-green-400: #71c68c !important;
+  --qs-green-50: #f0fff3 !important;
+  --qs-green-500: #5bbe7a !important;
+  --qs-green-600: #3c955a !important;
+  --qs-green-700: #227340 !important;
+  --qs-green-800: #00441f !important;
+  --qs-green-900: #003317 !important;
+  --qs-green-950: #002410 !important;
+  --qs-grid-gap: 16px !important;
+  --qs-grid-gap-xl: 24px !important;
+  --qs-hero-banner-button-hover: color-mix(in srgb, #fff, transparent 60%) !important;
+  --qs-hover-border: #333843 !important;
+  --qs-info-inverse: #fff !important;
+  --qs-info-light: #d1f1ff !important;
+  --qs-info-medium: #003b8f !important;
+  --qs-info-soft: #75cfff !important;
+  --qs-insight-dark: #590066 !important;
+  --qs-insight-default: #a000b8 !important;
+  --qs-insight-light: #fce6ff !important;
+  --qs-insight-soft: #f299ff !important;
+  --qs-main-foreground: #131920 !important;
+  --qs-main-secondary-foreground: #656871 !important;
+  --qs-measure: #00802f !important;
+  --qs-measure-experimental: #f2b100 !important;
+  --qs-measure-experimental-foreground: #f2b100 !important;
+  --qs-measure-foreground: #fff !important;
+  --qs-neutral-0: #fff !important;
+  --qs-neutral-100: #f5f3ef !important;
+  --qs-neutral-1000: #0b0a0a !important;
+  --qs-neutral-200: #ece9e4 !important;
+  --qs-neutral-300: #e2dfda !important;
+  --qs-neutral-400: #cdc9c1 !important;
+  --qs-neutral-50: #faf9f7 !important;
+  --qs-neutral-500: #adaaa3 !important;
+  --qs-neutral-600: #94918b !important;
+  --qs-neutral-700: #7d7a73 !important;
+  --qs-neutral-800: #5e5b56 !important;
+  --qs-neutral-900: #302f2c !important;
+  --qs-neutral-950: #151310 !important;
+  --qs-neutral-black: #000 !important;
+  --qs-neutral-dark: #333843 !important;
+  --qs-neutral-deep: #656871 !important;
+  --qs-neutral-default: #dedee3 !important;
+  --qs-neutral-light: #f3f3f7 !important;
+  --qs-neutral-lightest: #f9f9fb !important;
+  --qs-neutral-medium: #8c8c94 !important;
+  --qs-neutral-strong: #131920 !important;
+  --qs-neutral-white: #fff !important;
+  --qs-overlay: color-mix(in srgb, #131920, transparent 50%) !important;
+  --qs-popover-border: transparent !important;
+  --qs-primary-inverse-foreground: #fff !important;
+  --qs-primary-soft: #b2a8ff !important;
+  --qs-progress-active: #4200db !important;
+  --qs-red-100: #ffe4e1 !important;
+  --qs-red-1000: #240004 !important;
+  --qs-red-200: #ffc7c2 !important;
+  --qs-red-300: #ffa099 !important;
+  --qs-red-400: #eb6560 !important;
+  --qs-red-50: #fff6f5 !important;
+  --qs-red-500: #c33c38 !important;
+  --qs-red-600: #aa2b2b !important;
+  --qs-red-700: #8a0f0f !important;
+  --qs-red-800: #6e000d !important;
+  --qs-red-900: #57000a !important;
+  --qs-red-950: #3d0007 !important;
+  --qs-secondary: #dedee3 !important;
+  --qs-secondary-dark: #b4b4bb !important;
+  --qs-secondary-light: #f3f3f7 !important;
+  --qs-shadow: #00000029 !important;
+  --qs-shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --qs-shadow-md: 0 0 2px 0 #00000029, 0 2px 8px 1px #00000029 !important;
+  --qs-shadow-pin-left: inset -4px 0 4px -4px #00000029 !important;
+  --qs-shadow-pin-right: inset 4px 0 4px -4px #00000029 !important;
+  --qs-shadow-sm: 0 0 2px 0 #00000029, 0 0 4px 0 #00000029 !important;
+  --qs-shadow-xl: 0 4px 8px 2px #00000029, 0 6px 20px 4px #00000029 !important;
+  --qs-spice: #ff9800 !important;
+  --qs-success-inverse: #fff !important;
+  --qs-success-medium: #005c26 !important;
+  --qs-success-soft: #aeffa8 !important;
+  --qs-tag-default: #dedee3 !important;
+  --qs-tag-soft-border: #b4b4bb !important;
+  --qs-toggle-tile-lg: calc(.25rem * 15) !important;
+  --qs-toggle-tile-md: calc(.25rem * 12) !important;
+  --qs-toggle-tile-sm: calc(.25rem * 8) !important;
+  --qs-transparent: transparent !important;
+  --qs-visualization-dark: #45008a !important;
+  --qs-visualization-default: #7300e5 !important;
+  --qs-visualization-light: #f2e5ff !important;
+  --qs-visualization-soft: #d4a8ff !important;
+  --qs-warning-experimental: #f2b100 !important;
+  --qs-warning-experimental-light: #fffbbd !important;
+  --qs-warning-experimental-light-foreground: #fffbbd !important;
+  --qs-warning-inverse: #573a00 !important;
+  --qs-warning-medium: #db9200 !important;
+  --qs-warning-soft: #ffed4d !important;
+  --qs-width-modal-lg: 1136px !important;
+  --qs-width-modal-md: 600px !important;
+  --qs-width-modal-sm: 384px !important;
+  --qs-yellow-100: #fff5cf !important;
+  --qs-yellow-1000: #1f1100 !important;
+  --qs-yellow-200: #ffe79e !important;
+  --qs-yellow-300: #fbd86f !important;
+  --qs-yellow-400: #facb3d !important;
+  --qs-yellow-50: #fffcf0 !important;
+  --qs-yellow-500: #e2ac36 !important;
+  --qs-yellow-600: #ca8d2b !important;
+  --qs-yellow-700: #9d672f !important;
+  --qs-yellow-800: #7a4c19 !important;
+  --qs-yellow-900: #522e00 !important;
+  --qs-yellow-950: #381f00 !important;
+  --qs-duration-reorder: .125s !important;
+  --qs-ease-reorder: ease-in-out !important;
+  --z-subtask-modal: 10000 !important;
+  --z-above-subtask-modal: 10001 !important;
+  --react-pdf-text-layer: 1 !important;
+  --highlight-bg-color: rgba(180, 0, 170, 1) !important;
+  --highlight-selected-bg-color: rgba(0, 100, 0, 1) !important;
+  --react-pdf-annotation-layer: 1 !important;
+  --annotation-unfocused-field-background: url("data:image/svg+xml;charset=UTF-8,<svg width='1px' height='1px' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' style='fill:rgba(0, 54, 255, 0.13);'/></svg>") !important;
+  --input-focus-border-color: Highlight !important;
+  --input-focus-outline: 1px solid Canvas !important;
+  --input-unfocused-border-color: transparent !important;
+  --input-disabled-border-color: transparent !important;
+  --input-hover-border-color: black !important;
+  --link-outline: none !important;
+}</style>
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>尼普頓馬術創藝園區 Neptune Equestrian</title>
@@ -9,7 +519,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- FontAwesome 圖示庫 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <style>
+  <style nonce="LTbw03MihzEJPGhhv7vk/A==">
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
     .gold-grad { background: linear-gradient(135deg, #1e3a2f 0%, #11241c 100%); }
     .timetable-cell { min-width: 120px; height: 75px; }
@@ -51,7 +561,7 @@
           <label class="block text-xs font-bold text-stone-700 mb-1">使用者帳號 (Username)</label>
           <div class="relative">
             <i class="fa-solid fa-user absolute left-3 top-3 text-stone-400 text-sm"></i>
-            <input type="text" id="auth-username" required autocomplete="username" maxlength="64" placeholder="請輸入登入帳號" class="w-full border rounded-xl pl-9 pr-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+            <input type="text" id="auth-username" required="" autocomplete="username" maxlength="64" placeholder="請輸入登入帳號" class="w-full border rounded-xl pl-9 pr-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
           </div>
         </div>
 
@@ -59,7 +569,7 @@
           <label class="block text-xs font-bold text-stone-700 mb-1">登入密碼 (Password)</label>
           <div class="relative">
             <i class="fa-solid fa-lock absolute left-3 top-3 text-stone-400 text-sm"></i>
-            <input type="password" id="auth-password" required autocomplete="current-password" maxlength="128" placeholder="請輸入登入密碼" class="w-full border rounded-xl pl-9 pr-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+            <input type="password" id="auth-password" required="" autocomplete="current-password" maxlength="128" placeholder="請輸入登入密碼" class="w-full border rounded-xl pl-9 pr-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
           </div>
         </div>
 
@@ -159,11 +669,7 @@
               <div id="admin-member-picker-box" class="relative hidden mt-2 w-full max-w-xs">
                 <div class="relative w-full">
                   <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2.5 text-purple-400 text-xs"></i>
-                  <input type="text" id="admin-member-search-input" 
-                         placeholder="輸入姓名或電話搜尋代約..." 
-                         onfocus="showMemberSearchResults()" 
-                         oninput="onSearchTargetMember(this.value)"
-                         class="w-full text-xs border border-purple-300 rounded-lg pl-8 pr-2.5 py-1.5 font-bold text-stone-800 bg-purple-50/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-500">
+                  <input type="text" id="admin-member-search-input" placeholder="輸入姓名或電話搜尋代約..." onfocus="showMemberSearchResults()" oninput="onSearchTargetMember(this.value)" class="w-full text-xs border border-purple-300 rounded-lg pl-8 pr-2.5 py-1.5 font-bold text-stone-800 bg-purple-50/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-500">
                 </div>
                 <div id="admin-member-search-dropdown" class="hidden absolute top-full left-0 w-full mt-1 bg-white border border-stone-200 rounded-xl shadow-xl z-30 max-h-48 overflow-y-auto divide-y divide-stone-100 text-xs"></div>
               </div>
@@ -300,6 +806,7 @@
       <!-- 2. 教練系統介面 (COACH VIEW) -->
       <!-- ========================================== -->
       <div id="view-coach" class="hidden space-y-4 sm:space-y-6">
+        <div id="coach-pick-alert" class="hidden"></div>
         <div id="coach-horse-today" class="bg-white p-3.5 sm:p-4 rounded-xl shadow-sm border border-amber-200"></div>
         <div class="bg-white p-4 sm:p-5 rounded-xl shadow-sm border border-stone-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
           <div>
@@ -418,6 +925,7 @@
       <!-- ========================================== -->
       <div id="view-admin" class="hidden space-y-4 sm:space-y-6">
         <div id="admin-health-alert" class="hidden"></div>
+        <div id="admin-pick-alert" class="hidden"></div>
         <div id="admin-horse-today" class="bg-white p-3.5 sm:p-4 rounded-xl shadow-sm border border-amber-200"></div>
         <div class="flex flex-wrap gap-1.5 border-b border-stone-200 pb-2">
           <button onclick="switchAdminTab('pending')" id="admin-tab-pending" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-stone-600 border">⏳ 待確認課程</button>
@@ -525,7 +1033,7 @@
               <select id="member-visit-filter" onchange="filterMembersList()" class="border rounded-lg px-2 py-1.5 text-xs bg-stone-50"><option value="">狀態：全部</option><option value="進行中">進行中</option><option value="已結束">已結束</option><option value="已過期">已過期</option></select>
               <select id="member-coach-filter" onchange="filterMembersList()" class="border rounded-lg px-2 py-1.5 text-xs bg-stone-50"><option value="">教練：全部</option></select>
               <select id="member-aff-filter" onchange="filterMembersList()" class="border rounded-lg px-2 py-1.5 text-xs bg-stone-50">
-                <option value="">身分：全部</option><option value="台積電">台積電</option><option value="社區大學">社區大學</option><option value="一般客人">一般客人</option>
+                <option value="">身分：全部</option><option value="台積電">台積電</option><option value="社區大學">社區大學</option><option value="一般客人">一般客人</option><option value="晨練">晨練</option><option value="馬主">馬主</option>
               </select>
               <span id="member-bind-summary" class="text-[11px] text-stone-500"></span>
             </div>
@@ -633,11 +1141,11 @@
               <div class="flex items-center gap-2">
                 <span class="text-[11px] text-stone-400">不受下方日期區間影響；依上方「計入」狀態</span>
                 <select id="stats-chart-months" onchange="renderStatsChart()" class="border rounded-lg px-2 py-1 text-xs bg-stone-50 font-bold">
-                  <option value="6">最近 6 個月</option><option value="12" selected>最近 12 個月</option><option value="24">最近 24 個月</option>
+                  <option value="6">最近 6 個月</option><option value="12" selected="">最近 12 個月</option><option value="24">最近 24 個月</option>
                 </select>
               </div>
             </div>
-            <div class="relative" style="height:320px"><canvas id="stats-chart"></canvas></div>
+            <div class="relative" style="height: 320px;"><canvas id="stats-chart"></canvas></div>
             <div id="stats-chart-msg" class="hidden text-xs text-stone-400 text-center"></div>
             <p class="text-[10px] text-stone-400">點圖例的名稱可以隱藏／顯示該條線；滑鼠移上去或手指點圖可看當月各項數字。數值是「扣堂數」：已結課用實扣，未結課用預估。</p>
             <details class="text-xs"><summary class="cursor-pointer font-bold text-stone-600">顯示數字表</summary><div id="stats-chart-table" class="overflow-x-auto touch-scroll mt-2"></div></details>
@@ -722,6 +1230,7 @@
                     <th class="p-2.5">教練</th>
                     <th class="p-2.5">事由</th>
                     <th class="p-2.5">狀態</th>
+                    <th class="p-2.5">操作</th>
                   </tr>
                 </thead>
                 <tbody id="admin-leaves-tbody" class="divide-y divide-stone-100"></tbody>
@@ -784,6 +1293,7 @@
       <div class="w-full max-w-7xl mx-auto px-4 text-center space-y-1">
         <div>尼普頓馬術創藝園區 Neptune Equestrian | 新竹縣竹北市東海里東興路一段769巷66-1號</div>
         <div>預約專線：0983 666 676</div>
+        <div class="text-stone-500">版本：v6（編輯課程可刪除）</div>
       </div>
     </footer>
   </div>
@@ -862,9 +1372,17 @@
   </div>
 
   <div id="modal-checkin-signature" class="fixed inset-0 bg-black/60 z-[60] flex items-center justify-center p-2 sm:p-4 hidden">
-    <div class="bg-white rounded-2xl w-full max-w-4xl p-4 sm:p-6 space-y-4 shadow-2xl max-h-[96vh] overflow-y-auto"><h3 class="font-bold text-xl sm:text-2xl">會員報到簽名</h3><div id="checkin-lesson-info" class="bg-stone-50 rounded-lg border p-3 text-base sm:text-lg"></div><div class="text-red-700 bg-red-50 border border-red-200 rounded-lg p-3 text-base sm:text-xl font-bold">提醒：請會員簽名確認，並簽上本日日期：<span id="checkin-today-date"></span></div><canvas id="checkin-sign-canvas" width="1400" height="640" class="w-full border-2 border-dashed rounded-xl bg-white" style="touch-action:none;height:min(52vh,420px)"></canvas><div class="flex justify-between items-center text-base"><button onclick="clearCheckinSignature()" class="underline px-3 py-3">清除重簽</button><div class="flex gap-3"><button onclick="closeModal('modal-checkin-signature')" class="border rounded-lg px-6 py-3">取消</button><button onclick="submitCheckinSignature()" class="bg-stone-900 text-white rounded-lg px-8 py-3 font-bold">簽名並報到</button></div></div></div>
+    <div class="bg-white rounded-2xl w-full max-w-4xl p-4 sm:p-6 space-y-4 shadow-2xl max-h-[96vh] overflow-y-auto"><h3 class="font-bold text-xl sm:text-2xl">會員報到簽名</h3><div id="checkin-lesson-info" class="bg-stone-50 rounded-lg border p-3 text-base sm:text-lg"></div><div class="text-red-700 bg-red-50 border border-red-200 rounded-lg p-3 text-base sm:text-xl font-bold">提醒：請會員簽名確認，並簽上本日日期：<span id="checkin-today-date"></span></div><canvas id="checkin-sign-canvas" width="1400" height="640" class="w-full border-2 border-dashed rounded-xl bg-white" style="touch-action: none; height: min(52vh, 420px);"></canvas><div class="flex justify-between items-center text-base"><button onclick="clearCheckinSignature()" class="underline px-3 py-3">清除重簽</button><div class="flex gap-3"><button onclick="closeModal('modal-checkin-signature')" class="border rounded-lg px-6 py-3">取消</button><button onclick="submitCheckinSignature()" class="bg-stone-900 text-white rounded-lg px-8 py-3 font-bold">簽名並報到</button></div></div></div>
   </div>
 
+  <div id="modal-coach-pick-horse" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3 hidden">
+    <div class="bg-white rounded-xl w-full max-w-sm p-4 space-y-3 text-xs">
+      <div class="flex justify-between items-center border-b pb-2"><h3 class="font-bold text-sm text-stone-900">🙋 自選馬：指定本堂馬匹</h3><button onclick="closeModal('modal-coach-pick-horse')" class="text-stone-400"><i class="fa-solid fa-xmark"></i></button></div>
+      <div id="cph-info" class="font-bold text-stone-700"></div>
+      <select id="cph-horse" class="w-full border rounded p-2 font-bold"></select>
+      <div class="flex justify-end space-x-2 pt-2 border-t"><button onclick="closeModal('modal-coach-pick-horse')" class="px-3 py-1.5 border rounded text-xs">取消</button><button onclick="submitCoachPickHorse()" class="px-4 py-1.5 bg-blue-700 text-white rounded text-xs font-bold">儲存馬匹</button></div>
+    </div>
+  </div>
   <div id="modal-coach-review" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3 hidden">
     <div class="bg-white rounded-2xl w-full max-w-md p-5 space-y-3.5 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex justify-between items-center border-b pb-2">
@@ -888,7 +1406,7 @@
 
         <div>
           <label class="block font-bold text-stone-700 mb-1">學員簽名確認上課 <span class="text-amber-600 font-normal">(選填，未簽將標示「待補簽」)</span></label>
-          <canvas id="sig-canvas" width="480" height="180" class="w-full border-2 border-dashed border-stone-300 rounded bg-white" style="touch-action:none"></canvas>
+          <canvas id="sig-canvas" width="480" height="180" class="w-full border-2 border-dashed border-stone-300 rounded bg-white" style="touch-action: none;"></canvas>
           <div class="flex justify-between text-[10px] text-stone-400 mt-1"><span>現場可直接簽名；不簽也能核銷，事後可傳補簽連結給會員</span><button type="button" onclick="clearSignature()" class="underline">清除重簽</button></div>
         </div>
         <div>
@@ -918,7 +1436,7 @@
         <div id="sl-loading" class="text-center text-stone-500 py-3">產生連結中…</div>
         <div id="sl-result" class="hidden space-y-2">
           <label class="block font-bold text-stone-700">傳給會員的補簽網址</label>
-          <textarea id="sl-url" readonly rows="3" class="w-full border rounded p-2 font-mono text-[11px] bg-stone-50" onclick="this.select()"></textarea>
+          <textarea id="sl-url" readonly="" rows="3" class="w-full border rounded p-2 font-mono text-[11px] bg-stone-50" onclick="this.select()"></textarea>
           <div class="text-[11px] text-amber-700 font-bold" id="sl-expire"></div>
           <div id="sl-line-info" class="text-[11px] rounded-lg border p-2 hidden"></div>
           <p class="text-[10px] text-stone-400">※ 連結僅可簽名一次；重新產生連結時，舊連結會立即失效。請勿公開張貼。</p>
@@ -977,7 +1495,9 @@
       <div class="text-xs space-y-2.5">
         <div>
           <label class="block font-bold text-stone-700 mb-1">上課學員</label>
+          <input type="text" id="admin-book-member-search" oninput="filterAdminBookMembers()" autocomplete="off" placeholder="🔍 輸入姓名或電話搜尋" class="w-full border rounded p-2 mb-1.5">
           <select id="admin-book-member" onchange="applyMemberDefaultCoach()" class="w-full border rounded p-2"></select>
+          <div id="admin-book-member-hint" class="text-[11px] text-stone-400 mt-0.5"></div>
         </div>
         <div class="grid grid-cols-2 gap-2">
           <div>
@@ -1000,7 +1520,7 @@
             </div>
             <div class="flex items-center gap-2">
               <span class="font-bold text-stone-700">連續</span>
-              <select id="admin-book-recur-weeks" class="border rounded p-1.5" onchange="updateRecurUI()"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12" selected>12</option></select>
+              <select id="admin-book-recur-weeks" class="border rounded p-1.5" onchange="updateRecurUI()"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12" selected="">12</option></select>
               <span class="font-bold text-stone-700">週（從上方「課程日期」起算，最多 12 週）</span>
             </div>
             <div id="admin-book-recur-summary" class="text-[11px] text-amber-900"></div>
@@ -1090,9 +1610,12 @@
           <textarea id="admin-edit-book-note" rows="2" maxlength="500" class="w-full border rounded p-2" placeholder="文字備註，最多 500 字"></textarea>
         </div>
       </div>
-      <div class="flex justify-end space-x-2 pt-2 border-t">
+      <div class="flex justify-between items-center gap-2 pt-2 border-t">
+        <button type="button" onclick="deleteLessonFromEdit()" class="px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded text-xs font-bold"><i class="fa-solid fa-trash-can mr-1"></i>刪除課程</button>
+        <div class="flex space-x-2">
         <button onclick="closeModal('modal-admin-edit-booking')" class="px-3 py-1.5 border rounded text-xs">取消</button>
         <button onclick="saveAdminEditBooking()" class="px-4 py-1.5 bg-stone-900 text-white rounded text-xs font-bold">儲存修改</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1108,6 +1631,16 @@
         <div>
           <label class="block font-bold text-stone-700 mb-1">休假日期</label>
           <input type="date" id="leave-date" class="w-full border rounded p-2">
+        </div>
+        <div>
+          <label class="block font-bold text-stone-700 mb-1">請假時間</label>
+          <select id="leave-mode" onchange="updateLeaveMode()" class="w-full border rounded p-2 font-bold"><option value="day">整天</option><option value="hours">指定時段（幾點到幾點）</option></select>
+          <div id="leave-hours-row" class="hidden mt-1.5 flex items-center gap-2">
+            <select id="leave-start" class="border rounded p-2 flex-1"></select>
+            <span class="font-bold text-stone-500">到</span>
+            <select id="leave-end" class="border rounded p-2 flex-1"></select>
+          </div>
+          <div id="leave-hours-hint" class="hidden text-[11px] text-stone-400 mt-1">例如 09:00 到 12:00，會擋住 09:00、10:00、11:00 三個時段；12:00 的課不受影響。</div>
         </div>
         <div>
           <label class="block font-bold text-stone-700 mb-1">事由</label>
@@ -1129,7 +1662,7 @@
         <div class="p-2 bg-stone-50 rounded border text-stone-500 text-[11px]" id="cancel-modal-lesson-info"></div>
         <div class="space-y-1.5 pt-1">
           <label class="flex items-center space-x-2 cursor-pointer">
-            <input type="radio" name="cancel-penalty" value="0.5" checked>
+            <input type="radio" name="cancel-penalty" value="0.5" checked="">
             <span class="font-bold">扣除 0.5 堂手續點數</span>
           </label>
           <label class="flex items-center space-x-2 cursor-pointer">
@@ -1222,7 +1755,7 @@
           <label class="block font-bold text-stone-700 mb-1">調整方式</label>
           <div class="grid grid-cols-2 gap-2">
             <label class="border rounded p-2 text-center cursor-pointer font-bold">
-              <input type="radio" name="pts-op" value="add" checked> 增加堂數
+              <input type="radio" name="pts-op" value="add" checked=""> 增加堂數
             </label>
             <label class="border rounded p-2 text-center cursor-pointer font-bold">
               <input type="radio" name="pts-op" value="set"> 設定總額
@@ -1404,7 +1937,7 @@
       <div class="text-xs space-y-2.5">
         <div>
           <label class="block font-bold text-stone-700 mb-1">姓名</label>
-          <input type="text" id="edit-coach-name" class="w-full border rounded p-2 font-bold" readonly>
+          <input type="text" id="edit-coach-name" class="w-full border rounded p-2 font-bold" readonly="">
         </div>
         <div>
           <label class="block font-bold text-stone-700 mb-1">扣課費率 (堂)</label>
@@ -1492,7 +2025,7 @@
           </div>
           <div>
             <label class="block font-bold text-stone-700 mb-0.5">會員身分</label>
-            <select id="new-mem-aff" class="w-full border rounded p-2"><option value="一般客人">一般客人</option><option value="台積電">台積電</option><option value="社區大學">社區大學</option></select>
+            <select id="new-mem-aff" class="w-full border rounded p-2"><option value="一般客人">一般客人</option><option value="台積電">台積電</option><option value="社區大學">社區大學</option><option value="晨練">晨練</option><option value="馬主">馬主</option></select>
           </div>
         </div>
         <div>
@@ -1531,7 +2064,7 @@
         </div>
         <div>
           <label class="block font-bold text-stone-700 mb-0.5">馬匹分類</label>
-          <select id="new-horse-category" class="w-full border rounded p-2 font-bold"><option value="馬主馬">👑 馬主馬</option><option value="大馬" selected>大馬</option><option value="小馬">小馬</option><option value="Pony">Pony</option><option value="已除役">已除役</option></select>
+          <select id="new-horse-category" class="w-full border rounded p-2 font-bold"><option value="馬主馬">👑 馬主馬</option><option value="大馬" selected="">大馬</option><option value="小馬">小馬</option><option value="Pony">Pony</option><option value="已除役">已除役</option></select>
         </div>
         <div>
           <label class="block font-bold text-stone-700 mb-0.5">每堂費率 (堂)</label>
@@ -1606,7 +2139,7 @@
   <script>
     // 預設基礎種子資料
     const AGE_GROUPS = ['大人', '小孩', '親子', '共用'];
-    const AFFILIATIONS = ['台積電', '社區大學', '一般客人'];
+    const AFFILIATIONS = ['台積電', '社區大學', '一般客人', '晨練', '馬主'];
     const DEFAULT_MEMBERS = [
       { id: 'm1', name: '林志豪', username: 'lin888', phone: '0912-345-678', balance: 12.5, attended: 24 },
       { id: 'm2', name: '陳雅婷', username: 'tina99', phone: '0922-111-222', balance: 8.0, attended: 15 },
@@ -1643,7 +2176,15 @@
     // 通用安全 / 工具函式
     // ==================================================
     // anon key 設計上可公開；真正的保護是資料庫的 RLS。切勿把 service_role key 放進前端。
-    const sb = supabase.createClient('https://imjuvuxotgsioplcbygc.supabase.co', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImltanV2dXhvdGdzaW9wbGNieWdjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMyODQ4NzMsImV4cCI6MjEwODg2MDg3M30.8K70kXcB3phn2Zxi8aOAeJnBUM_r25v-_5TJWAct77M');
+    let sb;
+    try {
+      sb = supabase.createClient('https://imjuvuxotgsioplcbygc.supabase.co', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImltanV2dXhvdGdzaW9wbGNieWdjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMyODQ4NzMsImV4cCI6MjEwODg2MDg3M30.8K70kXcB3phn2Zxi8aOAeJnBUM_r25v-_5TJWAct77M');
+    } catch (e) {
+      // 預覽環境可能無法連上 CDN（supabase-js 未載入），這裡攔住避免整支程式中斷執行；
+      // 實際部署網站有正常網路，不會走到這裡。
+      console.error('Supabase client 初始化失敗（可能是 CDN 載入失敗）：', e);
+      sb = null;
+    }
     const SESSION_KEY = 'neptune_auth_session';
     const SESSION_IDLE_MS = 15 * 60 * 1000;   // 閒置自動登出時間（原本為 3 分鐘，可自行調整）
     const PBKDF2_ITER = 100000;
@@ -1661,6 +2202,15 @@
     // HTML 跳脫：所有要放進 innerHTML 的資料都必須先經過它
     function esc(v) {
       return String(v ?? '').replace(/[&<>"'`]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '`': '&#96;' }[ch]));
+    }
+
+    // 依課程類型決定大課表色塊：進階課程＝淡紫（最優先）；其餘依課程類型：馬主騎馬＝淡綠、特殊活動＝淡藍、其餘（一對一馬術課程等）維持淡黃
+    function courseCellClass(b) {
+      if (b && b.courseLevel === '進階課程') return { bg: 'bg-purple-50', border: 'border-purple-200', text: 'text-purple-900' };
+      const course = b && b.course;
+      if (course === '馬主騎馬') return { bg: 'bg-green-50', border: 'border-green-200', text: 'text-green-900' };
+      if (course === '特殊活動') return { bg: 'bg-blue-50', border: 'border-blue-200', text: 'text-blue-900' };
+      return { bg: 'bg-amber-50', border: 'border-amber-200', text: 'text-stone-800' };
     }
     // 僅保留 id 允許字元（用在 onclick="fn('...')" 之類的屬性內）
     function sid(v) { return String(v ?? '').replace(/[^A-Za-z0-9_-]/g, ''); }
@@ -1737,7 +2287,7 @@
         const mem = memById.get(b.memberId) || memByName.get(b.memberName);   // 舊資料以姓名對應 → 補上 memberId
         return {
           id: sid(b.id), memberId: mem ? mem.id : sid(b.memberId), memberName: mem ? mem.name : S(b.memberName, 50),
-          date: S(b.date, 10), slot: S(b.slot, 5), course: S(b.course, 30), coachId: sid(b.coachId), horseId: sid(b.horseId),
+          date: S(b.date, 10), slot: S(b.slot, 5), course: S(b.course, 30), coachId: sid(b.coachId), horseId: sid(b.horseId), horsePick: (b.horsePick === '自選' || b.horsePick === '未選') ? b.horsePick : '',
           estCost: num(b.estCost), actualCost: b.actualCost == null ? null : num(b.actualCost),
           status: ['已預約', '已結課', '已取消'].includes(b.status) ? b.status : '已預約',
           feedback: b.feedback == null ? null : S(b.feedback, 500),
@@ -1750,7 +2300,7 @@
       loginLogs = loginLogs.filter(obj).slice(0, 200).map(l => ({ time: S(l.time, 25), username: S(l.username, 64), name: S(l.name, 60), role: S(l.role, 10), ip: S(l.ip, 45), device: S(l.device, 30) }));
       users = users.filter(obj).filter(u => typeof u.username === 'string' && /^[0-9a-f]+$/.test(String(u.salt)) && /^[0-9a-f]+$/.test(String(u.hash)) && ['admin', 'coach', 'member'].includes(u.role))
         .map(u => ({ username: S(u.username, 64), role: u.role, displayName: S(u.displayName, 60), coachId: u.coachId ? sid(u.coachId) : undefined, memberId: u.memberId ? sid(u.memberId) : undefined, salt: u.salt, hash: u.hash }));
-      coachLeaves = coachLeaves.filter(obj).map(l => ({ coachId: sid(l.coachId), date: S(l.date, 10), reason: S(l.reason, 100) }));
+      coachLeaves = coachLeaves.filter(obj).map(l => ({ id: l.id ? sid(l.id) : '', coachId: sid(l.coachId), date: S(l.date, 10), reason: S(l.reason, 100) }));
       coachRoutineTasks = coachRoutineTasks.filter(obj).map(t => ({ id: sid(t.id), coachId: sid(t.coachId), name: S(t.name, 80), category: S(t.category, 20), detail: S(t.detail, 200) })).filter(t => t.id);
       taskCompletions = taskCompletions.filter(obj).map(r => ({ taskId: sid(r.taskId), date: S(r.date, 10), completedTime: S(r.completedTime, 5), completedBy: S(r.completedBy, 50) }));
     }
@@ -1771,6 +2321,12 @@
     let currentUser = null;
     let activeView = null;
     let adminTargetMemberId = '';
+    let coachLeaveHours = [];   // 指定時段請假（coach_leave_hours）
+    // 教練在某日某時段是否休假：整天請假，或落在指定請假時段內（開始 ≤ 時段 < 結束）
+    function coachOffAt(coachId, date, slot) {
+      if (coachLeaves.some(l => l.coachId === coachId && l.date === date)) return true;
+      return coachLeaveHours.some(l => l.coachId === coachId && l.date === date && slot >= l.start && slot < l.end);
+    }
 
     let currentAdminTab = 'schedule';
     let currentCoachTab = 'schedule';
@@ -1957,7 +2513,7 @@
     function getActiveMember() {
       if (!currentUser) return null;
       if (currentUser.role === 'service') return members.find(m => m.id === adminTargetMemberId) || null;
-      if (currentUser.role === 'admin' || currentUser.role === 'coach') return members.find(m => m.id === adminTargetMemberId) || members[0] || null;
+      if (currentUser.role === 'admin' || currentUser.role === 'coach') return members.find(m => m.id === adminTargetMemberId) || null;
       if (currentUser.role === 'member') return members.find(m => m.id === currentUser.memberId) || null;
       return null;
     }
@@ -2017,8 +2573,8 @@
         const rest = horseRestOn(h.id, dateStr);
         const off = rest && h.id !== keep;
         return `<option value="${esc(h.id)}"${off ? ' disabled' : ''}>${off ? '🚫 ' : ''}${esc(horseLoadLabel(h, dateStr))}${rest ? ' ‧排休' : ''}</option>`;
-      }).join('');
-      if (keep && horses.some(h => h.id === keep)) sel.value = keep;
+      }).join('') + HORSE_PICK_OPTS;
+      if (keep && (horses.some(h => h.id === keep) || keep === '__self' || keep === '__none')) sel.value = keep;
     }
 
     // 預約衝突 / 資格檢查（原本只有前端下拉選單限制，直接呼叫函式即可繞過）
@@ -2033,6 +2589,7 @@
       if (!TIME_SLOTS.some(s => s.time === o.slot)) return '時段不正確！';
       if (!COURSES.includes(o.course)) return '課程類型不正確！';
       if (coachLeaves.some(l => l.coachId === c.id && l.date === o.date)) return `${c.name} 教練當天休假，無法預約！`;
+      { const lh = coachLeaveHours.find(l => l.coachId === c.id && l.date === o.date && o.slot >= l.start && o.slot < l.end); if (lh) return `${c.name} 教練在 ${lh.start}–${lh.end} 休假，無法預約！`; }
       if (h.status !== '待命出勤') return `${h.name} 目前為「${h.status}」，無法安排出勤！`;
       if (horseRestOn(h.id, o.date)) return `${h.name} 在 ${o.date} 排休中，無法安排出勤！`;
       const sameDay = bookings.filter(b => b.id !== o.excludeId && b.status !== '已取消' && b.date === o.date);
@@ -2064,6 +2621,14 @@
 
     // 停用的教練：不出現在新增預約／排班選單與課表欄位；但該日若仍有他的課，課表欄位會保留
     function activeCoaches(keepId) { return coaches.filter(c => c.active !== false || (keepId && c.id === keepId)); }
+    // 課表教練由左到右的固定順序（不在名單內的教練排在最後，依原順序）
+    const COACH_ORDER = [['雄哥', '王柏雄'], ['pony'], ['小周'], ['Hank'], ['子芩'], ['欣恩'], ['小B'], ['柚子']];
+    function coachRank(c) {
+      const n = String(c && c.name || '').trim().toLowerCase();
+      const i = COACH_ORDER.findIndex(al => al.some(a => a.toLowerCase() === n));
+      return i < 0 ? COACH_ORDER.length : i;
+    }
+    function sortCoaches(list) { return list.map((c, i) => [c, i]).sort((a, b) => coachRank(a[0]) - coachRank(b[0]) || a[1] - b[1]).map(x => x[0]); }
     function coachesOn(date) {
       return coaches.filter(c => c.active !== false || bookings.some(b => b.date === date && b.status !== '已取消' && (b.coachIds && b.coachIds.length ? b.coachIds : [b.coachId]).includes(c.id)));
     }
@@ -2075,6 +2640,11 @@
       }
 
       activeView = targetRole;
+      if (targetRole === 'member' && currentUser.role !== 'member') {   // 員工每次進入預約頁都清乾淨，不殘留上次的會員
+        adminTargetMemberId = '';
+        const si = document.getElementById('admin-member-search-input'); if (si) si.value = '';
+        const sd = document.getElementById('admin-member-search-dropdown'); if (sd) { sd.innerHTML = ''; sd.classList.add('hidden'); }
+      }
       document.getElementById('view-member').classList.add('hidden');
       document.getElementById('view-coach').classList.add('hidden');
       document.getElementById('view-admin').classList.add('hidden');
@@ -2149,6 +2719,17 @@
     }
 
     // 渲染教練請假紀錄（可依教練 / 月份篩選）
+    // 刪除休假（最高權限）：整天請假與指定時段請假都可刪
+    async function deleteLeave(id, kind) {
+      if (!requireRole('admin')) return;
+      const l = (kind === 'hours' ? coachLeaveHours : coachLeaves).find(x => x.id === id); if (!l) return;
+      const c = coaches.find(x => x.id === l.coachId);
+      if (!confirm(`確定刪除這筆休假？\n教練：${c ? c.name : '-'}\n日期：${l.date}${l.start ? `　時段：${l.start}–${l.end}` : '（整天）'}\n事由：${l.reason || '-'}\n\n刪除後，該教練這段時間就可以被排課。`)) return;
+      const { error } = await sb.from(kind === 'hours' ? 'coach_leave_hours' : 'coach_leaves').delete().eq('id', id);
+      if (error) { alert('刪除失敗：' + error.message); return; }
+      await loadAll();
+      renderAdminLeaves(); renderTimetableMatrix(); updateCoachAndHorseDropdowns();
+    }
     function renderAdminLeaves() {
       const tbody = document.getElementById('admin-leaves-tbody');
       const coachSel = document.getElementById('leave-filter-coach');
@@ -2156,12 +2737,13 @@
       if (!tbody || !coachSel || !monthSel) return;
       const curCoach = coachSel.value, curMonth = monthSel.value;
       coachSel.innerHTML = '<option value="">全部教練</option>' + coaches.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
-      const months = [...new Set(coachLeaves.map(l => String(l.date).slice(0, 7)).filter(Boolean))].sort().reverse();
+      const allLeaves = [...coachLeaves, ...coachLeaveHours];
+      const months = [...new Set(allLeaves.map(l => String(l.date).slice(0, 7)).filter(Boolean))].sort().reverse();
       monthSel.innerHTML = '<option value="">全部月份</option>' + months.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join('');
       coachSel.value = coaches.some(c => c.id === curCoach) ? curCoach : '';
       monthSel.value = months.includes(curMonth) ? curMonth : '';
 
-      const list = coachLeaves
+      const list = allLeaves
         .filter(l => (!coachSel.value || l.coachId === coachSel.value) && (!monthSel.value || String(l.date).startsWith(monthSel.value)))
         .sort((a, b) => String(b.date).localeCompare(String(a.date)));
 
@@ -2171,12 +2753,12 @@
       summary.innerHTML = `<span class="px-2 py-0.5 rounded bg-stone-900 text-white font-bold">共 ${list.length} 筆</span>` +
         Object.keys(perCoach).map(id => {
           const c = coaches.find(x => x.id === id);
-          return `<span class="px-2 py-0.5 rounded bg-red-50 text-red-700 border border-red-200 font-bold">${esc(c ? c.name : id)}：${perCoach[id]} 天</span>`;
+          return `<span class="px-2 py-0.5 rounded bg-red-50 text-red-700 border border-red-200 font-bold">${esc(c ? c.name : id)}：${perCoach[id]} 筆</span>`;
         }).join('');
 
       tbody.innerHTML = '';
       if (list.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="4" class="p-3 text-center text-stone-400">目前沒有符合條件的請假紀錄</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5" class="p-3 text-center text-stone-400">目前沒有符合條件的請假紀錄</td></tr>';
         return;
       }
       const today = todayStr();
@@ -2187,10 +2769,11 @@
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-stone-50';
         tr.innerHTML = `
-          <td class="p-2.5 font-bold text-stone-900">${esc(l.date)}</td>
+          <td class="p-2.5 font-bold text-stone-900">${esc(l.date)}${l.start ? ` <span class="ml-1 px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px]">${esc(l.start)}–${esc(l.end)}</span>` : ''}</td>
           <td class="p-2.5">${esc(c ? c.name : '（已刪除的教練）')}</td>
           <td class="p-2.5 text-stone-600">${esc(l.reason || '-')}</td>
           <td class="p-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${tag[1]}">${tag[0]}</span></td>
+          <td class="p-2.5">${l.id ? `<button onclick="deleteLeave('${sid(l.id)}', ${l.start ? "'hours'" : "'day'"})" class="text-red-700 border border-red-200 bg-red-50 hover:bg-red-100 px-2 py-0.5 rounded text-[10px] font-bold">刪除</button>` : ''}</td>
         `;
         tbody.appendChild(tr);
       });
@@ -2374,32 +2957,39 @@
     const COURSE_SHORT = { '馬主騎馬': '馬主', '體驗課程': '體驗', '一對一馬術課程': '一對一', '特殊活動': '特殊活動', '晨練班': '晨練' };
     function renderAdminStats() {
       const root = document.getElementById('admin-stats-body');
-      if (!root) return;
+      const statusSel = document.getElementById('stats-status');
+      if (!root || !statusSel) return;
       const { from, to } = getRange('stats');
-      const mode = document.getElementById('stats-status').value;
+      const mode = statusSel.value;
       const okStatus = st => mode === 'all' ? true : mode === 'done' ? st === '已結課' : mode === 'booked' ? st === '已預約' : (st === '已結課' || st === '已預約');
       const list = bookings.filter(b => inRange(b.date, from, to) && okStatus(b.status));
       const isAdv = b => b.courseLevel === '進階課程';
       const cost = b => num(b.actualCost != null ? b.actualCost : b.estCost);
       const courseNames = [...COURSES, ...[...new Set(list.map(b => b.course))].filter(c => c && !COURSES.includes(c))];
 
-      const byCourse = {}; courseNames.forEach(c => { byCourse[c] = { normal: 0, adv: 0, cost: 0 }; });
+      const byCourse = {}; courseNames.forEach(c => { byCourse[c] = { normal: 0, adv: 0, cost: 0, flexN: 0, flex: 0 }; });
+      const flexOf = b => Math.max(0, num(b.flexExtra, 0));
+      let flexNTotal = 0, flexTotal = 0;
       const byCoach = {};
       const members_ = new Set();
       let advTotal = 0, costTotal = 0;
       list.forEach(b => {
-        const bc = byCourse[b.course] || (byCourse[b.course] = { normal: 0, adv: 0, cost: 0 });
+        const bc = byCourse[b.course] || (byCourse[b.course] = { normal: 0, adv: 0, cost: 0, flexN: 0, flex: 0 });
         if (isAdv(b)) { bc.adv++; advTotal++; } else bc.normal++;
+        const fx = flexOf(b); if (fx > 0) { bc.flexN++; bc.flex += fx; flexNTotal++; flexTotal += fx; }
         const k = cost(b); bc.cost += k; costTotal += k;
         if (b.memberId) members_.add(b.memberId);
         const ids = [...new Set((b.coachIds && b.coachIds.length ? b.coachIds : [b.coachId]).filter(Boolean))];
         (ids.length ? ids : ['']).forEach(id => {
-          const o = byCoach[id] || (byCoach[id] = { total: 0, adv: 0, by: {} });
+          const o = byCoach[id] || (byCoach[id] = { total: 0, adv: 0, by: {}, flexN: 0, flex: 0, cost: 0 });
           o.total++; if (isAdv(b)) o.adv++;
+          o.cost += k;
+          if (fx > 0) { o.flexN++; o.flex += fx; }
           o.by[b.course] = (o.by[b.course] || 0) + 1;
         });
       });
-      coaches.forEach(c => { if (!byCoach[c.id]) byCoach[c.id] = { total: 0, adv: 0, by: {} }; });
+      coaches.forEach(c => { if (!byCoach[c.id]) byCoach[c.id] = { total: 0, adv: 0, by: {}, flexN: 0, flex: 0, cost: 0 }; });
+      const flexCell = (n, v, bold) => `<td class="p-2.5 text-right text-sky-700 ${bold ? 'font-black' : 'font-bold'}">${n}<span class="text-[10px] font-normal text-sky-600 ml-1">（+${round1(v).toFixed(1)} 堂）</span></td>`;
 
       const label = c => COURSE_SHORT[c] || c;
       const maxCourse = Math.max(1, ...Object.values(byCourse).map(v => v.normal + v.adv));
@@ -2408,31 +2998,32 @@
       const card = (t, v, sub, cls) => `<div class="bg-white border border-stone-200 rounded-xl p-3"><div class="text-[11px] text-stone-500 font-bold">${t}</div><div class="text-2xl font-black ${cls || 'text-stone-900'} mt-0.5">${v}</div>${sub ? `<div class="text-[10px] text-stone-400 mt-0.5">${sub}</div>` : ''}</div>`;
 
       let html = `<div class="text-[11px] text-stone-500">統計區間：<b class="text-stone-800">${esc(rangeText)}</b>　計入：<b class="text-stone-800">${esc(modeText)}</b></div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
           ${card('總堂數', list.length, '一筆預約算 1 堂')}
           ${card('進階課程', advTotal, list.length ? `占 ${Math.round(advTotal / list.length * 100)}%` : '', 'text-purple-700')}
           ${card('扣堂數合計', round1(costTotal).toFixed(1), '已結課用實扣；未結課用預估', 'text-amber-600')}
+          ${card('彈性加課', flexNTotal + ' 堂', `共加 ${round1(flexTotal).toFixed(1)} 堂`, 'text-sky-700')}
           ${card('上課會員數', members_.size, '不重複人數')}
           <div id="stats-bonus-card" class="bg-white border border-stone-200 rounded-xl p-3"><div class="text-[11px] text-stone-500 font-bold">其中贈送堂數</div><div data-v class="text-2xl font-black text-emerald-600 mt-0.5">…</div><div data-s class="text-[10px] text-stone-400 mt-0.5"></div></div>
         </div>`;
 
       // 課程種類表
-      html += `<div class="bg-white rounded-xl shadow-sm border border-stone-200 overflow-hidden"><div class="px-3 py-2 border-b bg-stone-50 text-xs font-bold text-stone-700">依課程種類</div><div class="overflow-x-auto touch-scroll"><table class="w-full text-left text-xs min-w-[520px]"><thead class="bg-stone-50 text-stone-600 border-b"><tr><th class="p-2.5">課程種類</th><th class="p-2.5 text-right">堂數</th><th class="p-2.5 text-right">一般課程</th><th class="p-2.5 text-right">進階課程</th><th class="p-2.5 text-right">扣堂數</th><th class="p-2.5 w-40"></th></tr></thead><tbody class="divide-y divide-stone-100">`;
+      html += `<div class="bg-white rounded-xl shadow-sm border border-stone-200 overflow-hidden"><div class="px-3 py-2 border-b bg-stone-50 text-xs font-bold text-stone-700">依課程種類</div><div class="overflow-x-auto touch-scroll"><table class="w-full text-left text-xs min-w-[520px]"><thead class="bg-stone-50 text-stone-600 border-b"><tr><th class="p-2.5">課程種類</th><th class="p-2.5 text-right">堂數</th><th class="p-2.5 text-right">一般課程</th><th class="p-2.5 text-right">進階課程</th><th class="p-2.5 text-right text-sky-700">彈性加課</th><th class="p-2.5 text-right">扣堂數</th><th class="p-2.5 w-40"></th></tr></thead><tbody class="divide-y divide-stone-100">`;
       courseNames.forEach(c => {
         const v = byCourse[c], t = v.normal + v.adv;
-        html += `<tr class="${t ? '' : 'text-stone-300'}"><td class="p-2.5 font-bold">${esc(label(c))}</td><td class="p-2.5 text-right font-black">${t}</td><td class="p-2.5 text-right">${v.normal}</td><td class="p-2.5 text-right text-purple-700 font-bold">${v.adv}</td><td class="p-2.5 text-right text-amber-600">${round1(v.cost).toFixed(1)}</td><td class="p-2.5"><div class="h-2 bg-stone-100 rounded"><div class="h-2 bg-amber-500 rounded" style="width:${Math.round(t / maxCourse * 100)}%"></div></div></td></tr>`;
+        html += `<tr class="${t ? '' : 'text-stone-300'}"><td class="p-2.5 font-bold">${esc(label(c))}</td><td class="p-2.5 text-right font-black">${t}</td><td class="p-2.5 text-right">${v.normal}</td><td class="p-2.5 text-right text-purple-700 font-bold">${v.adv}</td>${flexCell(v.flexN, v.flex)}<td class="p-2.5 text-right text-amber-600">${round1(v.cost).toFixed(1)}</td><td class="p-2.5"><div class="h-2 bg-stone-100 rounded"><div class="h-2 bg-amber-500 rounded" style="width:${Math.round(t / maxCourse * 100)}%"></div></div></td></tr>`;
       });
-      html += `<tr class="bg-stone-50 font-black"><td class="p-2.5">合計</td><td class="p-2.5 text-right">${list.length}</td><td class="p-2.5 text-right">${list.length - advTotal}</td><td class="p-2.5 text-right text-purple-700">${advTotal}</td><td class="p-2.5 text-right text-amber-600">${round1(costTotal).toFixed(1)}</td><td></td></tr></tbody></table></div></div>`;
+      html += `<tr class="bg-stone-50 font-black"><td class="p-2.5">合計</td><td class="p-2.5 text-right">${list.length}</td><td class="p-2.5 text-right">${list.length - advTotal}</td><td class="p-2.5 text-right text-purple-700">${advTotal}</td>${flexCell(flexNTotal, flexTotal, true)}<td class="p-2.5 text-right text-amber-600">${round1(costTotal).toFixed(1)}</td><td></td></tr></tbody></table></div></div>`;
 
       // 教練表
-      const coachIds = Object.keys(byCoach).sort((a, b) => byCoach[b].total - byCoach[a].total);
-      html += `<div class="bg-white rounded-xl shadow-sm border border-stone-200 overflow-hidden"><div class="px-3 py-2 border-b bg-stone-50 text-xs font-bold text-stone-700">依教練（各教練上了幾堂）</div><div class="overflow-x-auto touch-scroll"><table class="w-full text-left text-xs min-w-[640px]"><thead class="bg-stone-50 text-stone-600 border-b"><tr><th class="p-2.5">教練</th><th class="p-2.5 text-right">總堂數</th>${courseNames.map(c => `<th class="p-2.5 text-right">${esc(label(c))}</th>`).join('')}<th class="p-2.5 text-right text-purple-700">進階課程</th></tr></thead><tbody class="divide-y divide-stone-100">`;
+      const coachIds = Object.keys(byCoach).sort((a, b) => byCoach[b].total - byCoach[a].total || coachRank(coaches.find(x => x.id === a)) - coachRank(coaches.find(x => x.id === b)));
+      html += `<div class="bg-white rounded-xl shadow-sm border border-stone-200 overflow-hidden"><div class="px-3 py-2 border-b bg-stone-50 text-xs font-bold text-stone-700">依教練（各教練上了幾堂）</div><div class="overflow-x-auto touch-scroll"><table class="w-full text-left text-xs min-w-[640px]"><thead class="bg-stone-50 text-stone-600 border-b"><tr><th class="p-2.5">教練</th><th class="p-2.5 text-right">總堂數</th><th class="p-2.5 text-right text-amber-600">總扣堂數</th>${courseNames.map(c => `<th class="p-2.5 text-right">${esc(label(c))}</th>`).join('')}<th class="p-2.5 text-right text-purple-700">進階課程</th><th class="p-2.5 text-right text-sky-700">彈性加課</th></tr></thead><tbody class="divide-y divide-stone-100">`;
       coachIds.forEach(id => {
         const o = byCoach[id], c = coaches.find(x => x.id === id);
         const name = id ? (c ? c.name : '（已刪除的教練）') : '（未指定教練）';
-        html += `<tr class="${o.total ? '' : 'text-stone-300'}"><td class="p-2.5 font-bold">${esc(name)}</td><td class="p-2.5 text-right font-black">${o.total}</td>${courseNames.map(cn => `<td class="p-2.5 text-right">${o.by[cn] || 0}</td>`).join('')}<td class="p-2.5 text-right text-purple-700 font-bold">${o.adv}</td></tr>`;
+        html += `<tr class="${o.total ? '' : 'text-stone-300'}"><td class="p-2.5 font-bold">${esc(name)}</td><td class="p-2.5 text-right font-black">${o.total}</td><td class="p-2.5 text-right font-black ${o.total ? 'text-amber-600' : ''}">${round1(o.cost).toFixed(1)}</td>${courseNames.map(cn => `<td class="p-2.5 text-right">${o.by[cn] || 0}</td>`).join('')}<td class="p-2.5 text-right text-purple-700 font-bold">${o.adv}</td>${flexCell(o.flexN, o.flex)}</tr>`;
       });
-      html += `</tbody></table></div><div class="px-3 py-2 text-[10px] text-stone-400 border-t">※ 特殊活動若有多位教練，每位教練各算 1 堂，所以教練堂數加總可能大於總堂數。</div></div>`;
+      html += `</tbody></table></div><div class="px-3 py-2 text-[10px] text-stone-400 border-t">※ 特殊活動若有多位教練，每位教練各算 1 堂，所以教練堂數加總可能大於總堂數。「彈性加課」＝有加課的堂數（括號內為加了幾堂）。「總扣堂數」＝該教練課堂的扣堂合計（已結課用實扣、未結課用預估；多教練的特殊活動每位教練都計入整堂扣堂數）。</div></div>`;
 
       root.innerHTML = html;
       fillStatsBonus(from, to);
@@ -2451,12 +3042,16 @@
       { name: '進階課程', color: '#7c3aed', dash: [6, 4], test: b => b.courseLevel === '進階課程' }
     ];
     function renderStatsChart() {
-      const cv = document.getElementById('stats-chart'), msg = document.getElementById('stats-chart-msg');
-      if (!cv) return;
-      if (typeof Chart === 'undefined') { msg.textContent = '圖表元件載入失敗（可能是網路問題），請重新整理頁面。'; msg.classList.remove('hidden'); return; }
-      msg.classList.add('hidden');
-      const n = parseInt(document.getElementById('stats-chart-months').value, 10) || 12;
-      const mode = document.getElementById('stats-status').value;
+      const cv = document.getElementById('stats-chart');
+      const msg = document.getElementById('stats-chart-msg');
+      const monthsSel = document.getElementById('stats-chart-months');
+      const statusSel = document.getElementById('stats-status');
+      const tableEl = document.getElementById('stats-chart-table');
+      if (!cv || !monthsSel || !statusSel || !tableEl) return;   // 必要元素未就緒（例如未登入管理員檢視），安靜跳出不丟錯誤
+      if (typeof Chart === 'undefined') { if (msg) { msg.textContent = '圖表元件載入失敗（可能是網路問題），請重新整理頁面。'; msg.classList.remove('hidden'); } return; }
+      if (msg) msg.classList.add('hidden');
+      const n = parseInt(monthsSel.value, 10) || 12;
+      const mode = statusSel.value;
       const okStatus = st => mode === 'all' ? true : mode === 'done' ? st === '已結課' : mode === 'booked' ? st === '已預約' : (st === '已結課' || st === '已預約');
       // 月份清單：由最早到本月
       const now = new Date(), months = [];
@@ -2472,6 +3067,7 @@
       // 保留使用者隱藏的線
       const hidden = new Set();
       if (statsChart) { statsChart.data.datasets.forEach((d, i) => { if (!statsChart.isDatasetVisible(i)) hidden.add(i); }); statsChart.destroy(); statsChart = null; }
+      try {
       statsChart = new Chart(cv, {
         type: 'line',
         data: {
@@ -2488,10 +3084,11 @@
           plugins: { legend: { position: 'top' }, tooltip: { callbacks: { label: c => `${c.dataset.label}：扣 ${c.parsed.y} 堂` } } }
         }
       });
+      } catch (e) { statsChart = null; if (msg) { msg.textContent = '圖表暫時無法顯示，請重新整理頁面。'; msg.classList.remove('hidden'); } }
       // 數字表（月份為列）
       let t = '<table class="w-full text-left text-xs min-w-[520px]"><thead class="bg-stone-50 text-stone-600 border-b"><tr><th class="p-2">月份</th>' + CHART_SERIES.map(sr => `<th class="p-2 text-right">${esc(sr.name)}</th>`).join('') + '</tr></thead><tbody class="divide-y divide-stone-100">';
       months.forEach((m, i) => { t += `<tr><td class="p-2 font-bold">${esc(m)}</td>${CHART_SERIES.map((sr, k) => `<td class="p-2 text-right ">${data[k][i].toFixed(1)}</td>`).join('')}</tr>`; });
-      document.getElementById('stats-chart-table').innerHTML = t + '</tbody></table>';
+      tableEl.innerHTML = t + '</tbody></table>';
     }
 
     async function editMemberQuick(id){if(!requireRole('admin'))return;const m=members.find(x=>x.id===id);if(!m)return;const name=prompt('修改會員姓名：',m.name);if(name===null)return;const phone=prompt('修改會員電話：',m.phone||'');if(phone===null)return;const {error}=await sb.rpc('update_member',{p_member:id,p_name:name,p_phone:phone});if(error){alert(error.message);return;}await loadAll();renderAdminMembers(members);}
@@ -2821,7 +3418,7 @@
     function applyMemberDefaultCoach() {
       const m = members.find(x => x.id === document.getElementById('admin-book-member').value);
       const sel = document.getElementById('admin-book-coach');
-      if (!m || !m.coachId || !sel || sel.multiple) return;
+      if (!m || !m.coachId || !sel || sel.multiple || adminBookCoachLocked) return;
       if ([...sel.options].some(o => o.value === m.coachId)) sel.value = m.coachId;
     }
     function renderAdminMembers() {
@@ -3212,10 +3809,74 @@
     let horseTodayFilter = 'all';
     const HORSE_TODAY_BOXES = ['coach-horse-today', 'admin-horse-today', 'service-horse-today', 'checkin-horse-today'];
     function setHorseTodayFilter(f) { horseTodayFilter = f; HORSE_TODAY_BOXES.forEach(id => renderCoachHorseToday(id)); }
+    let horseDayDate = '';   // 最高權限可選日期；'' = 今天
+    function setHorseDayDate(d) {
+      horseDayDate = isValidDate(d) ? d : '';
+      if (horseDayDate && needOlder(horseDayDate)) { ensureBookingsFrom(horseDayDate).then(() => HORSE_TODAY_BOXES.forEach(id => renderCoachHorseToday(id))); return; }
+      HORSE_TODAY_BOXES.forEach(id => renderCoachHorseToday(id));
+    }
+
+    // ---- 自選／未選馬 顯眼提醒（最高權限、教練頁最上方）----
+    function renderHorsePickAlert() {
+      const today = todayStr();
+      const list = bookings.filter(b => pendingPick(b) && b.date >= addDays(today, -60)).sort((a, b) => (a.date + a.slot).localeCompare(b.date + b.slot));
+      const isCoach = currentUser && currentUser.role === 'coach';
+      const mine = isCoach ? list.filter(b => b.horsePick === '自選') : list;
+      const nSelf = list.filter(b => b.horsePick === '自選').length, nNone = list.filter(b => b.horsePick === '未選').length;
+      ['admin-pick-alert', 'coach-pick-alert'].forEach(id => {
+        const box = document.getElementById(id); if (!box) return;
+        const coachBox = id === 'coach-pick-alert';
+        const rows = coachBox ? mine : list;
+        if (!currentUser || (!coachBox && currentUser.role !== 'admin') || !rows.length) { box.innerHTML = ''; box.classList.add('hidden'); return; }
+        box.classList.remove('hidden');
+        const head = coachBox && isCoach
+          ? `🙋 全場共有 <span class="text-2xl">${rows.length}</span> 堂「自選馬」課程尚未指定馬匹（各教練皆可互相指定）`
+          : `🐴 尚有 <span class="text-2xl">${nNone + nSelf}</span> 堂課未確定馬匹：❓未選 <span class="text-2xl text-red-700">${nNone}</span> 堂（需最高權限補登）／🙋自選 <span class="text-2xl text-blue-700">${nSelf}</span> 堂（待教練指定）`;
+        const tip = coachBox && isCoach ? '到「本週大課表」點藍色「自選」課堂即可指定馬匹並儲存。' : (coachBox ? '最高權限：點下方課堂可直接補登馬匹。' : '點下方課堂可直接補登馬匹（未選＝紅、自選＝藍）。');
+        const canFix = currentUser.role === 'admin' || (isCoach);
+        box.innerHTML = `<div class="bg-red-50 border-2 border-red-400 rounded-xl p-3 shadow animate-pulse-slow">
+          <div class="font-black text-red-800 text-sm sm:text-base">${head}</div>
+          <div class="text-[11px] text-red-700 mt-0.5">${tip}</div>
+          <div class="flex flex-wrap gap-1.5 mt-2 max-h-40 overflow-y-auto">${rows.slice(0, 60).map(b => {
+            const cls = b.horsePick === '自選' ? 'bg-blue-100 border-blue-300 text-blue-800' : 'bg-red-100 border-red-300 text-red-800';
+            const act = currentUser.role === 'admin' ? `openAdminEditBookingModal('${sid(b.id)}')` : (b.horsePick === '自選' ? `openCoachPickHorse('${sid(b.id)}')` : '');
+            return `<button type="button" ${canFix && act ? `onclick="${act}"` : 'disabled'} class="text-[11px] px-2 py-1 rounded-lg border font-bold ${cls}">${b.horsePick === '自選' ? '🙋' : '❓'} ${esc(b.date.slice(5))} ${esc(b.slot)}｜${esc(b.memberName)}｜${esc(bookingCoachNames(b))}</button>`;
+          }).join('')}${rows.length > 60 ? `<span class="text-[11px] text-red-700">…另 ${rows.length - 60} 堂</span>` : ''}</div></div>`;
+      });
+    }
+    // 教練替「自選」課堂指定馬匹
+    let coachPickBookingId = null;
+    function openCoachPickHorse(bookingId) {
+      if (!requireRole('coach', 'admin')) return;
+      const b = bookings.find(x => x.id === bookingId); if (!b) return;
+      coachPickBookingId = bookingId;
+      document.getElementById('cph-info').textContent = `${b.date} ${b.slot}｜${b.memberName}｜${b.course}`;
+      fillHorseSelect('cph-horse', b.date, '');
+      const sel = document.getElementById('cph-horse');
+      [...sel.options].forEach(o => { if (o.value[0] === '_') o.remove(); });
+      sel.insertAdjacentHTML('afterbegin', '<option value="" selected>請選擇馬匹</option>');
+      document.getElementById('modal-coach-pick-horse').classList.remove('hidden');
+    }
+    async function submitCoachPickHorse() {
+      if (!requireRole('coach', 'admin')) return;
+      const hid = document.getElementById('cph-horse').value;
+      const h = horses.find(x => x.id === hid); if (!h) { alert('請選擇馬匹！'); return; }
+      const b = bookings.find(x => x.id === coachPickBookingId); if (!b) return;
+      const blk = horseBlockReason(h, b.date); if (blk) { alert(`${h.name}：${blk}`); return; }
+      if (bookings.some(x => x.id !== b.id && x.status !== '已取消' && x.date === b.date && x.slot === b.slot && (x.horseIds && x.horseIds.length ? x.horseIds : [x.horseId]).includes(h.id))) { alert(`${h.name} 在 ${b.slot} 已有其他課程！`); return; }
+      const { error } = await sb.rpc('set_booking_horse', { p_booking: String(b.id), p_horse: String(h.id) });
+      if (error) { alert(/function|schema cache/i.test(error.message) ? '請先在 Supabase 執行 migration_horse_pick.sql' : error.message); return; }
+      closeModal('modal-coach-pick-horse');
+      await loadAll();
+      alert(`已指定馬匹：${h.name}`);
+      renderTimetableMatrix(); renderHorsePickAlert();
+    }
     function renderCoachHorseToday(boxId) {
+      renderHorsePickAlert();
       const box = document.getElementById(boxId || 'coach-horse-today');
       if (!box) return;
-      const today = todayStr(), cnt = {};
+      const isAdminDay = !!(currentUser && currentUser.role === 'admin');
+      const realToday = todayStr(), today = (isAdminDay && horseDayDate) ? horseDayDate : realToday, cnt = {};
       bookings.forEach(b => {
         if (b.date !== today || b.status === '已取消') return;
         const ids = b.horseIds && b.horseIds.length ? b.horseIds : [b.horseId];
@@ -3231,11 +3892,13 @@
       const total = list.reduce((sum, x) => sum + x.n, 0);
       const chip = (k, label, n) => `<button type="button" onclick="setHorseTodayFilter('${k}')" class="px-2.5 py-1 text-[11px] rounded-lg border font-bold ${horseTodayFilter === k ? 'bg-stone-900 text-white border-stone-900' : 'bg-white text-stone-600 hover:bg-stone-50'}">${label} <span class="${horseTodayFilter === k ? 'text-amber-300' : 'text-stone-400'}">${n}</span></button>`;
       const filterBar = `<div class="flex flex-wrap items-center gap-1.5 mt-2">${chip('all', '全部', allN)}${HORSE_CATEGORIES.map(c => chip(c, (HORSE_CAT_ICON[c] || '') + c, catN(c))).join('')}</div>`;
-      box.innerHTML = `<div class="flex items-baseline justify-between gap-2 flex-wrap"><h4 class="font-bold text-sm text-stone-800">🐴 今日各馬匹預計上課堂數 <span class="text-[11px] text-stone-400 font-normal">${esc(today)}</span></h4><span class="text-xs font-bold text-stone-600">${horseTodayFilter === 'all' ? '全場' : esc(horseTodayFilter)}共 ${total} 堂</span></div>`
+      box.innerHTML = `<div class="flex items-baseline justify-between gap-2 flex-wrap"><h4 class="font-bold text-sm text-stone-800 flex flex-wrap items-center gap-1.5">🐴 ${today === realToday ? '今日' : esc(today.slice(5)) + ' '}各馬匹預計上課堂數 ${isAdminDay
+          ? `<span class="inline-flex items-center gap-1 font-normal"><button type="button" onclick="setHorseDayDate(addDays('${esc(today)}', -1))" class="px-1.5 py-0.5 border rounded text-[11px] bg-white hover:bg-stone-50">‹ 前一天</button><input type="date" value="${esc(today)}" onchange="setHorseDayDate(this.value)" class="border rounded px-1.5 py-0.5 text-[11px] font-bold"><button type="button" onclick="setHorseDayDate(addDays('${esc(today)}', 1))" class="px-1.5 py-0.5 border rounded text-[11px] bg-white hover:bg-stone-50">後一天 ›</button>${today !== realToday ? `<button type="button" onclick="setHorseDayDate('')" class="px-1.5 py-0.5 border border-amber-300 rounded text-[11px] bg-amber-50 text-amber-800 font-bold">回今天</button>` : ''}</span>`
+          : `<span class="text-[11px] text-stone-400 font-normal">${esc(today)}</span>`}</h4><span class="text-xs font-bold text-stone-600">${horseTodayFilter === 'all' ? '全場' : esc(horseTodayFilter)}共 ${total} 堂</span></div>`
         + filterBar
         + `<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 mt-2">`
         + (list.length ? list.map(({ h, n }) => {
-          const rest = h.status !== '待命出勤' ? h.status : (horseRestOn(h.id, today) ? '今日排休' : '');
+          const rest = h.status !== '待命出勤' ? h.status : (horseRestOn(h.id, today) ? (today === realToday ? '今日排休' : '當日排休') : '');
           return `<div class="rounded-lg border px-3 py-2 flex items-center justify-between gap-2 ${n ? 'bg-amber-50 border-amber-300' : 'bg-stone-50 border-stone-200'}"><span class="min-w-0"><span class="block font-bold text-sm truncate">${esc(h.name.split(' ')[0])}</span>${rest ? `<span class="block text-[10px] text-red-600 font-bold">${esc(rest)}</span>` : ''}</span><span class="text-xl font-black ${n ? 'text-amber-700' : 'text-stone-300'}">${n}<span class="text-[10px] font-normal ml-0.5">堂</span></span></div>`;
         }).join('') : '<div class="text-xs text-stone-400 col-span-full">沒有符合的馬匹</div>')
         + `</div>`;
@@ -3257,7 +3920,18 @@
 
     // ---------- 本週大課表：日期 > 教練 > 會員/馬匹，縱軸為時間 ----------
     // 課堂的全部馬匹／教練名稱（特殊活動可能多教練、多馬）
+    // ---- 馬匹「自選／未選」----
+    const HORSE_PICK_OPTS = '<option value="__self">🙋 自選（由教練於大課表指定馬匹）</option><option value="__none">❓ 未選（之後由最高權限補登馬匹）</option>';
+    function horsePickOf(v) { return v === '__self' ? '自選' : v === '__none' ? '未選' : ''; }
+    function horseIdOf(v) { return (v === '__self' || v === '__none') ? null : (v || null); }
+    function pendingPick(b) { return !!(b && b.horsePick && !b.horseId && b.status !== '已取消'); }
+    async function saveHorsePick(bookingId, pick) {
+      if (!bookingId) return null;
+      const { error } = await sb.rpc('set_horse_pick', { p_booking: String(bookingId), p_pick: pick || null });
+      return error ? (/function|schema cache/i.test(error.message) ? '請先在 Supabase 執行 migration_horse_pick.sql' : error.message) : null;
+    }
     function bookingHorseNames(b) {
+      if (pendingPick(b)) return b.horsePick === '自選' ? '🙋自選（待教練指定）' : '❓未選（待補登）';
       return (b.horseIds && b.horseIds.length ? b.horseIds : [b.horseId]).map(id => horses.find(x => x.id === id)?.name.split(' ')[0] || '待派馬').join('、');
     }
     function bookingCoachNames(b) {
@@ -3388,7 +4062,7 @@
         body += `<tr><td class="p-1.5 text-center font-bold bg-stone-50 border border-stone-200 text-stone-700 sticky left-0 z-10">${esc(s.time)}</td>`;
         days.forEach(d => {
           coachesOn(d).forEach(c => {
-            const leave = coachLeaves.some(l => l.coachId === c.id && l.date === d);
+            const leave = coachOffAt(c.id, d, s.time);
             if (leave) {
               body += `<td class="p-1 border border-stone-200 bg-stone-200 text-center text-stone-400 text-[10px]">休假</td>`;
               return;
@@ -3399,12 +4073,17 @@
               return;
             }
             const h = horses.find(x => x.id === b.horseId);
-            const settled = b.status === '已結課';
+            const cc = courseCellClass(b);
+            const isSettled = b.status === '已結課';
             const canOpen = currentUser && (currentUser.role === 'admin' || currentUser.role === 'coach');
-            body += `<td class="p-1 border ${settled ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-amber-50 border-amber-200 text-stone-800'} ${canOpen ? 'cursor-pointer hover:brightness-95' : ''}"
+            body += `<td class="p-1 border ${cc.bg} ${cc.border} ${cc.text} ${canOpen ? 'cursor-pointer hover:brightness-95' : ''}"
                          ${canOpen ? `onclick="handleTimetableCellClick('${sid(b.id)}', '${sid(b.coachId)}')"` : ''} title="${esc(b.course)}">
-                       <div class="font-bold text-[11px] leading-tight break-words whitespace-normal max-w-[130px]">${esc(b.memberName)}${isPendingSign(b) ? ' <span class="text-red-600">●</span>' : ''}</div>
-                       <div class="text-[10px] text-stone-600 leading-tight break-words whitespace-normal max-w-[130px]">馬：${esc(bookingHorseNames(b))}</div>
+                       <div class="font-bold text-[11px] leading-tight break-words whitespace-normal max-w-[130px] flex items-center gap-1">
+                         <span>${esc(b.memberName)}</span>
+                         <span class="text-[8px] px-1 rounded shrink-0 ${isSettled ? 'bg-emerald-200 text-emerald-800' : 'bg-amber-200 text-amber-800'}">${esc(b.status)}</span>
+                         ${isPendingSign(b) ? '<span class="text-red-600">●</span>' : ''}
+                       </div>
+                       <div class="text-sm font-extrabold leading-tight break-words whitespace-normal max-w-[130px] ${pendingPick(b) ? (b.horsePick === '自選' ? 'text-blue-700 bg-blue-100 rounded px-0.5' : 'text-red-700 bg-red-100 rounded px-0.5') : 'text-stone-700'}">馬：${esc(bookingHorseNames(b))}</div>
                        <div class="text-[10px] text-stone-600 leading-tight break-words whitespace-normal max-w-[130px]">${esc(b.course)}／${esc(b.courseLevel||'一般課程')}</div>
                        <div class="max-w-[130px]">${bookingMultiLine(b)}</div>
                        <div class="text-[9px] text-stone-500 leading-tight truncate max-w-[130px]">${esc(phoneFor(b.memberPhone))}</div>
@@ -3683,7 +4362,7 @@
         `;
 
         colCoaches.forEach(c => {
-          const isLeave = coachLeaves.some(l => l.coachId === c.id && l.date === curDate);
+          const isLeave = coachOffAt(c.id, curDate, s.time);
           if (isLeave) {
             rowHtml += `<td class="p-2 border border-stone-200 bg-stone-100 text-center text-stone-400 font-semibold timetable-cell">休假</td>`;
           } else {
@@ -3691,15 +4370,14 @@
             if (b) {
               const h = horses.find(horse => horse.id === b.horseId);
               const isSettled = b.status === '已結課';
+              const cc = courseCellClass(b);
               rowHtml += `
-                <td class="p-1.5 sm:p-2 border border-stone-200 timetable-cell cursor-pointer ${
-                  isSettled ? 'bg-emerald-50 text-emerald-900' : 'bg-amber-50 text-stone-800'
-                }" onclick="handleTimetableCellClick('${sid(b.id)}', '${sid(c.id)}')">
+                <td class="p-1.5 sm:p-2 border border-stone-200 timetable-cell cursor-pointer ${cc.bg} ${cc.text}" onclick="handleTimetableCellClick('${sid(b.id)}', '${sid(c.id)}')">
                   <div class="font-bold flex items-center justify-between">
                     <span>${esc(b.memberName)}</span>
                     <span class="text-[9px] px-1 rounded ${isSettled ? 'bg-emerald-200 text-emerald-800' : 'bg-amber-200 text-amber-800'}">${esc(b.status)}</span>
                   </div>
-                  <div class="text-[10px] text-stone-600 break-words whitespace-normal mt-0.5">馬：${esc(bookingHorseNames(b))}</div>
+                  <div class="text-sm font-extrabold break-words whitespace-normal mt-0.5 ${pendingPick(b) ? (b.horsePick === '自選' ? 'text-blue-700 bg-blue-100 rounded px-0.5' : 'text-red-700 bg-red-100 rounded px-0.5') : 'text-stone-700'}">馬：${esc(bookingHorseNames(b))}</div>
                   <div class="text-[10px] text-stone-600 break-words whitespace-normal">${esc(b.course)}／${esc(b.courseLevel||'一般課程')}</div>
                   ${bookingMultiLine(b)}
                   <div class="text-[9px] text-stone-500 truncate">${esc(phoneFor(b.memberPhone))}</div>
@@ -3707,7 +4385,10 @@
                 </td>
               `;
             } else {
-              rowHtml += `<td class="p-2 border border-stone-200 text-center text-stone-300 timetable-cell">空</td>`;
+              // 最高權限：點空白時段，直接開啟該時段的手動新增課程視窗
+              rowHtml += (!pfx && currentUser && currentUser.role === 'admin' && curDate >= todayStr())
+                ? `<td class="p-2 border border-stone-200 text-center text-stone-300 timetable-cell cursor-pointer hover:bg-amber-50 hover:text-amber-600 group" title="點一下新增課程" onclick="openAdminCreateBookingFromCell('${sid(curDate)}', '${String(s.time).replace(/[^0-9:]/g,'')}', '${sid(c.id)}')"><span class="group-hover:hidden">空</span><span class="hidden group-hover:inline font-bold">＋ 新增</span></td>`
+                : `<td class="p-2 border border-stone-200 text-center text-stone-300 timetable-cell">空</td>`;
             }
           }
         });
@@ -3721,7 +4402,7 @@
       if (!currentUser) return;
       // 教練可互相核銷彼此的課堂
       const bk = bookings.find(x => x.id === bookingId);
-      if (currentUser.role === 'coach') return; // 教練端只看課表，不再核實課程
+      if (currentUser.role === 'coach') { if (bk && pendingPick(bk) && bk.horsePick === '自選') openCoachPickHorse(bookingId); return; } // 教練端只看課表；唯「自選馬」課堂可由教練指定馬匹
       if (currentUser.role === 'admin') { openAdminEditBookingModal(bookingId); return; }
     }
 
@@ -3773,7 +4454,7 @@
       const coachSel = document.getElementById('admin-edit-book-coach');
       coachSel.innerHTML = activeCoaches(b.coachId).map(c => `<option value="${esc(c.id)}" ${c.id === b.coachId ? 'selected' : ''}>${esc(c.name)}</option>`).join('');
       const horseSel = document.getElementById('admin-edit-book-horse');
-      fillHorseSelect('admin-edit-book-horse', b.date, b.horseId);
+      fillHorseSelect('admin-edit-book-horse', b.date, b.horseId || (b.horsePick === '自選' ? '__self' : b.horsePick === '未選' ? '__none' : undefined));
       updateAdminEditSpecialMode();
       if (b.course === '特殊活動') {
         const setMulti=(id, vals)=>{const el=document.getElementById(id);Array.from(el.options).forEach(o=>o.selected=(vals||[]).includes(o.value));};
@@ -3786,8 +4467,10 @@
     async function saveAdminEditBooking() {
       if (!requireRole('admin')) return;
       const { error } = await sb.rpc('edit_lesson', { p_booking: activeAdminEditBookingId, p_member: document.getElementById('admin-edit-book-member').value, p_date: document.getElementById('admin-edit-book-date').value,
-        p_slot: document.getElementById('admin-edit-book-slot').value, p_course: document.getElementById('admin-edit-book-course').value, p_coach: document.getElementById('admin-edit-book-coach').value, p_horse: document.getElementById('admin-edit-book-horse').value, p_level: document.getElementById('admin-edit-book-level').value, p_flex: Number(document.getElementById('admin-edit-book-flex').value || 0), p_slots: document.getElementById('admin-edit-book-course').value === '特殊活動' ? Array.from(document.getElementById('admin-edit-book-slot').selectedOptions).map(o=>o.value) : null, p_coaches: document.getElementById('admin-edit-book-course').value === '特殊活動' ? Array.from(document.getElementById('admin-edit-book-coach').selectedOptions).map(o=>o.value) : null, p_horses: document.getElementById('admin-edit-book-course').value === '特殊活動' ? Array.from(document.getElementById('admin-edit-book-horse').selectedOptions).map(o=>o.value) : null, p_note: document.getElementById('admin-edit-book-note').value.trim().slice(0, 500) });
+        p_slot: document.getElementById('admin-edit-book-slot').value, p_course: document.getElementById('admin-edit-book-course').value, p_coach: document.getElementById('admin-edit-book-coach').value, p_horse: horseIdOf(document.getElementById('admin-edit-book-horse').value), p_level: document.getElementById('admin-edit-book-level').value, p_flex: Number(document.getElementById('admin-edit-book-flex').value || 0), p_slots: document.getElementById('admin-edit-book-course').value === '特殊活動' ? Array.from(document.getElementById('admin-edit-book-slot').selectedOptions).map(o=>o.value).filter(v=>v[0]!=='_') : null, p_coaches: document.getElementById('admin-edit-book-course').value === '特殊活動' ? Array.from(document.getElementById('admin-edit-book-coach').selectedOptions).map(o=>o.value).filter(v=>v[0]!=='_') : null, p_horses: document.getElementById('admin-edit-book-course').value === '特殊活動' ? Array.from(document.getElementById('admin-edit-book-horse').selectedOptions).map(o=>o.value).filter(v=>v[0]!=='_') : null, p_note: document.getElementById('admin-edit-book-note').value.trim().slice(0, 500) });
       if (error) { alert(error.message); return; }
+      { const hv = document.getElementById('admin-edit-book-horse').value, isSp = document.getElementById('admin-edit-book-course').value === '特殊活動';
+        const e2 = await saveHorsePick(activeAdminEditBookingId, isSp ? null : horsePickOf(hv)); if (e2 && (horsePickOf(hv))) alert('⚠ 內容已更新，但「' + horsePickOf(hv) + '」標記失敗：' + e2); }
       await loadAll();
       alert('預約內容已更新！');
       closeModal('modal-admin-edit-booking');
@@ -3818,9 +4501,37 @@
     }
     function updateAdminCreateSpecialMode(){const special=document.getElementById('admin-book-course').value==='特殊活動';[['admin-book-slot',4],['admin-book-coach',4],['admin-book-horse',4]].forEach(([id,size])=>{const el=document.getElementById(id);el.multiple=special;el.size=special?size:1;});}
 
+    // 從大課表點空白時段開啟：日期、時段、教練都先帶入，只要再選學員
+    function openAdminCreateBookingFromCell(date, slot, coachId) {
+      if (!requireRole('admin')) return;
+      openAdminCreateBookingModal();
+      document.getElementById('admin-book-date').value = date;
+      document.getElementById('admin-book-slot').value = slot;
+      const cs = document.getElementById('admin-book-coach');
+      if ([...cs.options].some(o => o.value === coachId)) cs.value = coachId;
+      adminBookCoachLocked = true;     // 教練以點選的欄位為準，不被會員的負責教練蓋掉（仍可手動更改）
+      fillHorseSelect('admin-book-horse', date);
+      updateRecurUI();
+      const si = document.getElementById('admin-book-member-search'); if (si) si.focus();
+    }
+    // 學員下拉選單：可用姓名或電話搜尋（電話可輸入部分數字）
+    function filterAdminBookMembers(reset) {
+      const sel = document.getElementById('admin-book-member'), hint = document.getElementById('admin-book-member-hint');
+      const q = document.getElementById('admin-book-member-search').value.trim().toLowerCase(), qd = q.replace(/\D/g, '');
+      const prev = reset ? '' : sel.value;
+      const list = members.filter(m => !q || m.name.toLowerCase().includes(q) || (qd.length >= 2 && String(m.phone).replace(/\D/g, '').includes(qd)) || String(m.username).toLowerCase().includes(q));
+      sel.innerHTML = '<option value="">— 請搜尋或選擇學員 —</option>' + list.map(m => `<option value="${esc(m.id)}">${esc(m.name)}${m.phone ? '｜' + esc(m.phone) : ''} (${esc(m.balance)}堂)</option>`).join('');
+      if (prev && list.some(m => m.id === prev)) sel.value = prev;
+      else if (q && list.length === 1) sel.value = list[0].id;       // 只剩一位就直接選好
+      hint.textContent = q ? (list.length ? `找到 ${list.length} 位` : '找不到符合的學員') : `共 ${members.length} 位學員，可輸入姓名或電話搜尋`;
+      applyMemberDefaultCoach();
+    }
+    let adminBookCoachLocked = false;
     function openAdminCreateBookingModal() {
       if (!requireRole('admin')) return;
-      document.getElementById('admin-book-member').innerHTML = members.map(m => `<option value="${esc(m.id)}">${esc(m.name)} (${esc(m.balance)}堂)</option>`).join('');
+      adminBookCoachLocked = false;
+      document.getElementById('admin-book-member-search').value = '';
+      filterAdminBookMembers(true);
       document.getElementById('admin-book-slot').innerHTML = TIME_SLOTS.map(s => `<option value="${esc(s.time)}">${esc(s.time)}</option>`).join('');
       document.getElementById('admin-book-coach').innerHTML = activeCoaches().map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
       fillHorseSelect('admin-book-horse', document.getElementById('admin-book-date').value);
@@ -3835,11 +4546,13 @@
 
     async function submitAdminCreateBooking() {
       if (!requireRole('admin')) return;
+      if (!document.getElementById('admin-book-member').value) { alert('請先搜尋並選擇學員！'); return; }
       if (document.getElementById('admin-book-recur').checked) return submitRecurringBooking();
       if(document.getElementById('admin-book-course').value==='特殊活動' && (!document.getElementById('admin-book-slot').selectedOptions.length || !document.getElementById('admin-book-coach').selectedOptions.length || !document.getElementById('admin-book-horse').selectedOptions.length)){alert('特殊活動請至少選擇一個時段、一位教練及一匹馬。');return;}
-      const { error } = await sb.rpc('book_lesson', { p_member: document.getElementById('admin-book-member').value, p_date: document.getElementById('admin-book-date').value, p_slot: document.getElementById('admin-book-slot').value,
-        p_course: document.getElementById('admin-book-course').value, p_coach: document.getElementById('admin-book-coach').value, p_horse: document.getElementById('admin-book-horse').value, p_level: document.getElementById('admin-book-level').value, p_flex: Number(document.getElementById('admin-book-flex').value||0), p_slots: document.getElementById('admin-book-course').value==='特殊活動'?Array.from(document.getElementById('admin-book-slot').selectedOptions).map(o=>o.value):null, p_coaches: document.getElementById('admin-book-course').value==='特殊活動'?Array.from(document.getElementById('admin-book-coach').selectedOptions).map(o=>o.value):null, p_horses: document.getElementById('admin-book-course').value==='特殊活動'?Array.from(document.getElementById('admin-book-horse').selectedOptions).map(o=>o.value):null, p_note: document.getElementById('admin-book-note').value.trim().slice(0, 500) });
+      const { data: newBkId, error } = await sb.rpc('book_lesson', { p_member: document.getElementById('admin-book-member').value, p_date: document.getElementById('admin-book-date').value, p_slot: document.getElementById('admin-book-slot').value,
+        p_course: document.getElementById('admin-book-course').value, p_coach: document.getElementById('admin-book-coach').value, p_horse: horseIdOf(document.getElementById('admin-book-horse').value), p_level: document.getElementById('admin-book-level').value, p_flex: Number(document.getElementById('admin-book-flex').value||0), p_slots: document.getElementById('admin-book-course').value==='特殊活動'?Array.from(document.getElementById('admin-book-slot').selectedOptions).map(o=>o.value).filter(v=>v[0]!=='_'):null, p_coaches: document.getElementById('admin-book-course').value==='特殊活動'?Array.from(document.getElementById('admin-book-coach').selectedOptions).map(o=>o.value).filter(v=>v[0]!=='_'):null, p_horses: document.getElementById('admin-book-course').value==='特殊活動'?Array.from(document.getElementById('admin-book-horse').selectedOptions).map(o=>o.value).filter(v=>v[0]!=='_'):null, p_note: document.getElementById('admin-book-note').value.trim().slice(0, 500) });
       if (error) { alert(error.message); return; }
+      { const pk = document.getElementById('admin-book-course').value === '特殊活動' ? '' : horsePickOf(document.getElementById('admin-book-horse').value); if (pk) { const e2 = await saveHorsePick(newBkId, pk); if (e2) alert('⚠ 排課成功，但「' + pk + '」標記失敗：' + e2); } }
       await loadAll();
       document.getElementById('admin-book-note').value = '';
       alert('排課成功！' + lowBalanceNote(document.getElementById('admin-book-member').value));
@@ -3853,16 +4566,16 @@
       if (g('admin-book-course') === '特殊活動') { alert('特殊活動不支援固定每週排課，請取消勾選「固定每週」。'); return; }
       const dates = recurDates().filter(d => d >= todayStr());
       if (!dates.length) { alert('沒有可建立的日期：請勾選上課日，且日期不能是過去。'); return; }
-      const mem = members.find(m => m.id === g('admin-book-member')), coach = coaches.find(c => c.id === g('admin-book-coach')), horse = horses.find(h => h.id === g('admin-book-horse'));
+      const mem = members.find(m => m.id === g('admin-book-member')), coach = coaches.find(c => c.id === g('admin-book-coach')), horse = horses.find(h => h.id === g('admin-book-horse')) || { name: horsePickOf(g('admin-book-horse')) };
       if (!confirm(`確定為「${mem ? mem.name : ''}」建立 ${dates.length} 堂固定課程？\n${dates[0]} ～ ${dates[dates.length - 1]}\n時段 ${g('admin-book-slot')}｜${coach ? coach.name : ''}｜${horse ? horse.name : ''}\n\n某天若有衝突（馬匹排休、教練休假、時段已滿等）會略過並列出原因。`)) return;
       const btn = document.querySelector('#modal-admin-create-booking button[onclick="submitAdminCreateBooking()"]');
       if (btn) btn.disabled = true;
       const ok = [], fail = [];
       try {
         for (const d of dates) {
-          const { error } = await sb.rpc('book_lesson', { p_member: g('admin-book-member'), p_date: d, p_slot: g('admin-book-slot'), p_course: g('admin-book-course'), p_coach: g('admin-book-coach'), p_horse: g('admin-book-horse'),
+          const { data: rid, error } = await sb.rpc('book_lesson', { p_member: g('admin-book-member'), p_date: d, p_slot: g('admin-book-slot'), p_course: g('admin-book-course'), p_coach: g('admin-book-coach'), p_horse: horseIdOf(g('admin-book-horse')),
             p_level: g('admin-book-level'), p_flex: Number(g('admin-book-flex') || 0), p_slots: null, p_coaches: null, p_horses: null, p_note: g('admin-book-note').trim().slice(0, 500) });
-          if (error) fail.push(`${d}：${error.message}`); else ok.push(d);
+          if (error) fail.push(`${d}：${error.message}`); else { ok.push(d); const pk = horsePickOf(g('admin-book-horse')); if (pk) { const e2 = await saveHorsePick(rid, pk); if (e2) fail.push(`${d}：已排課但${pk}標記失敗（${e2}）`); } }
         }
       } finally { if (btn) btn.disabled = false; }
       await loadAll();
@@ -3871,6 +4584,20 @@
     }
 
     let activeAdminCancelBookingId = null;
+    // 從大課表「編輯課程」視窗直接刪除課程
+    async function deleteLessonFromEdit() {
+      if (!requireRole('admin')) return;
+      const id = activeAdminEditBookingId;
+      const b = bookings.find(x => x.id === id); if (!b) { alert('找不到這堂課。'); return; }
+      const settled = b.status === '已結課';
+      if (!confirm(`確定永久刪除這堂課？\n\n${b.date} ${b.slot}｜${b.memberName}｜${b.course}\n狀態：${b.status}${settled ? '\n\n⚠ 這堂課已報到／已結課，刪除後會依資料庫規則退還實扣堂數。' : ''}\n\n刪除後無法復原。`)) return;
+      const { error } = await sb.rpc('delete_lesson', { p_booking: id });
+      if (error) { alert('刪除失敗：' + error.message); return; }
+      closeModal('modal-admin-edit-booking');
+      await loadAll();
+      renderAdminView(); renderTimetableMatrix();
+      alert('課程已刪除。');
+    }
     async function deleteLessonAdmin(id){if(!requireRole('admin'))return;const b=bookings.find(x=>x.id===id);if(!b)return;if(!confirm(`確定永久刪除課堂？\n${b.date} ${b.slot}｜${b.memberName}｜${b.course}\n已報到課堂會依資料庫規則退還實扣堂數。`))return;const {error}=await sb.rpc('delete_lesson',{p_booking:id});if(error){alert(error.message);return;}await loadAll();renderAdminView();renderTimetableMatrix();alert('課堂已刪除。');}
 
     function openAdminCancelModal(bookingId) {
@@ -4850,17 +5577,32 @@
         sel.disabled = false;
       }
       document.getElementById('leave-reason').value = '';
+      const ts = TIME_SLOTS.map(x => x.time), endOpts = [...ts.slice(1), '21:00'];
+      document.getElementById('leave-start').innerHTML = ts.map(t => `<option value="${t}">${t}</option>`).join('');
+      document.getElementById('leave-end').innerHTML = endOpts.map(t => `<option value="${t}">${t}</option>`).join('');
+      document.getElementById('leave-mode').value = 'day'; updateLeaveMode();
       document.getElementById('modal-coach-leave').classList.remove('hidden');
+    }
+    function updateLeaveMode() {
+      const h = document.getElementById('leave-mode').value === 'hours';
+      document.getElementById('leave-hours-row').classList.toggle('hidden', !h);
+      document.getElementById('leave-hours-hint').classList.toggle('hidden', !h);
     }
     async function submitCoachLeave() {
       if (!requireRole('coach', 'admin')) return;
       const date = document.getElementById('leave-date').value;
       if (!isValidDate(date)) { alert('請選擇休假日期！'); return; }
       const coachId = currentUser.role === 'coach' ? currentUser.coachId : document.getElementById('leave-coach-select').value;
-      const { error } = await sb.rpc('add_leave', { p_coach: coachId, p_date: date, p_reason: document.getElementById('leave-reason').value.trim() });
-      if (error) { alert(error.message); return; }
+      const hoursMode = document.getElementById('leave-mode').value === 'hours';
+      const st = document.getElementById('leave-start').value, en = document.getElementById('leave-end').value;
+      if (hoursMode && st >= en) { alert('結束時間要晚於開始時間！'); return; }
+      const reason = document.getElementById('leave-reason').value.trim();
+      const { error } = hoursMode
+        ? await sb.rpc('add_leave_hours', { p_coach: coachId, p_date: date, p_start: st, p_end: en, p_reason: reason })
+        : await sb.rpc('add_leave', { p_coach: coachId, p_date: date, p_reason: reason });
+      if (error) { alert(/add_leave_hours|schema cache/i.test(error.message) ? '請先在 Supabase 執行 migration_coach_leave_hours.sql' : error.message); return; }
       await loadAll();
-      alert(`已登記 ${date} 休假！`);
+      alert(hoursMode ? `已登記 ${date} ${st}–${en} 休假！` : `已登記 ${date} 休假！`);
       closeModal('modal-coach-leave');
       updateCoachAndHorseDropdowns();
       renderTimetableMatrix();
@@ -4943,7 +5685,7 @@
       if (currentUser && (currentUser.role === 'admin' || currentUser.role === 'coach' || currentUser.role === 'service')) {
         pickerBox.classList.remove('hidden');
         pickerBox.classList.add('block');
-        activeMember = members.find(m => m.id === adminTargetMemberId) || (currentUser.role === 'service' ? null : members[0]);
+        activeMember = members.find(m => m.id === adminTargetMemberId) || null;
         const input = document.getElementById('admin-member-search-input');
         if (activeMember && !input.value) input.value = `${nameView(activeMember.name)} (${phoneView(activeMember.phone)})`;
         badgeFor.classList.remove('hidden');
@@ -4956,7 +5698,7 @@
       }
 
       if (!activeMember) {
-        document.getElementById('mem-name').textContent = (currentUser && currentUser.role === 'service') ? '請先搜尋並選擇學員' : '查無會員資料';
+        document.getElementById('mem-name').textContent = (currentUser && ['service', 'admin', 'coach'].includes(currentUser.role)) ? '請先搜尋並選擇學員' : '查無會員資料';
         ['mem-username', 'mem-balance', 'mem-attended'].forEach(id => document.getElementById(id).textContent = '-');
         document.getElementById('my-booking-list').innerHTML = '';
         const fl = document.getElementById('my-feedback-list'); if (fl) fl.innerHTML = '';
@@ -5216,7 +5958,7 @@
         html += `<tr><td class="p-2 text-center font-bold bg-stone-50 border border-stone-200 text-stone-700">${esc(s.time)}</td>`;
         colCoaches.forEach(c => {
           const b = list.find(x => (x.slots && x.slots.length ? x.slots : [x.slot]).includes(s.time) && (x.coachIds && x.coachIds.length ? x.coachIds : [x.coachId]).includes(c.id));
-          if (!b) { html += coachLeaves.some(l => l.coachId === c.id && l.date === date) ? '<td class="p-2 border border-stone-200 bg-stone-100 text-center text-stone-400">休假</td>' : '<td class="p-2 border border-stone-200 text-center text-stone-300">空</td>'; return; }
+          if (!b) { html += coachOffAt(c.id, date, s.time) ? '<td class="p-2 border border-stone-200 bg-stone-100 text-center text-stone-400">休假</td>' : '<td class="p-2 border border-stone-200 text-center text-stone-300">空</td>'; return; }
           const p = paymentOf(b.id);
           html += `<td class="p-0 border ${p ? 'border-emerald-200' : 'border-amber-200'}"><button type="button" onclick="openCashflowModal('${sid(b.id)}')" class="w-full h-full text-left p-2 ${p ? 'bg-emerald-50 text-emerald-900' : 'bg-amber-50 text-stone-800 hover:bg-amber-100'}"><div class="font-bold">${esc(b.memberName)}</div><div class="text-[10px] text-stone-600">${esc(b.course)}／${esc(b.courseLevel || '一般課程')}</div>`
             + (p ? `<div class="mt-1 text-[11px] font-bold text-emerald-700">${esc(money(p.amount))}｜${esc(p.method)}</div>` : '<div class="mt-1 text-[10px] text-stone-400">點選登記</div>') + '</button></td>';
@@ -5324,7 +6066,7 @@
       TIME_SLOTS.forEach(s=>{
         html+='<tr><td class="p-2 text-center font-bold bg-stone-50 border border-stone-200 text-stone-700">'+esc(s.time)+(s.needConfirm?'<div class="text-[8px] font-normal text-amber-500">確認</div>':'')+'</td>';
         colCoaches.forEach(c=>{
-          if(coachLeaves.some(l=>l.coachId===c.id&&l.date===today)){html+='<td class="p-2 border border-stone-200 bg-stone-100 text-center text-stone-400">休假</td>';return;}
+          if(coachOffAt(c.id,today,s.time)){html+='<td class="p-2 border border-stone-200 bg-stone-100 text-center text-stone-400">休假</td>';return;}
           const b=list.find(x=>(x.slots&&x.slots.length?x.slots:[x.slot]).includes(s.time)&&(x.coachIds&&x.coachIds.length?x.coachIds:[x.coachId]).includes(c.id));
           if(!b){html+='<td class="p-2 border border-stone-200 text-center text-stone-300">空</td>';return;}
           const done=b.status==='已結課';
@@ -5438,7 +6180,7 @@
     let olderLoading = null, olderBlockUntil = 0;
     function mapBookings(rows) {
       const isAdminUser = !!(currentUser && currentUser.role === 'admin'), phoneById = new Map(members.map(m => [m.id, m.phone]));
-      return rows.map(x => ({ id: x.id, memberId: x.member_id, memberName: x.member_name, memberPhone: !isAdminUser ? '' : (phoneById.get(x.member_id) || ''), date: x.lesson_date, slot: x.slot_time, course: x.course_type, courseLevel: x.course_level || '一般課程', flexExtra: Number(x.flex_extra || 0), coachId: x.coach_id, horseId: x.horse_id, coachIds: x.coach_ids || [], horseIds: x.horse_ids || [], slots: x.slots || [], estCost: x.est_cost, actualCost: x.actual_cost, status: x.status, feedback: x.feedback, rating: x.rating, signature: x.signature_path, note: x.note || '' }));
+      return rows.map(x => ({ id: x.id, memberId: x.member_id, memberName: x.member_name, memberPhone: !isAdminUser ? '' : (phoneById.get(x.member_id) || ''), date: x.lesson_date, slot: x.slot_time, course: x.course_type, courseLevel: x.course_level || '一般課程', flexExtra: Number(x.flex_extra || 0), coachId: x.coach_id, horseId: x.horse_id || '', horsePick: x.horse_pick || (x.horse_id ? '' : '未選'), coachIds: x.coach_ids || [], horseIds: x.horse_ids || [], slots: x.slots || [], estCost: x.est_cost, actualCost: x.actual_cost, status: x.status, feedback: x.feedback, rating: x.rating, signature: x.signature_path, note: x.note || '' }));
     }
     function bookingWindowFrom() {
       if (!currentUser || currentUser.role === 'member') return '';            // 會員只看得到自己的，不限制
@@ -5494,7 +6236,7 @@
       const d = r.map(x => x.data);
       members = d[0].map(mapMemberRow);
       const isAdminUser = !!(currentUser && currentUser.role === 'admin'), phoneById = new Map(members.map(m => [m.id, m.phone]));
-      coaches = d[1].map(x => ({ id: x.id, name: x.name, rate: x.rate, payPerLesson: x.pay_per_lesson, active: x.active !== false }));
+      coaches = sortCoaches(d[1].map(x => ({ id: x.id, name: x.name, rate: x.rate, payPerLesson: x.pay_per_lesson, active: x.active !== false })));
       if (isAdminUser) {  // 最高權限可看到教練的登入帳號（密碼無法查看，只能重設）
         try {
           const { data: cp } = await sb.from('profiles').select('username, coach_id').eq('role', 'coach');
@@ -5504,7 +6246,11 @@
       }
       horses = d[2].map(x => ({ id: x.id, name: x.name, breed: x.breed, rate: x.rate, status: x.category === '已除役' ? '已除役' : x.status, rawStatus: x.status, category: HORSE_CATEGORIES.includes(x.category) ? x.category : (x.is_owner ? '馬主馬' : '大馬'), note: x.note, isOwner: x.category ? x.category === '馬主馬' : !!x.is_owner }));
       bookings = mapBookings(d[3]); bookingsFrom = wf;
-      coachLeaves = d[4].map(x => ({ coachId: x.coach_id, date: x.leave_date, reason: x.reason }));
+      coachLeaves = d[4].map(x => ({ id: x.id, coachId: x.coach_id, date: x.leave_date, reason: x.reason }));
+      try {
+        const lh = await fetchAll(() => sb.from('coach_leave_hours').select('*').order('leave_date').order('id'));
+        coachLeaveHours = (!lh.error && Array.isArray(lh.data)) ? lh.data.map(x => ({ id: x.id, coachId: x.coach_id, date: x.leave_date, start: x.start_time, end: x.end_time, reason: x.reason || '' })) : [];
+      } catch (e) { coachLeaveHours = []; }
       coachRoutineTasks = d[5].map(x => ({ id: x.id, coachId: x.coach_id, name: x.name, category: x.category, detail: x.detail }));
       taskCompletions = d[6].map(x => ({ taskId: x.task_id, date: x.record_date, completedTime: x.completed_time, completedBy: x.completed_by }));
       users = [];
@@ -5568,9 +6314,10 @@
       if (!t) { alert('找不到會員資料！'); return; }
       const { data, error } = await sb.rpc('book_lesson', {
         p_member: t.id, p_date: document.getElementById('booking-date').value, p_slot: selectedSlot, p_course: selectedCourse,
-        p_coach: document.getElementById('booking-coach').value, p_horse: document.getElementById('booking-horse').value,
-        p_level: document.getElementById('booking-course-level')?.value || '一般課程', p_flex: Number(document.getElementById('booking-flex-extra')?.value || 0), p_slots: selectedCourse === '特殊活動' ? selectedSpecialSlots : null, p_coaches: selectedCourse === '特殊活動' ? Array.from(document.getElementById('booking-coach').selectedOptions).map(o=>o.value) : null, p_horses: selectedCourse === '特殊活動' ? Array.from(document.getElementById('booking-horse').selectedOptions).map(o=>o.value) : null, p_note: (document.getElementById('booking-note')?.value || '').trim().slice(0, 500) });
+        p_coach: document.getElementById('booking-coach').value, p_horse: horseIdOf(document.getElementById('booking-horse').value),
+        p_level: document.getElementById('booking-course-level')?.value || '一般課程', p_flex: Number(document.getElementById('booking-flex-extra')?.value || 0), p_slots: selectedCourse === '特殊活動' ? selectedSpecialSlots : null, p_coaches: selectedCourse === '特殊活動' ? Array.from(document.getElementById('booking-coach').selectedOptions).map(o=>o.value).filter(v=>v[0]!=='_') : null, p_horses: selectedCourse === '特殊活動' ? Array.from(document.getElementById('booking-horse').selectedOptions).map(o=>o.value).filter(v=>v[0]!=='_') : null, p_note: (document.getElementById('booking-note')?.value || '').trim().slice(0, 500) });
       if (error) { alert(error.message); return; }
+      { const pk = selectedCourse === '特殊活動' ? '' : horsePickOf(document.getElementById('booking-horse').value); if (pk) { const e2 = await saveHorsePick(data, pk); if (e2) alert('⚠ 預約成功，但「' + pk + '」標記失敗：' + e2); } }
       await loadAll();
       { const ne = document.getElementById('booking-note'); if (ne) ne.value = ''; }
       alert(`預約已送出！單號：${data}` + (currentUser.role === 'member' ? '' : lowBalanceNote(t.id)));
@@ -5805,8 +6552,10 @@
         horseSelect.appendChild(opt);
       });
 
+      horseSelect.insertAdjacentHTML('beforeend', HORSE_PICK_OPTS);
       const firstAvailable = horses.find(h => !horseBlockReason(h, curDate));
-      if (firstAvailable) {
+      if (prevHorseVal === '__self' || prevHorseVal === '__none') horseSelect.value = prevHorseVal;
+      else if (firstAvailable) {
         const curSelected = horseSelect.querySelector(`option[value="${prevHorseVal}"]`);
         horseSelect.value = (!curSelected || curSelected.disabled) ? firstAvailable.id : prevHorseVal;
       }
@@ -5827,6 +6576,7 @@
       else if (selectedCourse === '體驗課程') total = 1;
       else if (selectedCourse === '晨練班') total = 2;
       else if (selectedCourse === '特殊活動') total = flex;
+      else if (coach && horsePickOf(horseId)) { document.getElementById('estimated-cost-display').innerHTML = `教練 <span class="text-base sm:text-lg font-black">${(Number(coach.rate) + (level === '進階課程' ? 1 : 0) + flex).toFixed(1)}</span> 堂＋馬匹費率（選馬後計算）`; return; }
       else if (coach && horse) total = Number(coach.rate) + Number(horse.rate) + (level === '進階課程' ? 1 : 0) + flex;
       else { document.getElementById('estimated-cost-display').textContent = '請選擇教練與馬匹'; return; }
       document.getElementById('estimated-cost-display').innerHTML = `共 <span class="text-base sm:text-lg font-black">${total.toFixed(1)}</span> 堂`;
@@ -5874,6 +6624,67 @@
       // 檢查 Session（關閉分頁即失效，閒置逾時自動登出）
       checkLocalSession();
     });
+  
+    // ---- 馬匹下拉選單：打字快速搜尋（所有選馬的地方共用）----
+    const HORSE_SEARCH_IDS = ['booking-horse', 'admin-book-horse', 'admin-edit-book-horse', 'cph-horse', 'review-actual-horse', 'sr-horse', 'inc-horse'];
+    function setupHorseSearch() {
+      HORSE_SEARCH_IDS.forEach(id => {
+        const sel = document.getElementById(id);
+        if (!sel || sel.dataset.hs) return;
+        sel.dataset.hs = '1';
+        const inp = document.createElement('input');
+        inp.type = 'search'; inp.autocomplete = 'off'; inp.id = id + '-search';
+        inp.placeholder = '🔍 打字快速搜尋馬匹（例：van、白）';
+        inp.className = 'w-full border border-amber-300 bg-amber-50/40 rounded-lg px-3 py-1.5 text-xs mb-1 focus:outline-none focus:ring-1 focus:ring-amber-500';
+        sel.parentNode.insertBefore(inp, sel);
+        const st = { all: [], picked: new Set() };
+        let obs = null;
+        const snap = () => {
+          st.all = [...sel.options].map(o => ({ v: o.value, t: o.textContent.trim(), d: o.disabled }));
+          st.picked = new Set([...sel.selectedOptions].map(o => o.value));
+        };
+        const build = (fireChange) => {
+          const q = inp.value.trim().toLowerCase();
+          const keep = sel.value;
+          if (sel.multiple) [...sel.options].forEach(o => { if (o.selected) st.picked.add(o.value); else st.picked.delete(o.value); });
+          const picked = sel.multiple ? st.picked : new Set([keep]);
+          const match = q ? st.all.filter(o => o.t.toLowerCase().includes(q)) : st.all;
+          // 目前已選的馬一律保留在清單中，避免被搜尋清掉
+          const list = q ? st.all.filter(o => match.includes(o) || picked.has(o.v)) : st.all;
+          sel.innerHTML = '';
+          list.forEach(o => { const op = document.createElement('option'); op.value = o.v; op.textContent = o.t; op.disabled = o.d; if (picked.has(o.v)) op.selected = true; sel.appendChild(op); });
+          if (q && !match.length) { const op = document.createElement('option'); op.value = '__nomatch'; op.disabled = true; op.textContent = `（找不到「${inp.value.trim()}」）`; sel.appendChild(op); }
+          let changed = false;
+          if (!sel.multiple) {
+            const avail = match.filter(o => !o.d && o.v && o.v !== '__nomatch');
+            if (q && avail.length && !avail.some(o => o.v === keep)) { sel.value = avail[0].v; changed = true; }
+            else sel.value = keep;
+            sel.size = q ? Math.max(2, Math.min(6, sel.options.length)) : 1;
+          }
+          if (obs) obs.takeRecords();   // 自己改的不算「重新載入選項」
+          if (changed && fireChange !== false) { st.auto = true; sel.dispatchEvent(new Event('change')); st.auto = false; }
+        };
+        obs = new MutationObserver(() => {   // 系統重新產生選項（換日期、開視窗）→ 重新記錄並清空搜尋
+          snap();
+          if (inp.value) { inp.value = ''; }
+          if (!sel.multiple) sel.size = 1;
+        });
+        obs.observe(sel, { childList: true });
+        snap();
+        inp.addEventListener('input', () => build());
+        inp.addEventListener('keydown', e => {
+          if (e.key === 'Enter') { e.preventDefault(); if (!sel.multiple) { inp.value = ''; build(false); } }
+          else if (e.key === 'ArrowDown') { e.preventDefault(); sel.focus(); }
+          else if (e.key === 'Escape') { inp.value = ''; build(false); }
+        });
+        sel.addEventListener('change', () => {
+          if (sel.multiple) { [...sel.options].forEach(o => { if (o.selected) st.picked.add(o.value); else st.picked.delete(o.value); }); return; }
+          if (st.auto) return;   // 打字時自動帶入第一筆，不要收合
+          if (inp.value) { inp.value = ''; build(false); }   // 點選後收合清單
+        });
+      });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupHorseSearch); else setupHorseSearch();
   </script>
-</body>
-</html>
+
+</body></html>

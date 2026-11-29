@@ -523,13 +523,19 @@
   <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#c8723e">
   <!--
-  ════════ 尼普頓馬術創藝園區 3D 導覽 · v67 ════════
+  ════════ 尼普頓馬術創藝園區 3D 導覽 · v73 ════════
   ▸ 常改的設定：搜尋「NEPTUNE_CONFIG」（營業時間、優惠碼、Google Analytics、預設語言）
   ▸ 分享預覽：網址已設定，不使用封面圖（只顯示標題與介紹）
   ▸ 測試：網址加上 ?debug=1 會顯示 FPS 與錯誤清單
   ▸ 各區介紹（中文）：搜尋「var out = Z(」；英文：搜尋「v62 多語言」與「__EN_ALL」；告示牌英文：搜尋「__EN_SIGN」
   ▸ 珍珠導覽路線與講解：搜尋「var ROUTE」
 
+  v73 背景音樂改成遊樂園旋轉木馬圓舞曲（白天風琴＋鐵琴＋鈴鼓滑哨、黃昏鐵琴版、夜晚音樂盒慢版）；拿掉晴天一直存在的低頻環境底噪，只在下雨時當雨聲
+  v72 背景音樂：瀏覽器即時演奏的原創旋律（無音樂檔、無版權問題），白天木琴鄉村小調／黃昏電鋼琴／夜晚音樂盒，跟著時段自動換曲；不自動播放，第一次點畫面才開始；「音效」按鈕同時控制音樂並記住選擇；切到別的 App 會暫停（搜尋「v72」）
+  v71 修正洗衣區鐵皮屋頂跑到右側停車場車子上方的問題（v55 對調洗衣區時座標鏡射錯誤），屋頂回到洗衣機上方、架在四根柱子上；洗衣機水管不再穿出屋頂
+  v70 停車場所有車子車頭改朝西（洗手間方向）；入口前停車場改成兩排並排停車，中間留走道；停車場兩側行人走道與藍莓散步路線微調避免擦撞
+  v69 東側野餐區移除改種花草；觀眾席改名「觀眾席（沙發區）」；園區資訊「新手入園小提醒」改寫（新增動物安全守則）
+  v68 東側草地的放牧小馬、風車、小池塘換成花圃、草叢與樹木；吊馬樁改成洗馬樁同款（橡膠地墊＋網狀隔板＋半透明後牆＋灰色斜屋頂），6 組馬與工作人員各佔一格；珍珠導覽移除玻璃屋、室內場改在南側門口介紹，並會進室內場跟著馬兒跑一圈（旋轉跳）、進室外場沿跨欄路線跑一圈飛越障礙（出發前預測馬匹位置避免碰撞）；廁所改名洗手間；更新各區介紹文字
   v67 實測修正與整理：3D 告示牌（方向指示牌、廁所、洗手、洗衣區、精料區、LINE 招牌、大門招牌）跟著中英文切換並自動縮字；動畫迴圈加上保護，單一錯誤不會讓畫面停住；音效、拍照模式、尋路、翻譯效能小修正；精簡舊紀錄
   v66 恢復手機版「地面視角」「重置視角」；新增「🗺️ 俯視圖／🎥 一般視角」；兩指平移（電腦右鍵或 Shift 拖曳）
   v65 完整英文翻譯（角色對話、時段台詞、彩蛋、園區資訊、歡迎卡、提示訊息）
@@ -1849,8 +1855,8 @@
             <button class="fac-btn" data-jump="大門"><span>🚩 園區大門入口</span><span>→</span></button>
             <button class="fac-btn" data-jump="停車場"><span>🚗 停車場位置</span><span>→</span></button>
             <button class="fac-btn" data-jump="客服中心"><span>🏡 報到與穿防護裝備</span><span>→</span></button>
-            <button class="fac-btn" data-jump="廁所"><span>🚻 洗手間（男女廁）</span><span>→</span></button>
-            <button class="fac-btn" data-jump="觀眾席"><span>🪑 家長休息觀眾席</span><span>→</span></button>
+            <button class="fac-btn" data-jump="洗手間"><span>🚻 洗手間（男女廁）</span><span>→</span></button>
+            <button class="fac-btn" data-jump="觀眾席（沙發區）"><span>🪑 家長休息觀眾席</span><span>→</span></button>
             <button class="fac-btn" data-jump="鞍具室"><span>🎒 鞍具室（馬匹裝備）</span><span>→</span></button>
             <button class="fac-btn" data-jump="吊馬樁"><span>🔗 吊馬樁（上鞍準備）</span><span>→</span></button>
             <button class="fac-btn" data-jump="室內場"><span>🏛️ 室內場（上課場地）</span><span>→</span></button>
@@ -1865,8 +1871,8 @@
         <div class="g-section">
           <div class="g-sec-title">💡 新手入園小提醒</div>
           <div class="g-row">1. <strong>入園停車與報到：</strong>從東南側大門進入後，車輛可停放於右側停車場，接著步行前往<strong>客服中心</strong>報到並穿戴防護背心與安全頭盔。</div>
-          <div class="g-row">2. <strong>飲水與洗手間：</strong>客服中心東側門口設有飲水機與飲料販賣機；洗手間位於園區西南角（西側長條馬廄南端）。</div>
-          <div class="g-row">3. <strong>馬匹安全禮儀：</strong>經過吊馬樁、洗馬樁與馬廄走道時請放慢腳步、勿從馬匹正後方突然靠近或大聲喧嘩。</div>
+          <div class="g-row">2. <strong>動物安全守則：</strong>現場有三隻大狗跟我們可愛的馬兒，您跟狗狗不熟請勿摸狗。場內馬匹需有教練指導，才能安全的接觸。</div>
+          <div class="g-row">3. <strong>馬匹安全禮儀：</strong>經過吊馬樁、洗馬樁與馬廄走道時請放慢腳步、勿從馬匹正後方突然靠近或大聲喧嘩，避免驚嚇到馬匹。</div>
         </div>
       </div>
     </div>
@@ -2376,26 +2382,26 @@
       var LANE = 0xECE8DE;
 
       /* ===== 各區介紹文字 ===== */
-      var out = Z('室外場', [272, -195, 1095, 305], 0.06, 0xF4E7C5, '比室內場更大的淺色沙地障礙場，場內擺著深藍、粉色、白底黑叉和藍色波浪等障礙，四周有燈桿和圍欄。比賽時，裁判在南側的玻璃屋看場地。場地東邊一直延伸到停車場旁，中間只隔一道閘門，拖拉機平常停在閘門旁靠角落的地方。', { always: 1, lh: 0.3, fr: 19 });
-      var ind = Z('室內場', [246, 580, 918, 980], 0.05, 0xD7B582, '鋼骨鐵皮屋頂的開放式室內場，砂地，周圍有白色木板圍欄，門開在南側（靠吊馬樁）。點「隱藏屋頂」可以看內部。', { always: 1, lh: 1.5, fr: 13 });
-      var hay = Z('草間', [0, -60, 262, 245], 0.12, 0xE2C16B, '存放乾草的地方，在室外場西側。', { always: 1, lh: 1.3 });
+      var out = Z('室外場', [272, -195, 1095, 305], 0.06, 0xF4E7C5, '比室內場大2.5倍的場地的沙地外場，辦理賽事，障礙跳躍訓練及進階學員騎乘練習用。四周設有圍欄及燈桿可提供夜間騎乘。視野好，可以望向一大片稻田，騎乘舒適感滿分。', { always: 1, lh: 0.3, fr: 19 });
+      var ind = Z('室內場', [246, 580, 918, 980], 0.05, 0xD7B582, '有屋頂的開放式室內場，場內設有兩座大型直升機風扇，幫助降溫及提高通風度。地面鋪設進口白沙，讓馬兒有優良彈性地面減少運動傷害。周圍有白色木板圍欄，是騎馬最常使用的區域。點「隱藏屋頂」可以看內部。', { always: 1, lh: 1.5, fr: 13 });
+      var hay = Z('草間', [0, -60, 262, 245], 0.12, 0xE2C16B, '存放馬兒乾草的地方，是馬場孩子玩樂的地方也是攝影師取景的好地點。', { always: 1, lh: 1.3 });
       var glass = Z('玻璃屋', [647, 305, 756, 410], 0.12, 0xB3936E, '比賽時裁判看室外場的地方。深色框架的玻璃小屋，架在木平台上，有階梯，緊鄰室外場，位在兩間馬廄中間。', { lh: 1.5, fr: 7 });
-      var stL = Z('馬廄', [272, 305, 647, 410], 0.04, 0xE5DBC2, '室外場南側的馬廄（左）。一排馬房，門朝南面向走道。灰米色半截門，上半是鐵條欄杆，後牆是實心牆，頂上是鋼骨加鐵皮屋頂。', { lh: 0.95, fr: 9 });
-      var stR = Z('馬廄', [756, 305, 899, 410], 0.04, 0xE5DBC2, '室外場南側的馬廄（右）。一排馬房，門朝南面向走道。灰米色半截門，上半是鐵條欄杆，後牆是實心牆，頂上是鋼骨加鐵皮屋頂。', { lh: 0.95, fr: 7 });
+      var stL = Z('馬廄', [272, 305, 647, 410], 0.04, 0xE5DBC2, '馬兒的房間，房間內設有專屬電風扇，給水器，飼料槽，因台灣炎熱還另外設有水霧降溫，提供馬兒舒適的環境。', { lh: 0.95, fr: 9 });
+      var stR = Z('馬廄', [756, 305, 899, 410], 0.04, 0xE5DBC2, '馬兒的房間，房間內設有專屬電風扇，給水器，飼料槽，因台灣炎熱還另外設有水霧降溫，提供馬兒舒適的環境。', { lh: 0.95, fr: 7 });
       var laneH = Z('通道', [272, 410, 905, 490], 0.03, LANE, '兩排馬廄之間的通行走道。');
-      var stN = Z('馬廄', [270, 490, 905, 580], 0.04, 0xE5DBC2, '室內場北側的長條馬廄，在走道的對面。一排馬房，門朝北面向走道。灰米色半截門，上半是鐵條欄杆，後牆是實心牆，頂上是鋼骨加鐵皮屋頂。', { always: 1, lh: 0.95, fr: 12 });
-      var wash = Z('洗馬樁', [10, 700, 152, 925], 0.04, 0xB5B4AC, '洗馬的地方。一格一格的洗馬位，鋪橡膠地墊、用網狀板隔開，靠西側是半透明的牆面，有屋頂遮蔽，並有工作人員協助沖洗刷毛。', { lh: 1.2, fr: 7 });
-      var stW = Z('馬廄', [10, 925, 152, 1480], 0.04, 0xE5DBC2, '園區西側的長條馬廄（南端靠近廁所住著超可愛的迷你馬！）。採用綠色斜屋頂與灰米色半截門＋鐵條欄杆樣式，馬房內有木屑、飼料盆、水盆與乾草。', { always: 1, lh: 0.95, fr: 8 });
-      var wc = Z('廁所', [10, 1480, 152, 1630], 0.04, 0xDCD7CA, '園區洗手間，位在西側馬廄南端（西南角）。男女各一間，門開在東側，米色外牆，藍色和粉色的門，上面有男女標示。', { lh: 0.8, fr: 6.5 });
+      var stN = Z('馬廄', [270, 490, 905, 580], 0.04, 0xE5DBC2, '馬兒的房間，房間內設有專屬電風扇，給水器，飼料槽，因台灣炎熱還另外設有水霧降溫，提供馬兒舒適的環境。', { always: 1, lh: 0.95, fr: 12 });
+      var wash = Z('洗馬樁', [10, 700, 152, 925], 0.04, 0xB5B4AC, '洗馬的地方並附設馬用洗衣機。一格一格的洗馬位，鋪橡膠地墊、用網狀板隔開，後方可以看到一整片稻田，有屋頂遮蔽，並有工作人員協助沖洗刷毛。', { lh: 1.2, fr: 7 });
+      var stW = Z('馬廄', [10, 925, 152, 1480], 0.04, 0xE5DBC2, '馬兒的房間，房間內設有專屬電風扇，給水器，飼料槽，因台灣炎熱還另外設有水霧降溫，提供馬兒舒適的環境。', { always: 1, lh: 0.95, fr: 8 });
+      var wc = Z('洗手間', [10, 1480, 152, 1630], 0.04, 0xDCD7CA, '園區洗手間，男女各一間。另還有附設一間淋浴間，提供會員盥洗。', { lh: 0.8, fr: 6.5 });
       var laneV = Z('通道', [165, 250, 245, 710], 0.03, LANE, '園區西側的通行走道，連接草間與洗馬樁。');
-      var hitch = Z('吊馬樁', [247, 985, 606, 1085], 0.04, 0xC5C3BA, '室內場門口旁，一排鋼柱加橫桿，馬匹綁在這裡刷洗、上鞍（馬頭朝外、馬屁股朝室內場）。地上鋪橡膠墊，頂上有採光屋頂。', { lh: 1.2, fr: 7.5 });
-      var rest = Z('觀眾席', [685, 990, 919, 1100], 0.12, 0x679E50, '觀眾席：高起的平台，鋪綠色地墊，擺著一排排藤椅。上方有鐵皮屋頂和遮陽網，左側有階梯，前面放著回收桶和一排盆栽，圍欄上常掛著馬墊。', { lh: 1.4, fr: 8 });
-      var tack = Z('鞍具室', [215, 1215, 305, 1295], 0.04, 0xD4CEC2, '馬鞍與馬匹裝備擺放處，位在馬廄走道西側那排的北端，門朝北面向室內場。裡面牆上掛滿皮製馬鞍架，兩側綠色掛板掛著籠頭、轡頭與牽馬繩，還有木頭鞍架、汗墊與刷具提籃。點「隱藏屋頂」可以看到內部。', { lh: 0.8, fr: 5.5, th: Math.PI });
-      var stA = Z('馬廄', [215, 1295, 305, 1630], 0.04, 0xE5DBC2, '馬房一格一格，木板隔間，上半部是木條柵欄門，地上鋪木屑，內有餵飯盆、餵水盆、乾草與馬糞。這是走道西側的一排，兩排中間是鋪橡膠磚的走道。', { lh: 0.95, fr: 7 });
-      var stB = Z('馬廄', [350, 1300, 425, 1630], 0.04, 0xE5DBC2, '馬房一格一格，木板隔間，上半部是木條柵欄門，地上鋪木屑，內有餵飯盆、餵水盆、乾草與馬糞。這是走道東側的一排，緊鄰客服中心旁的房間。', { lh: 0.95, fr: 7 });
-      var cs = Z('客服中心', [429, 1310, 669, 1420], 0.04, 0xA8744F, '報到、詢問與購課的服務窗口（LINE 客服帳號：@neptune6676），初訪體驗或上課學員也會在此穿戴安全頭盔、防護背心等防護裝備。東側大門設有四扇玻璃拉門、木棧板平台、盆栽、飲水機、白色飲料販賣機與雙門置物櫃；裡面有行事曆白板、長條木櫃台、獎盃櫃與會議桌。點「隱藏屋頂」可以看到內部。', { always: 1, lh: 1.3, fr: 6.2, th: 1.25 });
+      var hitch = Z('吊馬樁', [247, 985, 606, 1085], 0.04, 0xC5C3BA, '室內場門口旁，一排鋼柱加橫桿，馬匹綁在這裡刷理、上裝備（馬頭朝外、馬屁股朝室內場）。地上鋪橡膠墊，是日常最常使用的區域。', { lh: 1.2, fr: 7.5 });
+      var rest = Z('觀眾席（沙發區）', [685, 990, 919, 1100], 0.12, 0x679E50, '高起的平台，鋪綠色地墊，擺著一排沙發藤椅。觀看場內騎乘視野最佳，是來賓們最喜愛的觀看座位點。', { lh: 1.4, fr: 8 });
+      var tack = Z('鞍具室', [215, 1215, 305, 1295], 0.04, 0xD4CEC2, '馬鞍與馬匹裝備擺放處，裡面牆上整排各式馬鞍，兩側綠色掛板掛滿韁繩，白色牆面與綠色掛板明亮清爽。點「隱藏屋頂」可以看到內部。', { lh: 0.8, fr: 5.5, th: Math.PI });
+      var stA = Z('馬廄', [215, 1295, 305, 1630], 0.04, 0xE5DBC2, '馬兒的房間，房間內設有專屬電風扇，給水器，飼料槽，因台灣炎熱還另外設有水霧降溫，提供馬兒舒適的環境。', { lh: 0.95, fr: 7 });
+      var stB = Z('馬廄', [350, 1300, 425, 1630], 0.04, 0xE5DBC2, '馬兒的房間，房間內設有專屬電風扇，給水器，飼料槽，因台灣炎熱還另外設有水霧降溫，提供馬兒舒適的環境。', { lh: 0.95, fr: 7 });
+      var cs = Z('客服中心', [429, 1310, 669, 1420], 0.04, 0xA8744F, '報到、詢問與購課的服務窗口（LINE 客服帳號：@neptune6676），初訪體驗或上課學員會在此穿戴安全頭盔、防護背心等防護裝備。若有團體室內課也會在此進行。大門旁設有飲料販賣機，客服內提供會員置物櫃、獎盃櫃與會議桌、飲水機，還有馬術用品販售區。點「隱藏屋頂」可以看到內部。', { always: 1, lh: 1.3, fr: 6.2, th: 1.25 });
       var room = Z('房間', [420, 1420, 671, 1635], 0.75, 0xE5DBC2, '客服中心後面的房間。');
-      var stSE = Stable('馬廄', [672, 1495, 879, 1630], '靠近大門的馬廄。', { roofCol: 0xC8806A });
+      var stSE = Stable('馬廄', [672, 1495, 879, 1630], '馬兒的房間，房間內設有專屬電風扇，給水器，飼料槽，因台灣炎熱還另外設有水霧降溫，提供馬兒舒適的環境。', { roofCol: 0xC8806A });
       var park1 = Z('停車場', [935, 305, 1095, 1100], 0.03, 0xD2D0C6, '園區右側的車輛通道兼停車空間。', { always: 1, lh: 0.5, fr: 20 });
       var park2 = Z('停車場', [700, 1110, 1095, 1480], 0.03, 0xD2D0C6, '入口前方的停車與通行空間，入園後可先在此停妥車輛再前往客服中心報到。', { always: 1, lh: 0.5, fr: 14 });
       var gate = Z('大門', [985, 1610, 1095, 1650], 0.03, 0xEB5E55, '園區主要出入口，位於竹北市東海里東興路一段 769 巷 66-1 號。進門後前方即為停車場與客服中心。', { always: 1, lh: 1.4, fr: 11 });
@@ -2775,22 +2781,31 @@
         box(0.12, 0.16, 0.1, 0xD6C2A6, -5.2, wt + 0.1, 1.85, 0.4, 1);
       })();
 
-      /* ===== 吊馬樁 ===== */
+      /* ===== 吊馬樁（v68：改成跟洗馬樁同款——每格橡膠地墊、網狀隔板＋鋼柱橫桿、前方橫桿、靠室內場的半透明後牆、灰色斜屋頂） ===== */
       (function () {
-        var z = hitch, ht = Y + 0.04, hz = 3.45, xs = [];
-        for (var i = 0; i < 8; i++) { xs.push(-2.9 + i * 0.471); }
-        xs.forEach(function (x) { bpart(z, 0.05, 0.62, 0.05, 0x76856C, x, ht + 0.31, hz, 0, 0, 1); });
-        bpart(z, 3.45, 0.03, 0.03, 0xAEAEA6, -1.25, ht + 0.58, hz, 0, 0, 1);
-        bpart(z, 3.45, 0.025, 0.025, 0xAEAEA6, -1.25, ht + 0.32, hz, 0, 0, 1);
-        for (var j = 0; j < 7; j++) { bpart(z, 0.42, 0.015, 0.52, 0x52524E, (xs[j] + xs[j + 1]) / 2, ht + 0.008, hz - 0.33, 0, 0, 1); }
-        [[-2.5, 0x274060], [-1.7, 0xFF9EBB], [-0.95, 0xE5BE93], [-0.25, 0x63625C], [0.15, 0x4EA8DE]].forEach(function (t) { box(0.12, 0.1, 0.015, t[1], t[0], ht + 0.5, hz + 0.03, 0, 1); });
+        var z = hitch, ht = Y + 0.04, hzF = 3.54, hzB = 2.72, x0 = -2.95, x1 = 0.49, n = 6, sw = (x1 - x0) / n; /* 前方橫桿放在馬頭前面一點，馬頭不會穿過橫桿 */
+        var zc = (hzF + hzB) / 2, dl = hzF - hzB;
+        window.__hitchStalls = { x0: x0, x1: x1, n: n, sw: sw, hzF: hzF, hzB: hzB };
+        /* 每格橡膠地墊（同洗馬樁深灰色） */
+        for (var i = 0; i < n; i++) { bpart(z, sw - 0.03, 0.02, dl + 0.12, 0x52524E, x0 + (i + 0.5) * sw, ht + 0.01, zc, 0, 0, 1); }
+        /* 網狀隔板＋上緣橫桿＋前後鋼柱 */
+        var rTop = ht + 0.84;
+        for (var j = 0; j <= n; j++) {
+          var xl = x0 + j * sw, end = (j === 0 || j === n);
+          bpart(z, 0.012, 0.3, dl, 0xC2C6BF, xl, ht + 0.2, zc, 0, 0.55, 1);
+          bpart(z, 0.02, 0.016, dl, 0x63625C, xl, ht + 0.35, zc, 0, 0, 1);
+          var hF = end ? 0.78 : 0.7, hB = end ? 0.86 : 0.7; /* 兩端的柱子撐到斜屋頂底下 */
+          bpart(z, 0.03, hF, 0.03, 0x63625C, xl, ht + hF / 2, hzF, 0, 0, 1);
+          bpart(z, 0.03, hB, 0.03, 0x63625C, xl, ht + hB / 2, hzB, 0, 0, 1);
+        }
+        /* 前方（馬頭那側）橫桿 */
+        bpart(z, x1 - x0 + 0.03, 0.02, 0.02, 0xA4A49E, (x0 + x1) / 2, ht + 0.56, hzF, 0, 0, 1);
+        /* 靠室內場那側的半透明後牆 */
+        bpart(z, x1 - x0 + 0.03, 0.65, 0.012, 0xEBF3F1, (x0 + x1) / 2, ht + 0.325, hzB - 0.065, 0, 0.5, 1);
         var sg = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.2), new THREE.MeshBasicMaterial({ map: txtTex2('Hold Your|Horses!', 160, 200, '#fffdf6', '#5f5e5a', 30) }));
-        sg.position.set(0.4, ht + 0.5, hz + 0.035); sg.userData.noCast = true; scene.add(sg);
-        var hg = new THREE.Group(); hg.position.set(-1.235, ht + 0.85, 3.13); hg.rotation.x = 0.1; scene.add(hg);
-        var rm = new THREE.Mesh(boxGeo(3.7, 0.03, 1.15), mat(0xC6CBC0)); hg.add(rm); part(z, rm);
-        [-1.3, -0.45, 0.4, 1.25].forEach(function (x) { var sk = new THREE.Mesh(boxGeo(0.5, 0.012, 0.3), mat(0xF6FAF2, 0.85)); sk.position.set(x, 0.02, 0); sk.userData.noCast = true; hg.add(sk); });
-        roofs.push(hg);
-        [[-3.0, 2.68], [0.5, 2.68], [-3.0, 3.58], [0.5, 3.58]].forEach(function (p) { bpart(z, 0.04, 0.85, 0.04, 0x76856C, p[0], ht + 0.425, p[1]); });
+        sg.position.set(x0 + 3 * sw, ht + 0.45, hzF + 0.025); sg.userData.noCast = true; scene.add(sg);
+        /* 灰色斜屋頂（同洗馬樁） */
+        var rm = new THREE.Mesh(boxGeo(x1 - x0 + 0.2, 0.03, 1.2), mat(0xCED3CB)); rm.position.set((x0 + x1) / 2, rTop, (hzF + hzB) / 2 - 0.03); rm.rotation.x = 0.1; scene.add(rm); part(z, rm); roofs.push(rm);
       })();
 
       var globalStallCounter = 0;
@@ -4336,10 +4351,10 @@
 
       /* ===== 互動故事場景 1：吊馬樁兩匹馬 ===== */
       var groomHorse = chibiHorse({ breed: 'quarter', coat: 0xB86234, mane: 0x3D2618, pad: 0xFF9EBB, spots: 'star_socks', sc: 0.95, halter: 0x3F8048, blaze: true, maneStyle: 'long', eye: 'sleepy' });
-      groomHorse.position.set(-1.65, Y + 0.055, 3.06);
+      groomHorse.position.set(-1.623, Y + 0.055, 3.06); /* v68：對齊吊馬樁第 3 格 */
       groomHorse.rotation.y = 0;
       var hitchHorse2 = chibiHorse({ breed: 'arab', coat: 0xECC678, mane: 0xFFF6DC, pad: 0x7BDFF2, spots: 'dapple', sc: 0.92, halter: 0xE05D5D, maneStyle: 'braided', tie: 0x7BDFF2, tailStyle: 'long' });
-      hitchHorse2.position.set(-0.45, Y + 0.055, 3.06);
+      hitchHorse2.position.set(-0.364, Y + 0.055, 3.06); /* v68：第 5 格正中間 */
       hitchHorse2.rotation.y = 0;
       var groomPerson = (function () {
         var pg = new THREE.Group();
@@ -4349,7 +4364,7 @@
         hd.position.y = 0.28; pg.add(hd);
         var hat = new THREE.Mesh(cylGeo(0.07, 0.095, 0.03, 8), mat(0xF2B84B)); hat.position.y = 0.34; hat.userData.noCast = true; pg.add(hat);
         var arm = new THREE.Mesh(boxGeo(0.035, 0.12, 0.035), mat(0x52B788)); arm.position.set(0.065, 0.19, 0.04); arm.rotation.x = -0.7; arm.userData.noCast = true; pg.add(arm);
-        pg.position.set(-1.32, Y + 0.055, 3.05); pg.rotation.y = -Math.PI / 2;
+        pg.position.set(-1.383, Y + 0.055, 3.05); pg.rotation.y = -Math.PI / 2;
         pg.userData.arm = arm;
         pg.userData.cheerUntil = 0;
         scene.add(pg); return pg;
@@ -4362,8 +4377,8 @@
           ['黃昏了，幫小馬卸鞍準備回馬房囉 🌅'],
           ['夜間巡視吊馬樁，小馬都乖乖休息中 🌙']
         ));
-        spawnFloatingHeart(-1.32, Y + 0.55, 3.05, 0xFF6B8B);
-        spawnFloatingHeart(-1.65, Y + 0.65, 3.06, 0xFFD166);
+        spawnFloatingHeart(-1.383, Y + 0.55, 3.05, 0xFF6B8B);
+        spawnFloatingHeart(-1.623, Y + 0.65, 3.06, 0xFFD166);
       });
       var hearts = [];
       for (var hti = 0; hti < 4; hti++) {
@@ -4373,7 +4388,7 @@
         var s2 = new THREE.Mesh(sphGeo(0.022, 6, 5), hMat); s2.position.x = 0.014; s2.userData.noCast = true;
         var btm = new THREE.Mesh(new THREE.ConeGeometry(0.034, 0.045, 5), hMat); btm.rotation.x = Math.PI; btm.position.y = -0.022; btm.userData.noCast = true;
         hg2.add(s1); hg2.add(s2); hg2.add(btm);
-        hg2.position.set(-1.65, Y + 0.7, 3.15); hg2.userData.noCast = true;
+        hg2.position.set(-1.623, Y + 0.62, 3.15); hg2.userData.noCast = true;
         scene.add(hg2); hearts.push(hg2);
       }
 
@@ -4573,10 +4588,11 @@
       var parkedCars = [];
       var carTypes = ['sedan', 'suv', 'hatch', 'pickup', 'van', 'trailer', 'wagon', 'mini', 'pickup', 'suv', 'trailer', 'hatch', 'van'];
       var carPaints = [0x2F6F95, 0xE9B44C, 0xC0392B, 0x3F7D5A, 0x27334D, 0xE07A5F, 0x8FB8DE, 0x7B2D3B, 0xF3EDE0, 0x4E5366, 0xBFC0C0, 0x6C5BA7, 0xD98C3F];
-      function car(X, Yp, i) {
+      function car(X, Yp, i, ry) {
         var p = Pp(X, Yp); var g = new THREE.Group();
         var baseY = Y + 0.02;
         g.position.set(p[0], baseY, p[1]);
+        if (ry) g.rotation.y = ry; /* v70：車頭方向（0 = 朝南；-π/2 = 朝西，也就是洗手間那一側） */
         var type = carTypes[i % carTypes.length];
         var paint = carPaints[(i * 4 + 1) % carPaints.length];
         var glass = 0x98C5E8;
@@ -4685,9 +4701,13 @@
         });
       }
       var carIdx = 0;
-      [380, 500, 620, 740, 860].forEach(function (yy) { car(1010, yy, carIdx++); });
-      [760, 830, 900, 970, 1040].forEach(function (xx) { car(xx, 1200, carIdx++); });
-      [780, 900, 1020].forEach(function (xx) { car(xx, 1390, carIdx++); });
+      /* v70：所有車子車頭朝西（洗手間方向）。右側停車場維持一排；入口前停車場改成兩排並排停車，
+         中間留出走道（珍珠導覽、狗狗散步的路線），拖車放在最西側那排，車尾不會頂到旁邊的車 */
+      var FACE_WC = -Math.PI / 2;
+      [380, 500, 620, 740, 860].forEach(function (yy) { car(1024, yy, carIdx++, FACE_WC); }); /* 置中在兩側走道之間，車頭不會擋到停車場中間通道的行人與輪椅 */
+      [[2.35, 7.07], [3.45, 4.25], [3.45, 4.72], [4.6, 4.25], [4.6, 4.72], [2.35, 6.6], [3.85, 6.6], [3.85, 7.07]].forEach(function (p) { /* 觀眾席前方留空，珍珠在那裡介紹觀眾席 */
+        car(p[0] * 100 + 550, p[1] * 100 + 722, carIdx++, FACE_WC);
+      });
 
       /* 室外場障礙架 */
       var xcv = document.createElement('canvas'); xcv.width = 256; xcv.height = 64;
@@ -5062,7 +5082,7 @@
           };
         }
         /* 藍莓：園區南草地 → 停車場通道 → 停車場北端 → 東西向走道 → 西側走道 */
-        window.__roam1 = makeRoam([[0.4, 5.0], [1.6, 5.45], [3.1, 5.5], [3.9, 5.1], [3.9, 3.6], [3.95, 0.5], [3.95, -2.4], [3.3, -2.85], [0.5, -2.85], [-2.5, -2.85], [-3.5, -2.3]], 0);
+        window.__roam1 = makeRoam([[0.4, 5.0], [1.6, 5.45], [3.1, 5.5], [4.03, 5.25], [4.03, 4.0], [3.92, 3.45], [3.95, 0.5], /* v70：從兩排停車格中間穿過 */ [3.95, -2.4], [3.3, -2.85], [0.5, -2.85], [-2.5, -2.85], [-3.5, -2.3]], 0);
         /* 珍珠：南草地 → 停車場中間通道 → 東側邊緣 → 大門口（沿途留下小腳印） */
         window.__roam2 = makeRoam([[-0.6, 4.7], [1.2, 5.1], [2.4, 5.5], [5.0, 5.5], [5.25, 6.6], [5.2, 7.6], [4.9, 8.5]], 0);
         window.__roam1.init(hound1.userData);
@@ -5070,7 +5090,7 @@
         hound1.userData.d = 4;
       })();
 
-      /* ===== v21 擴充：LINE 招牌、路標、小貓、風車、池塘、野餐區、放牧小馬、熱氣球、飛鳥、花瓣、街燈、星空與螢火蟲 ===== */
+      /* ===== v21 擴充：LINE 招牌、路標、小貓、花圃樹木、熱氣球、飛鳥、花瓣、街燈、星空與螢火蟲 ===== */
       var extraUpdate = null, extraMood = null;
       (function () {
         var upd = [];
@@ -5140,7 +5160,7 @@
             { t: '↑ 停車場', bg: '#5f7f9a', y: 0.70, x: 0.2, ry: 0.06, zone: park2 },
             { t: '← 客服中心', bg: '#3f8048', y: 0.57, x: -0.2, ry: -0.05, zone: cs },
             { t: '↑ 觀眾席・室內場', bg: '#c8723e', y: 0.44, x: 0.2, ry: 0.05, zone: rest },
-            { t: '← 洗馬樁・廁所', bg: '#6b5399', y: 0.31, x: -0.2, ry: -0.06, zone: wash }
+            { t: '← 洗馬樁・洗手間', bg: '#6b5399', y: 0.31, x: -0.2, ry: -0.06, zone: wash }
           ];
           boards.forEach(function (b) {
             var bg = new THREE.Group(); bg.position.set(b.x, b.y, 0.03); bg.rotation.y = b.ry;
@@ -5269,152 +5289,80 @@
           });
         })();
 
-        /* ---------- 7. 東側草地：風車 ---------- */
+        /* ---------- 7–8. 東側草地：花圃、草叢與樹木（v68：取代原本的風車、小池塘與放牧小馬） ---------- */
         (function () {
-          var g = new THREE.Group(); g.position.set(6.75, gy, 3.95); g.rotation.y = -0.35;
-          var body = new THREE.Mesh(cylGeo(0.13, 0.2, 0.95, 10), mat(0xF2E8D0)); body.position.y = 0.475; g.add(body);
-          var band = new THREE.Mesh(cylGeo(0.15, 0.16, 0.05, 10), mat(0xC8723E)); band.position.y = 0.55; g.add(band);
-          var roof = new THREE.Mesh(new THREE.ConeGeometry(0.19, 0.3, 10), mat(0xC0472F)); roof.position.y = 1.1; g.add(roof);
-          var door = new THREE.Mesh(boxGeo(0.07, 0.14, 0.02), mat(0x6B4226)); door.position.set(0, 0.07, 0.195); g.add(door);
-          var win = new THREE.Mesh(boxGeo(0.05, 0.06, 0.02), mat(0x9ED3E6)); win.position.set(0, 0.7, 0.155); g.add(win);
-          var hub = new THREE.Mesh(sphGeo(0.04, 7, 6), mat(0x7A5230)); hub.position.set(0, 0.86, 0.17); g.add(hub);
-          var blades = new THREE.Group(); blades.position.set(0, 0.86, 0.19);
-          for (var k = 0; k < 4; k++) {
-            var arm = new THREE.Group(); arm.rotation.z = k * Math.PI / 2;
-            var stick = new THREE.Mesh(boxGeo(0.022, 0.52, 0.01), mat(0x7A5230)); stick.position.y = 0.26; arm.add(stick);
-            var sail = new THREE.Mesh(boxGeo(0.1, 0.3, 0.006), mat(0xFFFDF6)); sail.position.set(0.06, 0.3, 0.004); arm.add(sail);
-            blades.add(arm);
+          var seedG = 7;
+          function rg() { seedG = (seedG * 16807) % 2147483647; return (seedG - 1) / 2147483646; } /* 獨立亂數，不影響場景其他隨機配置 */
+          var dec = new THREE.Group(); scene.add(dec);
+          function ad(geo, col, x, y, z, par) { var m = new THREE.Mesh(geo, mat(col)); m.position.set(x, y, z); (par || dec).add(m); return m; }
+          /* 圓潤蓬鬆的樹：round 綠樹／cherry 櫻花／maple 楓樹／birch 白樺 */
+          function cuteTree(x, z, kind, sc) {
+            var g = new THREE.Group(); g.position.set(x, gy, z); g.scale.set(sc, sc, sc); g.rotation.y = rg() * 6.28;
+            ad(cylGeo(0.045, 0.075, 0.46, 7), kind === 'birch' ? 0xF1ECE0 : 0x8A5A34, 0, 0.23, 0, g);
+            if (kind === 'birch') { [0.12, 0.26, 0.38].forEach(function (yy, k) { ad(boxGeo(0.06, 0.012, 0.012), 0x4A4A46, (k % 2 ? 0.01 : -0.01), yy, 0.05, g).userData.noCast = true; }); }
+            var cols = { round: [0x58B947, 0x6FD058, 0x49A83B], cherry: [0xF7B7C9, 0xFF9EBB, 0xFFD3E0], maple: [0xE5733A, 0xF2A33A, 0xD95C3A], birch: [0xC9DE7A, 0xB5D46A, 0xD7E68C] }[kind] || [0x58B947, 0x6FD058, 0x49A83B];
+            [[0, 0.64, 0, 0.29], [-0.17, 0.54, 0.07, 0.2], [0.17, 0.56, -0.06, 0.21], [0.03, 0.83, -0.02, 0.19]].forEach(function (c, i) { ad(sphGeo(c[3], 10, 8), cols[i % 3], c[0], c[1], c[2], g); });
+            if (kind === 'cherry' || kind === 'round') {
+              var dot = kind === 'cherry' ? 0xFFFFFF : 0xFF6B6B;
+              [[0.2, 0.68, 0.14], [-0.22, 0.6, -0.1], [0.06, 0.92, 0.12], [-0.08, 0.74, 0.26], [0.26, 0.5, -0.12]].forEach(function (p) { ad(sphGeo(0.03, 6, 5), dot, p[0], p[1], p[2], g).userData.noCast = true; });
+            }
+            dec.add(g); return g;
           }
-          g.add(blades); scene.add(g);
-          g.userData.boostUntil = 0;
-          var wmAct = addSpeechActor(g, ['呼呼～風車慢慢轉', '微風吹過草地好舒服 🌿', '風來了，我轉得更快囉～', '站得高，看得遠！', '咿呀咿呀～風車唱歌中 🎵'], 1.3, 16000, 30000);
-          registerInteractive(g, function () {
-            g.userData.boostUntil = performance.now() + 2500;
-            triggerSpeechNow(wmAct, getPeriodSpeech(
-              ['呼～風車加速轉轉轉 🌬️'],
-              ['黃昏海風吹過來，風車轉得更輕快囉 🌅'],
-              ['夜風輕輕吹，風車伴你賞星星 🌙']
-            ));
-            spawnFloatingHeart(g.position.x, g.position.y + 1.2, g.position.z, 0x7BDFF2);
-          });
-          var ang = 0, lastS = null;
-          upd.push(function (s, nowMs) {
-            var dt = lastS === null ? 0 : Math.min(0.1, s - lastS); lastS = s;
-            ang += dt * (nowMs < g.userData.boostUntil ? 7 : 1.1);
-            blades.rotation.z = -ang;
-          });
+          /* 花圃：淺色草皮圓片＋一叢叢花（莖、葉、花朵） */
+          function flowerBed(cx, cz, rx, rz, pal, n) {
+            var pad = ad(cylGeo(1, 1, 0.012, 22), 0x8DBF6A, cx, gy + 0.006, cz); pad.scale.set(rx, 1, rz); pad.userData.noCast = true;
+            for (var i = 0; i < n; i++) {
+              var a = rg() * 6.28, r = Math.sqrt(rg()) * 0.86, x = cx + Math.cos(a) * r * rx, z = cz + Math.sin(a) * r * rz, hh = 0.07 + rg() * 0.06;
+              ad(cylGeo(0.005, 0.006, hh, 5), 0x4E9A3F, x, gy + hh / 2, z).userData.noCast = true;
+              var lf = ad(boxGeo(0.035, 0.006, 0.014), 0x5DB04A, x + 0.012, gy + hh * 0.45, z); lf.rotation.z = 0.5; lf.userData.noCast = true;
+              ad(sphGeo(0.024 + rg() * 0.01, 7, 6), pal[i % pal.length], x, gy + hh + 0.012, z).userData.noCast = true;
+              ad(sphGeo(0.009, 5, 4), 0xFFE066, x, gy + hh + 0.03, z).userData.noCast = true;
+            }
+          }
+          /* 草叢：幾片尖尖的小草葉 */
+          function grassTuft(x, z, sc) {
+            for (var k = 0; k < 5; k++) {
+              var bl = ad(new THREE.ConeGeometry(0.014 * sc, (0.09 + rg() * 0.05) * sc, 4), [0x5DB04A, 0x6FC255, 0x4E9A3F][k % 3], x + (rg() - 0.5) * 0.06 * sc, gy + 0.05 * sc, z + (rg() - 0.5) * 0.06 * sc);
+              bl.rotation.z = (rg() - 0.5) * 0.6; bl.rotation.x = (rg() - 0.5) * 0.6; bl.userData.noCast = true;
+            }
+          }
+          var PAL1 = [0xFF8FAB, 0xFFFFFF, 0xFFD166, 0xBDB2FF], PAL2 = [0xE05D5D, 0xFFB3C8, 0xFFFDF6], PAL3 = [0xFFD166, 0xF4A261, 0xFFFFFF, 0x9B5DE5];
+          /* 原本風車的位置 */
+          cuteTree(6.8, 4.1, 'cherry', 0.95);
+          flowerBed(6.15, 3.85, 0.34, 0.5, PAL1, 26);
+          /* 原本小池塘的位置：一大片花圃＋楓樹 */
+          flowerBed(6.45, 1.25, 0.55, 0.48, PAL3, 40);
+          cuteTree(6.82, 0.72, 'maple', 0.9);
+          flowerBed(6.9, 1.8, 0.24, 0.22, PAL2, 12);
+          /* 原本兩匹放牧小馬的位置 */
+          cuteTree(6.82, -4.75, 'round', 1.0);
+          flowerBed(6.35, -5.15, 0.36, 0.42, PAL2, 22);
+          cuteTree(6.8, -7.8, 'birch', 0.95);
+          flowerBed(6.3, -7.55, 0.34, 0.45, PAL1, 22);
+          [[6.0, 4.75, 1], [6.55, 3.25, 0.9], [7.05, 3.4, 1.1], [6.0, 0.5, 1], [7.1, 2.25, 0.9], [6.75, 0.05, 1.1], [6.05, 2.05, 0.8],
+           [6.45, -4.3, 1], [7.15, -5.5, 0.9], [6.05, -5.85, 1.1], [6.7, -6.9, 0.9], [6.0, -8.35, 1], [7.05, -8.6, 1.1], [6.6, -3.9, 0.8]].forEach(function (p) { grassTuft(p[0], p[1], p[2]); });
+          dec.traverse(function (o) { if (o.isMesh && o.geometry && o.geometry.type === 'SphereGeometry' && o.parent === dec) o.userData.noCast = true; });
         })();
 
-        /* ---------- 8. 東側草地：小池塘與錦鯉 ---------- */
+        /* ---------- 9. 東側草地：原野餐區位置改種花草（v69：野餐區移除） ---------- */
         (function () {
-          var px = 6.65, pz = 1.2;
-          var g = new THREE.Group(); g.position.set(px, gy, pz);
-          var water = new THREE.Mesh(cylGeo(0.55, 0.55, 0.02, 24), mat(0x5CC4F5, 0.95)); water.position.y = 0.012; g.add(water);
-          for (var i = 0; i < 14; i++) {
-            var a = i / 14 * Math.PI * 2, r = 0.58 + (i % 2) * 0.03;
-            var st = new THREE.Mesh(sphGeo(0.045 + (i % 3) * 0.01, 6, 5), mat(i % 2 ? 0xA9A79E : 0x8E8C84));
-            st.scale.y = 0.6; st.position.set(Math.cos(a) * r, 0.02, Math.sin(a) * r); g.add(st);
+          personSeq += 2; /* 保留原本兩位野餐客人佔用的編號，其他人物的外觀才不會跟著改變 */
+          var g2 = new THREE.Group(); scene.add(g2);
+          function ad(geo, col, x, y, z, par) { var m = new THREE.Mesh(geo, mat(col)); m.position.set(x, y, z); m.userData.noCast = true; (par || g2).add(m); return m; }
+          var sd = 23; function rg() { sd = (sd * 16807) % 2147483647; return (sd - 1) / 2147483646; }
+          /* 一叢圓圓的灌木＋旁邊的花圃 */
+          [[6.35, -1.95, 0.17, 0x5BB85D], [6.55, -1.82, 0.13, 0x4FA55A], [6.22, -1.75, 0.11, 0x7CC96A]].forEach(function (b) { var m = ad(sphGeo(b[2], 9, 7), b[3], b[0], gy + b[2] * 0.8, b[1]); m.scale.y = 0.85; m.userData.noCast = false; });
+          [[6.38, -2.08], [6.5, -1.93], [6.28, -1.86], [6.6, -1.72]].forEach(function (p, i) { ad(sphGeo(0.026, 6, 5), [0xFF8FAB, 0xFFFFFF, 0xFFD166, 0xBDB2FF][i], p[0], gy + 0.24, p[1]); });
+          var pad = ad(cylGeo(1, 1, 0.012, 22), 0x8DBF6A, 6.55, gy + 0.006, -1.35); pad.scale.set(0.42, 1, 0.36);
+          var pal = [0xFFD166, 0xFF8FAB, 0xFFFFFF, 0xE05D5D, 0x9B5DE5];
+          for (var i = 0; i < 28; i++) {
+            var a = rg() * 6.28, r = Math.sqrt(rg()) * 0.86, x = 6.55 + Math.cos(a) * r * 0.42, z = -1.35 + Math.sin(a) * r * 0.36, hh = 0.07 + rg() * 0.06;
+            ad(cylGeo(0.005, 0.006, hh, 5), 0x4E9A3F, x, gy + hh / 2, z);
+            ad(sphGeo(0.024 + rg() * 0.01, 7, 6), pal[i % pal.length], x, gy + hh + 0.012, z);
+            ad(sphGeo(0.009, 5, 4), 0xFFE066, x, gy + hh + 0.03, z);
           }
-          [[-0.2, -0.15], [0.18, 0.2], [0.05, -0.3]].forEach(function (lp, li) {
-            var pad = new THREE.Mesh(cylGeo(0.07, 0.07, 0.008, 10), mat(0x52B755)); pad.position.set(lp[0], 0.026, lp[1]); g.add(pad);
-            if (li !== 2) { var fl = new THREE.Mesh(sphGeo(0.025, 6, 5), mat(li ? 0xFFFFFF : 0xFF8FAB)); fl.position.set(lp[0], 0.04, lp[1]); g.add(fl); }
-          });
-          [[0.45, -0.3], [0.5, -0.22], [0.42, -0.4], [-0.5, 0.3]].forEach(function (rp) {
-            var st = new THREE.Mesh(cylGeo(0.006, 0.008, 0.3, 5), mat(0x5E8C45)); st.position.set(rp[0], 0.15, rp[1]); g.add(st);
-            var tp = new THREE.Mesh(cylGeo(0.016, 0.016, 0.07, 6), mat(0x7A4A2B)); tp.position.set(rp[0], 0.32, rp[1]); g.add(tp);
-          });
-          var rings = [];
-          for (var ri = 0; ri < 2; ri++) {
-            var rg = new THREE.Mesh(new THREE.RingGeometry(0.09, 0.11, 24), new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.6, side: THREE.DoubleSide }));
-            rg.rotation.x = -Math.PI / 2; rg.position.set(0.1, 0.03, 0.05); g.add(rg); rings.push(rg);
-          }
-          var kois = [];
-          [0xFF7A3D, 0xFFFDF8].forEach(function (col, ki) {
-            var kg = new THREE.Group();
-            var kb = new THREE.Mesh(sphGeo(0.035, 7, 6), mat(col)); kb.scale.set(0.8, 0.5, 1.9); kg.add(kb);
-            var kt = new THREE.Mesh(new THREE.ConeGeometry(0.025, 0.05, 4), mat(col)); kt.rotation.x = -Math.PI / 2; kt.position.z = -0.08; kg.add(kt);
-            if (ki === 0) { var sp = new THREE.Mesh(sphGeo(0.02, 5, 4), mat(0xFFFDF8)); sp.scale.set(0.9, 0.4, 1.2); sp.position.set(0, 0.014, 0.01); kg.add(sp); }
-            kg.position.y = 0.028; g.add(kg); kois.push(kg);
-          });
-          noCastAll(g); scene.add(g);
-          var pondAct = addSpeechActor(g, ['咕嚕嚕～錦鯉在游泳', '水面好涼快 💦', '小魚小魚排隊游～', '波光粼粼，好漂亮 ✨', '安安靜靜發呆最舒服～'], 0.55, 14000, 28000);
-          registerInteractive(g, function () {
-            triggerSpeechNow(pondAct, getPeriodSpeech(
-              ['噗通！錦鯉被你嚇到了 🐟'],
-              ['黃昏水面金光閃閃，錦鯉游得更悠閒了 🌅'],
-              ['夜深了，錦鯉在水底輕輕游動 🌙']
-            ));
-            spawnFloatingHeart(g.position.x, g.position.y + 0.3, g.position.z, 0x7BDFF2);
-            g.userData.splashAt = performance.now();
-          });
-          upd.push(function (s, nowMs) {
-            kois.forEach(function (kg, i) {
-              var rr = i ? 0.38 : 0.3, a = s * (i ? -0.7 : 0.85) + i * 2;
-              var vx = -Math.sin(a) * (i ? -1 : 1), vz = Math.cos(a) * (i ? -1 : 1);
-              kg.position.x = Math.cos(a) * rr; kg.position.z = Math.sin(a) * rr;
-              kg.rotation.y = Math.atan2(vx, vz);
-              kg.rotation.z = Math.sin(s * 6 + i) * 0.08;
-            });
-            var sp = g.userData.splashAt && nowMs - g.userData.splashAt < 1200 ? (nowMs - g.userData.splashAt) / 1200 : -1;
-            rings.forEach(function (rg, i) {
-              var p = sp >= 0 ? (sp + i * 0.4) % 1 : ((s * 0.35 + i * 0.5) % 1);
-              var k = 1 + p * (sp >= 0 ? 3.2 : 2.2);
-              rg.scale.set(k, k, 1); rg.material.opacity = (1 - p) * (sp >= 0 ? 0.8 : 0.4);
-            });
-          });
-        })();
-
-        /* ---------- 9. 東側草地：野餐區 ---------- */
-        (function () {
-          var bx = 6.5, bz = -1.65;
-          var cv = document.createElement('canvas'); cv.width = 128; cv.height = 128;
-          var x = cv.getContext('2d');
-          for (var r = 0; r < 8; r++) { for (var c = 0; c < 8; c++) { x.fillStyle = (r + c) % 2 ? '#ffffff' : '#e5533d'; x.fillRect(c * 16, r * 16, 16, 16); } }
-          var blanket = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.46), new THREE.MeshLambertMaterial({ map: new THREE.CanvasTexture(cv), side: THREE.DoubleSide }));
-          blanket.rotation.x = -Math.PI / 2; blanket.position.set(bx, gy + 0.008, bz); blanket.userData.noCast = true; scene.add(blanket);
-          var basket = new THREE.Mesh(boxGeo(0.12, 0.07, 0.09), mat(0xC8923E)); basket.position.set(bx, gy + 0.045, bz); basket.userData.noCast = true; scene.add(basket);
-          [[-0.04, 0.1], [0.04, 0.08]].forEach(function (cp, ci) {
-            var cup = new THREE.Mesh(cylGeo(0.016, 0.013, 0.03, 8), mat(ci ? 0x4EA8DE : 0xFFD166)); cup.position.set(bx + cp[0], gy + 0.025, bz + cp[1] * 1.2); cup.userData.noCast = true; scene.add(cup);
-          });
-          var pole = new THREE.Mesh(cylGeo(0.01, 0.01, 0.56, 6), mat(0xD8DCE0)); pole.position.set(bx - 0.33, gy + 0.28, bz - 0.2); pole.userData.noCast = true; scene.add(pole);
-          var canopy = new THREE.Mesh(new THREE.ConeGeometry(0.34, 0.14, 10), mat(0xFF8FAB)); canopy.position.set(bx - 0.33, gy + 0.6, bz - 0.2); scene.add(canopy);
-          var topB = new THREE.Mesh(sphGeo(0.02, 5, 4), mat(0xFFFDF6)); topB.position.set(bx - 0.33, gy + 0.685, bz - 0.2); topB.userData.noCast = true; scene.add(topB);
-
-          var p1 = chibiPerson({ shirt: 0xFF8FAB, hair: 0x5C3A21, seated: true, ph: 0.4, gesture: 'talk', expr: 'smile', outfit: 'dress', hairStyle: 'long', hat: 'sunhat', hatCol: 0xFF8FAB, sleeve: 'short', skin: 0xF3C7A0, glasses: false, camera: false, stache: false });
-          p1.position.set(bx - 0.17, gy + 0.012, bz + 0.02); p1.rotation.y = Math.PI / 2; p1.userData.baseY = gy + 0.012;
-          var p2 = chibiPerson({ shirt: 0xFFD166, hair: 0x3D2C20, seated: true, sc: 0.82, ph: 1.7, gesture: 'wave', expr: 'excited', kid: true, outfit: 'tee', stripe: 0xE05D5D, hairStyle: 'spiky', hat: 'none', sleeve: 'short', skin: 0xE0AE86, glasses: false, camera: false });
-          p2.position.set(bx + 0.17, gy + 0.012, bz + 0.02); p2.rotation.y = -Math.PI / 2; p2.userData.baseY = gy + 0.012;
-          [[p1, '今天天氣真好，在草地上野餐 ☀️'], [p2, '等一下要去看小馬跳障礙！']].forEach(function (pp) {
-            var a = addSpeechActor(pp[0], ['好好吃～野餐最棒了！', '等一下要去看小馬！', '草地上好舒服～', '吃飽再去體驗騎馬！', '帶點心來野餐真是對的決定 🧺', '這裡的陽光剛剛好～'], 0.5, 12000, 24000, false, { kind: 'guest' });
-            bindPersonEgg(pp[0], a, pp[1], '黃昏野餐好浪漫，準備收東西回家囉 🌅', '晚上草地好涼，看星星中 ✨');
-          });
-        })();
-
-        /* ---------- 10. 東側草地：放牧小馬 ---------- */
-        (function () {
-          var grazers = [];
-          [[6.9, -4.9, -2.2, 0xC86D3B, 0xFFFDF8, 'pinto'], [6.55, -8.1, -0.9, 0xECC678, 0xFFF6DC, null]].forEach(function (cfg, i) {
-            var h = chibiHorse({ breed: ['pony', 'arab'][i], coat: cfg[3], mane: cfg[4], spots: cfg[5], sc: 0.8, maneStyle: ['fluffy', 'long'][i], halter: [0xFF8FAB, 0x3F8048][i], tailStyle: ['fluffy', 'long'][i], star: !!i });
-            h.position.set(cfg[0], gy, cfg[1]); h.rotation.y = cfg[2];
-            var a = addSpeechActor(h, ['嚼嚼～草地的草最好吃了 🌿', '今天放假，慢慢吃草～', '微風吹過來好舒服', '放假日最幸福，什麼都不用做～', '這片草特別甜！', '曬曬太陽，補充元氣 ☀️'], 0.7, 13000, 26000, false, { kind: 'horse' });
-            bindHorseEgg(
-              h,
-              a,
-              i ? '嘿～我在草地上放風啦！' : '嚼嚼嚼～別打擾我吃草 🌿',
-              '黃昏吃飽飽，準備散步回馬房囉 🌅',
-              '夜深了，在草地上看著月亮打盹 🌙'
-            );
-            grazers.push({ h: h, ph: i * 1.9 });
-          });
-          upd.push(function (s, nowMs) {
-            grazers.forEach(function (gz) {
-              var u = gz.h.userData, e = Math.max(0, Math.sin(s * 0.6 + gz.ph));
-              u.head.rotation.x = 0.1 + e * 0.85 + Math.sin(s * 9 + gz.ph) * 0.04 * e;
-              u.tail.rotation.z = Math.sin(s * 2 + gz.ph) * 0.3;
-              u.ears[0].rotation.z = -0.22 + Math.sin(s * 2.5 + gz.ph) * 0.15;
-              u.ears[1].rotation.z = 0.22 - Math.cos(s * 2.5 + gz.ph) * 0.15;
-              gz.h.position.y = gy + (nowMs < u.happyUntil ? Math.abs(Math.sin(nowMs * 0.02)) * 0.08 : 0);
-            });
+          [[6.05, -1.2], [6.95, -1.6], [6.85, -2.2], [6.1, -2.3]].forEach(function (p) {
+            for (var k = 0; k < 5; k++) { var bl = ad(new THREE.ConeGeometry(0.014, 0.09 + rg() * 0.05, 4), [0x5DB04A, 0x6FC255, 0x4E9A3F][k % 3], p[0] + (rg() - 0.5) * 0.06, gy + 0.05, p[1] + (rg() - 0.5) * 0.06); bl.rotation.z = (rg() - 0.5) * 0.6; }
           });
         })();
 
@@ -5475,7 +5423,7 @@
         })();
 
         /* ---------- 13. 飄落花瓣 ---------- */
-        var petalGrp = new THREE.Group(); scene.add(petalGrp);
+        var petalGrp = new THREE.Group(); petalGrp.userData.noAvo = true; scene.add(petalGrp); /* v68：花瓣會飄，不算障礙物 */
         (function () {
           var geo = new THREE.PlaneGeometry(0.035, 0.05), cols = [0xFFB7C5, 0xFFD1DC, 0xFFFFFF], ps = [];
           for (var i = 0; i < 28; i++) {
@@ -5510,7 +5458,7 @@
           upd.push(function (s) { starGrp.rotation.y = s * 0.004; });
         })();
 
-        var flyGrp = new THREE.Group(); flyGrp.visible = false; scene.add(flyGrp);
+        var flyGrp = new THREE.Group(); flyGrp.visible = false; flyGrp.userData.noAvo = true; scene.add(flyGrp); /* v68：螢火蟲會飛，不算障礙物 */
         (function () {
           var fl = [], fm = new THREE.MeshBasicMaterial({ color: 0xE6FF8A });
           for (var i = 0; i < 24; i++) {
@@ -5615,12 +5563,13 @@
           walkingPeople.push({ person: wg, xA: xA, zA: zA, xB: xB, zB: zB, speed: speed, ph: ph });
         }
         /* 停車場東西側走道、停車場中間通道、東西向走道、西側走道 */
-        walker(4.0, -3.7, 4.0, 3.5, 0.20, 0.0, true);
-        walker(4.12, 3.4, 4.12, -3.6, 0.24, 2.0, false);
-        wheelchair(4.22, -3.6, 4.22, 3.4, 0.17, 4.1);
-        walker(4.34, -3.7, 4.34, 3.4, 0.17, 4.1, true, { kid: true });
+        /* v70：車頭朝西後車身變成東西向，停車場中間通道的行人往西挪、東側行人往東挪，避免擦到車頭車尾 */
+        walker(3.88, -3.7, 3.88, 3.5, 0.20, 0.0, true);
+        walker(4.0, 3.4, 4.0, -3.6, 0.24, 2.0, false);
+        wheelchair(4.1, -3.6, 4.1, 3.4, 0.17, 4.1);
+        walker(4.22, -3.7, 4.22, 3.4, 0.17, 4.1, true, { kid: true });
         walker(5.25, -3.7, 5.25, 8.6, 0.12, 0.5, true);
-        walker(5.15, 8.5, 5.15, -3.5, 0.14, 3.0, false);
+        walker(5.36, 8.5, 5.36, -3.5, 0.14, 3.0, false);
         walker(5.3, -3.0, 5.3, 8.0, 0.16, 5.5, true);
         walker(1.9, 5.95, 5.0, 5.95, 0.30, 1.0, false);
         walker(4.9, 5.85, 2.0, 5.85, 0.27, 3.3, true);
@@ -5911,11 +5860,11 @@
       var tourAutoBtn = document.getElementById('tour-auto');
       var zoneIcons = {
         '室外場': '🏇', '室內場': '🏛️', '馬廄': '🐴', '客服中心': '🏡',
-        '草間': '🌾', '玻璃屋': '🔭', '觀眾席': '🪑', '鞍具室': '🎒',
-        '洗馬樁': '🚿', '吊馬樁': '🔗', '停車場': '🚗', '大門': '🚩', '廁所': '🚻'
+        '草間': '🌾', '玻璃屋': '🔭', '觀眾席（沙發區）': '🪑', '鞍具室': '🎒',
+        '洗馬樁': '🚿', '吊馬樁': '🔗', '停車場': '🚗', '大門': '🚩', '洗手間': '🚻'
       };
 
-      /* ===== 第一人稱「🚶 初體驗導覽」16 站貼地漫步路線 ===== */
+      /* ===== 第一人稱「🚶 初體驗導覽」15 站貼地漫步路線 ===== */
       var lineSpot = { name: 'LINE 客服招牌', cx: 1.75, cz: 7.1, w: 0.7, d: 0.7, h: 0.04, lh: 0.7, fr: 6.5 };
       var meadowSpot = { name: '東側草地小景', cx: 6.5, cz: 1.0, w: 1.8, d: 5.8, h: 0.04, lh: 1.2, fr: 11 };
       var firstTourSteps = [
@@ -5925,16 +5874,15 @@
         { zone: tack, pov: { tx: -2.90, ty: 0.52, tz: 5.35, th: Math.PI, ph: 1.32, rad: 1.6 }, tip: '【第 4 站：鞍具室】從吊馬樁馬頭往南望去即面對鞍具室北側門口！裡面掛滿皮製馬鞍、籠頭、轡頭、汗墊與刷具。點「隱藏屋頂」可看清內部。' },
         { zone: hitch, pov: { tx: -1.35, ty: 0.52, tz: 3.15, th: 0.55, ph: 1.39, rad: 2.8 }, tip: '【第 5 站：吊馬樁】馬兒會在這裡刷毛與上鞍，準備好後即可牽進室內場或室外場上課。' },
         { zone: ind, pov: { tx: 0.35, ty: 0.56, tz: 0.7, th: 2.35, ph: 1.37, rad: 3.8 }, tip: '【第 6 站：室內場】挑高鋼骨遮雨屋頂與軟質砂地，無論晴雨都能安心進行基礎與進階馬術訓練。' },
-        { zone: rest, pov: { tx: 2.35, ty: 0.56, tz: 3.2, th: 2.45, ph: 1.38, rad: 2.7 }, tip: '【第 7 站：觀眾席】高架遮陽平台與座椅區，方便陪同家長與親友近距離觀賞騎乘過程。' },
+        { zone: rest, pov: { tx: 2.35, ty: 0.56, tz: 3.2, th: 2.45, ph: 1.38, rad: 2.7 }, tip: '【第 7 站：觀眾席（沙發區）】高架遮陽平台與沙發藤椅區，方便陪同家長與親友近距離觀賞騎乘過程。' },
         { zone: stN, pov: { tx: 0.3, ty: 0.50, tz: -2.7, th: 1.55, ph: 1.40, rad: 2.6 }, tip: '【第 8 站：南北側馬廄與通道】園區中央的兩排通風馬廄，點點看牠們會跟你說話！' },
-        { zone: glass, pov: { tx: 1.52, ty: 0.375, tz: -7.06, th: 0, ph: 1.44, rad: 2.8 }, tip: '【第 9 站：玻璃屋】位在室外場南側高台的裁判與觀察小屋，賽事時用來掌握全場動態。' },
-        { zone: out, pov: { tx: 1.2, ty: 0.58, tz: -6.8, th: 0.35, ph: 1.37, rad: 4.2 }, tip: '【第 10 站：室外場】寬敞的戶外障礙場地，設有各式標準障礙架與夜間照明燈桿。' },
-        { zone: hay, pov: { tx: -4.2, ty: 0.54, tz: -6.2, th: 0.65, ph: 1.38, rad: 2.8 }, tip: '【第 11 站：草間】位於室外場西側，專門存放馬匹每日食用的乾草捲與草料。' },
-        { zone: wash, pov: { tx: -4.65, ty: 0.52, tz: 0.95, th: 1.45, ph: 1.39, rad: 2.7 }, tip: '【第 12 站：洗馬樁】下課後馬匹會到這裡沖水、泡泡浴與刷洗降溫，有工作人員細心照料。' },
-        { zone: stW, pov: { tx: -4.3, ty: 0.50, tz: 4.8, th: 1.52, ph: 1.40, rad: 2.7 }, tip: '【第 13 站：西側馬廄】採用綠色斜屋頂與半截欄杆門設計，南端靠近廁所的馬房還住著可愛的迷你馬喔！' },
-        { zone: wc, pov: { tx: -4.4, ty: 0.50, tz: 8.35, th: 1.55, ph: 1.40, rad: 2.4 }, tip: '【第 14 站：廁所】位於園區西南角（西側馬廄南端），設有男女洗手間，旁邊馬廄住著迷你馬。' },
-        { zone: lineSpot, pov: { tx: 1.75, ty: 0.52, tz: 7.1, th: 0.35, ph: 1.39, rad: 2.2 }, tip: '【第 15 站：LINE 客服招牌】客服中心旁的綠色招牌，點一下就能直接開啟 LINE 客服，詢問或預約體驗課都可以從這裡開始。' },
-        { zone: meadowSpot, pov: { tx: 6.55, ty: 0.58, tz: 1.2, th: 1.35, ph: 1.37, rad: 3.6 }, tip: '【第 16 站：東側草地小景】導覽小島上的裝飾風景（風車、小池塘、野餐區與放牧小馬），點點看會有小彩蛋！' }
+        { zone: out, pov: { tx: 1.2, ty: 0.58, tz: -6.8, th: 0.35, ph: 1.37, rad: 4.2 }, tip: '【第 9 站：室外場】寬敞的戶外障礙場地，設有各式標準障礙架與夜間照明燈桿。' },
+        { zone: hay, pov: { tx: -4.2, ty: 0.54, tz: -6.2, th: 0.65, ph: 1.38, rad: 2.8 }, tip: '【第 10 站：草間】位於室外場西側，專門存放馬匹每日食用的乾草捲與草料。' },
+        { zone: wash, pov: { tx: -4.65, ty: 0.52, tz: 0.95, th: 1.45, ph: 1.39, rad: 2.7 }, tip: '【第 11 站：洗馬樁】下課後馬匹會到這裡沖水、泡泡浴與刷洗降溫，有工作人員細心照料。' },
+        { zone: stW, pov: { tx: -4.3, ty: 0.50, tz: 4.8, th: 1.52, ph: 1.40, rad: 2.7 }, tip: '【第 12 站：西側馬廄】採用綠色斜屋頂與半截欄杆門設計，南端靠近廁所的馬房還住著可愛的迷你馬喔！' },
+        { zone: wc, pov: { tx: -4.4, ty: 0.50, tz: 8.35, th: 1.55, ph: 1.40, rad: 2.4 }, tip: '【第 13 站：洗手間】位於園區西南角（西側馬廄南端），設有男女洗手間，旁邊馬廄住著迷你馬。' },
+        { zone: lineSpot, pov: { tx: 1.75, ty: 0.52, tz: 7.1, th: 0.35, ph: 1.39, rad: 2.2 }, tip: '【第 14 站：LINE 客服招牌】客服中心旁的綠色招牌，點一下就能直接開啟 LINE 客服，詢問或預約體驗課都可以從這裡開始。' },
+        { zone: meadowSpot, pov: { tx: 6.55, ty: 0.58, tz: 1.2, th: 1.35, ph: 1.37, rad: 3.6 }, tip: '【第 15 站：東側草地小景】導覽小島上的裝飾風景：一片片花圃、草叢與櫻花、楓樹、白樺等樹木，很適合拍照！' }
       ];
       var isTourActive = false;
       var activeTourIdx = 0;
@@ -6038,7 +5986,6 @@
         { name: '🪑 觀眾席看室內場', tx: 0.6, ty: 0.58, tz: 0.8, th: 2.35, ph: 1.37, rad: 4.2, zone: rest },
         { name: '🔗 吊馬樁與馬廄走道', tx: -1.5, ty: 0.52, tz: 3.25, th: 0.6, ph: 1.39, rad: 2.9, zone: hitch },
         { name: '🚿 西側洗馬樁小徑', tx: -4.65, ty: 0.52, tz: 1.0, th: 1.42, ph: 1.39, rad: 2.8, zone: wash },
-        { name: '🔭 玻璃屋看室外場', tx: 1.52, ty: 0.375, tz: -7.06, th: 0, ph: 1.44, rad: 2.8, zone: glass },
         { name: '🏇 室外障礙場邊', tx: 1.2, ty: 0.58, tz: -6.8, th: 0.35, ph: 1.37, rad: 4.4, zone: out }
       ];
       function exitPovMode(silent) {
@@ -6112,7 +6059,7 @@
         if (n) b.dataset.n = n;
         chips.appendChild(b); return b;
       }
-      ['大門', '停車場', '客服中心', '廁所', '觀眾席', '鞍具室', '吊馬樁', '洗馬樁', '室內場', '室外場', '玻璃屋', '馬廄', '草間'].forEach(function (n) {
+      ['大門', '停車場', '客服中心', '洗手間', '觀眾席（沙發區）', '鞍具室', '吊馬樁', '洗馬樁', '室內場', '室外場', '馬廄', '草間'].forEach(function (n) {
         chip((zoneIcons[n] || '') + ' ' + n, n).onclick = function () {
           select(zones.filter(function (z) { return z.name === n; })[0]);
         };
@@ -6502,7 +6449,7 @@
           var bb = new THREE.Box3(), c = new THREE.Vector3(), e = new THREE.Vector3(), ax = new THREE.Vector3(), az = new THREE.Vector3();
           scene.traverse(function (o) {
             if (!o.isMesh || !o.geometry) return;
-            var t = topOf(o); if (skip.has(t) || !chainVisible(o)) return;
+            var t = topOf(o); if (skip.has(t) || !chainVisible(o) || (t.userData && t.userData.noAvo)) return;
             bb.setFromObject(o);
             if (!isFinite(bb.min.x)) return;
             if (bb.min.y > Y + 0.22 || bb.max.y < Y + 0.075) return;          /* 太高（屋頂/招牌）或太扁（地面/地墊）不算 */
@@ -6588,6 +6535,12 @@
                 B.ox += (B.fz * sB * 0.7 - dx / d * 0.3) * push; B.oz += (-B.fx * sB * 0.7 - dz / d * 0.3) * push;
               }
             }
+            /* v68：珍珠進場跑圈時，靠近的馬也會稍微讓開（雙重保險，正常情況出發前已預測不會靠近） */
+            var PL = window.__pearlLapPos;
+            if (PL) horses.forEach(function (h) {
+              var A = h.userData.__av, ax = A.bx + A.ox, az = A.bz + A.oz, dx = ax - PL[0], dz = az - PL[1], d = Math.hypot(dx, dz);
+              if (d < 0.5 && d > 1e-4) { var pp = (0.5 - d) * 0.14 * k; A.ox += dx / d * pp; A.oz += dz / d * pp; }
+            });
             horses.forEach(function (h) {
               var A = h.userData.__av, L = Math.hypot(A.ox, A.oz);
               if (L > MAXO) { A.ox *= MAXO / L; A.oz *= MAXO / L; }
@@ -6830,10 +6783,10 @@
           (function () {
             var hy = Y + 0.055, hzH = 3.06;
             var cfg = [
-              { x: -2.75, h: { breed: 'draft', coat: 0x5B3A29, mane: 0x1E1E1C, spots: 'star_socks', sc: 0.92, halter: 0xFFD166, feather: 0xFFFDF8, maneStyle: 'fluffy' }, name: '可可', st: { shirt: 0x2A9D8F, hairStyle: 'pony', hair: 0x4A3222 } },
-              { x: -2.2, h: { breed: 'pony', coat: 0xFFFDF8, mane: 0xE6DFD3, spots: 'dapple', sc: 0.82, halter: 0xFF8FAB, maneStyle: 'braided' }, name: '棉花糖', st: { shirt: 0xFF8FAB, hairStyle: 'bob', hair: 0x1A1410 } },
-              { x: -0.95, h: { breed: 'quarter', coat: 0x2B2118, mane: 0x1A1410, sc: 0.95, halter: 0x4EA8DE, blaze: true, maneStyle: 'long' }, name: '黑糖', st: { shirt: 0xF2C14E, hairStyle: 'buzz', hair: 0x2B2118, hat: 'cap', hatCol: 0x274060 } },
-              { x: 0.2, h: { breed: 'arab', coat: 0xC9A15A, mane: 0xFFF6DC, spots: 'star_socks', sc: 0.9, halter: 0x9B5DE5, maneStyle: 'roached', tailStyle: 'long' }, name: '奶茶', st: { shirt: 0x6FB36B, hairStyle: 'short', hair: 0x6B4423 } }
+              { x: -2.789, h: { breed: 'draft', coat: 0x5B3A29, mane: 0x1E1E1C, spots: 'star_socks', sc: 0.92, halter: 0xFFD166, feather: 0xFFFDF8, maneStyle: 'fluffy' }, name: '可可', st: { shirt: 0x2A9D8F, hairStyle: 'pony', hair: 0x4A3222 } },
+              { x: -2.202, h: { breed: 'pony', coat: 0xFFFDF8, mane: 0xE6DFD3, spots: 'dapple', sc: 0.82, halter: 0xFF8FAB, maneStyle: 'braided' }, name: '棉花糖', st: { shirt: 0xFF8FAB, hairStyle: 'bob', hair: 0x1A1410 } },
+              { x: -1.05, h: { breed: 'quarter', coat: 0x2B2118, mane: 0x1A1410, sc: 0.95, halter: 0x4EA8DE, blaze: true, maneStyle: 'long' }, name: '黑糖', st: { shirt: 0xF2C14E, hairStyle: 'buzz', hair: 0x2B2118, hat: 'cap', hatCol: 0x274060 } },
+              { x: 0.097, h: { breed: 'arab', coat: 0xC9A15A, mane: 0xFFF6DC, spots: 'star_socks', sc: 0.9, halter: 0x9B5DE5, maneStyle: 'roached', tailStyle: 'long' }, name: '奶茶', st: { shirt: 0x6FB36B, hairStyle: 'short', hair: 0x6B4423 } }
             ];
             var horseTalk = { day: ['刷背好舒服～再用力一點！', '左邊一點…對對對就是那裡！', '今天要上課，要帥帥的 ✨', '刷完可以吃胡蘿蔔嗎？🥕'], sunset: ['刷完就要回家吃晚餐囉 🌾', '幫我把汗擦乾～', '今天辛苦了，嘶～'], night: ['好睏…刷完要睡覺 💤', '晚上刷毛好放鬆 🌙'] };
             var staffTalk = { day: ['先用硬刷再用軟刷！', '順著毛的方向刷～', '背刷亮亮，馬鞍才不會磨', '蹄也要清乾淨喔'], sunset: ['卸鞍後幫牠刷刷背 🌅', '把汗水刷掉才不會著涼', '收工前最後一匹！'], night: ['夜間保養一下 🌙', '刷完就讓牠回馬房休息', '晚安囉，乖孩子'] };
@@ -6842,7 +6795,7 @@
               var hA = addSpeechActor(h, ['我叫' + c.name + '！'], 0.55, 13000, 26000, false, { kind: 'horse' });
               LINES['hitch' + i] = { day: horseTalk.day.concat(['我叫' + c.name + '！']), sunset: horseTalk.sunset, night: horseTalk.night }; hA.pool = 'hitch' + i;
               var p = chibiPerson(Object.assign({ outfit: 'polo', pants: 0x3D405B, expr: 'smile', gesture: 'talk', bag: null, glasses: false, camera: false, stache: false, hat: 'none', gloves: 0x4A6FA5, sleeve: 'short' }, c.st));
-              var px = c.x + 0.24, pz = hzH - 0.02;
+              var px = c.x + 0.22, pz = hzH - 0.02; /* v68：每組馬＋工作人員各佔一格，不碰隔板 */
               p.position.set(px, Y + 0.055, pz); p.rotation.y = -Math.PI / 2; p.userData.baseY = Y + 0.055; p.userData.isWalking = true;
               /* 手上的刷子 */
               var hand = p.userData.armR; var brush = new THREE.Group(); hand.add(brush); brush.position.set(0, -0.1, 0.01);
@@ -7136,20 +7089,19 @@
         function nc(m) { m.userData.noCast = true; return m; }
 
         /* ---------- 1. 區域編號與資訊卡內容 ---------- */
-        var ORDER = ['大門', '停車場', '客服中心', '廁所', '觀眾席', '鞍具室', '吊馬樁', '洗馬樁', '室內場', '室外場', '玻璃屋', '馬廄', '草間'];
+        var ORDER = ['大門', '停車場', '客服中心', '洗手間', '觀眾席（沙發區）', '鞍具室', '吊馬樁', '洗馬樁', '室內場', '室外場', '馬廄', '草間'];
         var EXTRA = {
           '大門': { eb: 'ENTRANCE · 入口', chips: ['🚗 導航', '🕘 ' + ((window.NEPTUNE_CONFIG || {}).hours || '09:00–18:00')] },
           '停車場': { eb: 'PARKING · 停車', chips: ['免費停車', '載馬拖車可停'] },
-          '客服中心': { eb: 'SERVICE · 報到', chips: ['💬 LINE 預約', '體驗課報名', '休息棚'] },
-          '廁所': { eb: 'RESTROOM · 洗手間', chips: ['男女分廁', '尿布台', '飲水機'] },
-          '觀眾席': { eb: 'STAND · 觀賽', chips: ['看課程', '人浪加油'] },
+          '客服中心': { eb: 'SERVICE · 報到', chips: ['💬 LINE 預約', '體驗課報名', '馬術用品'] },
+          '洗手間': { eb: 'RESTROOM · 洗手間', chips: ['男女各一間', '🚿 淋浴間'] },
+          '觀眾席（沙發區）': { eb: 'STAND · 觀賽', chips: ['看課程', '人浪加油'] },
           '鞍具室': { eb: 'TACK ROOM · 馬具', chips: ['馬鞍', '韁繩', '馬具保養'] },
           '吊馬樁': { eb: 'GROOMING · 刷馬', chips: ['刷毛', '上鞍', '6 匹馬'] },
-          '洗馬樁': { eb: 'WASH BAY · 洗馬', chips: ['沖澡', '洗衣區', '精料區'] },
-          '室內場': { eb: 'INDOOR ARENA · 室內場', chips: ['全天候', '4 匹訓練馬', '本田教練'] },
-          '室外場': { eb: 'OUTDOOR ARENA · 跳障礙', chips: ['障礙跳躍', '夜間燈光'] },
-          '玻璃屋': { eb: 'JUDGE HOUSE · 裁判', chips: ['比賽觀測'] },
-          '馬廄': { eb: 'STABLES · 馬房', chips: ['每格都有驚喜', '迷你馬'] },
+          '洗馬樁': { eb: 'WASH BAY · 洗馬', chips: ['沖澡', '馬用洗衣機', '稻田景觀'] },
+          '室內場': { eb: 'INDOOR ARENA · 室內場', chips: ['全天候', '進口白沙', '直升機風扇', '本田教練'] },
+          '室外場': { eb: 'OUTDOOR ARENA · 跳障礙', chips: ['賽事場地', '障礙跳躍', '夜間騎乘'] },
+                    '馬廄': { eb: 'STABLES · 馬房', chips: ['專屬電風扇', '水霧降溫', '迷你馬'] },
           '草間': { eb: 'HAY BARN · 乾草', chips: ['乾草倉'] }
         };
         var numOf = {};
@@ -7273,7 +7225,26 @@
         }
         /* 音效 */
         var soundOn = false;
-        var bSnd = railBtn('🔇', '音效', function () { soundOn = !soundOn; ensureAudio(); bSnd.innerHTML = '<span>' + (soundOn ? '🔊' : '🔇') + '</span>音效'; bSnd.classList.toggle('on', soundOn); showToast(soundOn ? '音效已開啟' : '音效已關閉'); });
+        /* v72：音效開關同時控制背景音樂；使用者的選擇會記住（下次進來照舊） */
+        function setSound(on, quiet) {
+          soundOn = on; ensureAudio();
+          bSnd.innerHTML = '<span>' + (soundOn ? '🔊' : '🔇') + '</span>' + (window.__lang === 'en' ? 'Sound' : '音效'); bSnd.classList.toggle('on', soundOn);
+          try { localStorage.setItem('neptuneSound', on ? 'on' : 'off'); } catch (e) { }
+          try { musicReset(); } catch (e) { }
+          if (!quiet) showToast(soundOn ? '🎵 背景音樂與音效已開啟' : '🔇 背景音樂與音效已關閉');
+        }
+        var bSnd = railBtn('🔇', '音效', function () { setSound(!soundOn); });
+        /* 不自動播放：等使用者第一次點畫面或按鈕才開始（手機瀏覽器規定要先有互動才能出聲）；之前關掉過就維持關閉 */
+        var sndAuto = false;
+        function sndGesture(e) {
+          try { if (e && e.target && bSnd.contains(e.target)) return; } catch (x) { }
+          if (!sndAuto) {
+            sndAuto = true; var pref = null; try { pref = localStorage.getItem('neptuneSound'); } catch (x) { }
+            if (pref !== 'off' && !soundOn) { setSound(true, true); showToast(window.__isMobile ? '🎵 背景音樂已開啟，可在「選單 → 音效」關閉' : '🎵 背景音樂已開啟，右側「音效」按鈕可關閉'); return; }
+          }
+          if (soundOn && AC && AC.state !== 'running') { try { AC.resume(); } catch (x) { } }
+        }
+        ['pointerdown', 'touchend', 'click', 'keydown'].forEach(function (ev) { document.addEventListener(ev, sndGesture, true); });
 
         /* ---------- 3. 自動導覽（電影鏡頭＋字幕） ---------- */
         var tourOn = false, tourI = 0, tourT = 0, STEP = 7.5;
@@ -7281,14 +7252,13 @@
           '大門': '歡迎來到尼普頓馬術創藝園區！從大門進來，我們一起逛逛 🐴',
           '停車場': '園區提供寬敞的停車場，連載馬拖車都停得下。',
           '客服中心': '先到客服中心報到，旁邊的休息棚可以喝飲料、看魚缸。',
-          '廁所': '西南角是乾淨的洗手間，打掃阿姨隨時維護。',
-          '觀眾席': '觀眾席上大家正在為學員加油，還會做人浪喔！',
+          '洗手間': '西南角是洗手間，男女各一間，另外還附設一間淋浴間。',
+          '觀眾席（沙發區）': '觀眾席上大家正在為學員加油，還會做人浪喔！',
           '鞍具室': '鞍具室收著馬兒的馬鞍、韁繩和各種馬具裝備。',
           '吊馬樁': '吊馬樁旁工作人員正在幫小馬刷背、上鞍。',
           '洗馬樁': '洗馬樁讓馬兒沖涼，6666 教練就在旁邊。',
-          '室內場': '全天候的室內場，四匹訓練馬正在上課。',
-          '室外場': '室外場可以練習跳障礙，夜晚還有燈光。',
-          '玻璃屋': '比賽時裁判會在玻璃屋觀察室外場。',
+          '室內場': '有屋頂的室內場，鋪著進口白沙，還有兩座大型直升機風扇幫忙降溫。',
+          '室外場': '室外場比室內場大 2.5 倍，辦賽事、練跳障礙，晚上也能騎乘。',
           '馬廄': '一排排馬房住著個性不同的馬兒，還有可愛的迷你馬，點點看每一格吧！',
           '草間': '最後是草間，馬兒們的乾草都存放在這裡。謝謝參觀！'
         };
@@ -7319,7 +7289,7 @@
             var len = AC.sampleRate * 2, buf = AC.createBuffer(1, len, AC.sampleRate), d = buf.getChannelData(0), last = 0;
             for (var i = 0; i < len; i++) { last = (last + (Math.random() * 2 - 1) * 0.02) * 0.995; d[i] = last; }
             amb = AC.createBufferSource(); amb.buffer = buf; amb.loop = true; var f = AC.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 500; var g = AC.createGain(); g.gain.value = 0.6;
-            amb.connect(f); f.connect(g); g.connect(master); amb.start(); amb.__g = g; amb.__f = f;
+            amb.connect(f); f.connect(g); g.connect(master); amb.start(); amb.__g = g; amb.__f = f; if (weather !== 'rain') g.gain.value = 0;
           }
         }
         function tone(freq, dur, type, vol, slide) {
@@ -7335,7 +7305,7 @@
           s2.connect(f); f.connect(g); g.connect(master); s2.start();
         }
         function sfx(k) {
-          if (!soundOn) return; ensureAudio(); if (!AC) return;
+          if (!soundOn || document.hidden) return; ensureAudio(); if (!AC) return;
           if (k === 'pop') tone(660, 0.12, 'sine', 0.15, 990);
           else if (k === 'tick') tone(1200, 0.05, 'triangle', 0.08);
           else if (k === 'hoof') { noise(0.05, 300, 0.5); setTimeout(function () { noise(0.05, 260, 0.4); }, 90); }
@@ -7346,16 +7316,98 @@
           else if (k === 'bird') { tone(2400, 0.12, 'sine', 0.05, 3200); setTimeout(function () { tone(2800, 0.1, 'sine', 0.04, 2200); }, 140); }
         }
         window.__sfx = sfx;
+
+        /* ===== v73 背景音樂：遊樂園旋轉木馬風（瀏覽器即時演奏的原創旋律，沒有音樂檔、沒有版權問題）。
+           三拍子圓舞曲：白天＝輕快的手風琴風琴＋鐵琴＋「蹦—恰—恰」低音＋鈴鼓與滑哨；黃昏＝鐵琴為主、稍慢；
+           夜晚＝同一首旋律的音樂盒慢版。跟著「音效」開關一起開關，音量壓在互動音效之下；不用大鼓，沒有低頻轟轟聲 ===== */
+        var SONGS = {"day":{"bpm":168,"spb":6,"inst":"calliope","bass":"waltz","perc":"carnival","whistle":1,"vol":1.0,"chords":[[48,[60,64,67]],[48,[60,64,67]],[55,[59,65,67]],[55,[59,65,67]],[55,[59,65,67]],[55,[59,65,67]],[48,[60,64,67]],[48,[60,64,67]],[48,[60,64,67]],[48,[60,64,70]],[53,[60,65,69]],[53,[60,65,69]],[48,[60,64,67]],[55,[59,65,67]],[48,[60,64,67]],[48,[60,64,67]]],"mel":[67,0,72,0,76,0,79,0,0,0,76,77,79,0,77,0,74,0,71,0,0,0,67,0,65,0,71,0,74,0,77,0,0,0,74,76,77,0,76,0,72,0,76,0,0,0,0,0,67,0,72,0,76,0,79,0,0,0,82,81,81,0,77,0,72,0,77,0,0,0,81,79,79,0,76,0,72,0,74,0,77,0,71,0,72,0,76,79,84,0,84,0,0,0,0,0]},"sunset":{"bpm":138,"spb":6,"inst":"glockcal","bass":"waltz","perc":"light","whistle":0,"vol":0.95,"chords":[[53,[60,65,69]],[53,[60,65,69]],[48,[58,64,67]],[48,[58,64,67]],[48,[58,64,67]],[48,[58,64,67]],[53,[60,65,69]],[53,[60,65,69]],[53,[60,65,69]],[46,[58,62,65]],[46,[58,62,65]],[53,[60,65,69]],[53,[60,65,69]],[48,[58,64,67]],[53,[60,65,69]],[53,[60,65,69]]],"mel":[72,0,77,0,81,0,84,0,0,0,81,82,84,0,82,0,79,0,76,0,0,0,72,0,70,0,76,0,79,0,82,0,0,0,79,81,82,0,81,0,77,0,81,0,0,0,0,0,72,0,77,0,81,0,86,0,0,0,84,82,82,0,77,0,74,0,81,0,0,0,77,79,81,0,77,0,72,0,79,0,82,0,76,0,77,0,81,84,89,0,89,0,0,0,0,0]},"night":{"bpm":108,"spb":6,"inst":"box","bass":"softwaltz","perc":"none","whistle":0,"vol":0.8,"chords":[[48,[60,64,67]],[48,[60,64,67]],[55,[59,65,67]],[55,[59,65,67]],[55,[59,65,67]],[55,[59,65,67]],[48,[60,64,67]],[48,[60,64,67]],[48,[60,64,67]],[48,[60,64,70]],[53,[60,65,69]],[53,[60,65,69]],[48,[60,64,67]],[55,[59,65,67]],[48,[60,64,67]],[48,[60,64,67]]],"mel":[67,0,72,0,76,0,79,0,0,0,76,77,79,0,77,0,74,0,71,0,0,0,67,0,65,0,71,0,74,0,77,0,0,0,74,76,77,0,76,0,72,0,76,0,0,0,0,0,67,0,72,0,76,0,79,0,0,0,82,81,81,0,77,0,72,0,77,0,0,0,81,79,79,0,76,0,72,0,74,0,77,0,71,0,72,0,76,79,84,0,84,0,0,0,0,0]}};
+        var MUS = { bus: null, song: null, songId: null, step: 0, t: 0, noiseBuf: null };
+        function mtof(n) { return 440 * Math.pow(2, (n - 69) / 12); }
+        /* 撥弦／敲擊類：起音後自然衰減 */
+        function mNote(f, t0, dur, type, vol, atk, slideTo) {
+          var o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.setValueAtTime(f, t0);
+          if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+          atk = atk || 0.006;
+          g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(vol, t0 + atk); g.gain.exponentialRampToValueAtTime(0.0001, t0 + Math.max(dur, atk + 0.02));
+          o.connect(g); g.connect(MUS.bus); o.start(t0); o.stop(t0 + dur + 0.05);
+        }
+        /* 風琴類：按著就一直響（遊樂園蒸汽風琴的感覺），加一點顫音 */
+        function mOrgan(f, t0, dur, vol, bright) {
+          var o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain(), lfo = AC.createOscillator(), lg = AC.createGain();
+          o.type = 'triangle'; o2.type = 'square'; o.frequency.setValueAtTime(f, t0); o2.frequency.setValueAtTime(f, t0);
+          lfo.type = 'sine'; lfo.frequency.setValueAtTime(6.2, t0); lg.gain.setValueAtTime(f * 0.009, t0); lfo.connect(lg); lg.connect(o.frequency); lg.connect(o2.frequency);
+          var g2 = AC.createGain(); g2.gain.setValueAtTime(bright || 0.12, t0); o2.connect(g2); g2.connect(g); o.connect(g);
+          var end = t0 + Math.max(0.08, dur);
+          g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(vol, t0 + 0.012); g.gain.setValueAtTime(vol, end - 0.04); g.gain.linearRampToValueAtTime(0.0001, end);
+          g.connect(MUS.bus); [o, o2, lfo].forEach(function (x) { x.start(t0); x.stop(end + 0.05); });
+        }
+        function mGlock(f, t0, vol) { mNote(f, t0, 0.6, 'sine', vol); mNote(f * 2.76, t0, 0.12, 'sine', vol * 0.25); }
+        function mInst(inst, n, t0, hold) {
+          var f = mtof(n);
+          if (inst === 'calliope') { mOrgan(f, t0, hold * 0.92, 0.15, 0.14); mGlock(f * 2, t0, 0.035); }
+          else if (inst === 'glockcal') { mGlock(f * 2, t0, 0.09); mOrgan(f, t0, hold * 0.9, 0.08, 0.06); }
+          else { mNote(f, t0, 1.9, 'sine', 0.17, 0.004); mNote(f * 3, t0, 0.5, 'sine', 0.03, 0.004); mNote(f * 2, t0, 0.9, 'sine', 0.025, 0.004); }
+        }
+        function mTamb(t0, vol) {
+          if (!MUS.noiseBuf) { var len = Math.floor(AC.sampleRate * 0.08); MUS.noiseBuf = AC.createBuffer(1, len, AC.sampleRate); var d = MUS.noiseBuf.getChannelData(0); for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2); }
+          var s = AC.createBufferSource(); s.buffer = MUS.noiseBuf; var f = AC.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 7000; var g = AC.createGain(); g.gain.value = vol;
+          s.connect(f); f.connect(g); g.connect(MUS.bus); s.start(t0);
+        }
+        function mStep(S, step, t0, sd) {
+          var spb = S.spb || 8, barI = Math.floor(step / spb), bar = barI % S.chords.length, sb = step % spb, ch = S.chords[bar], root = ch[0], tri = ch[1];
+          var n = S.mel[step % S.mel.length];
+          if (n) { var h = 1; while (h < spb && !S.mel[(step + h) % S.mel.length]) h++; mInst(S.inst, n, t0, h * sd); }
+          if (S.bass === 'waltz') {
+            /* 蹦—恰—恰：第一拍低音（根音、五度輪流），第二三拍短短的和弦 */
+            if (sb === 0) mNote(mtof(barI % 2 ? root + 7 : root), t0, sd * 1.7, 'triangle', 0.2, 0.008);
+            if (sb === 2 || sb === 4) tri.forEach(function (q) { mOrgan(mtof(q), t0, sd * 0.75, 0.035, 0.08); });
+          } else if (S.bass === 'softwaltz') {
+            if (sb === 0) mNote(mtof(root), t0, sd * 3, 'sine', 0.12, 0.02);
+            if (sb === 2 || sb === 4) tri.forEach(function (q) { mNote(mtof(q + 12), t0, 0.35, 'sine', 0.018, 0.01); });
+          }
+          if (S.perc === 'carnival') {
+            if (sb === 2 || sb === 4) mTamb(t0, 0.05);
+            if (sb === 0 && barI % 2 === 0) mNote(2637, t0, 0.35, 'sine', 0.03); /* 三角鐵「叮」 */
+          } else if (S.perc === 'light') { if (sb === 2 || sb === 4) mTamb(t0, 0.025); }
+          /* 每 8 小節的最後一小節，來一聲往上滑的哨子，很有遊樂園的感覺 */
+          if (S.whistle && bar % 8 === 7 && sb === 2) mNote(900, t0, 0.4, 'sine', 0.045, 0.03, 1900);
+        }
+        function musicTick() {
+          if (!AC || !soundOn || AC.state !== 'running') return;
+          if (!MUS.bus) { MUS.bus = AC.createGain(); MUS.bus.gain.value = 0; MUS.bus.connect(master); }
+          var want = currentMoodId === 'night' ? 'night' : (currentMoodId === 'sunset' ? 'sunset' : 'day');
+          var now = AC.currentTime;
+          if (!MUS.song || MUS.t < now - 0.5) { /* 第一次播放，或分頁暫停太久：從頭開始，慢慢淡入 */
+            MUS.songId = want; MUS.song = SONGS[want]; MUS.step = 0; MUS.t = now + 0.15;
+            MUS.bus.gain.cancelScheduledValues(now); MUS.bus.gain.setValueAtTime(0.0001, now); MUS.bus.gain.linearRampToValueAtTime(0.22 * MUS.song.vol, now + 2.5);
+          }
+          var S = MUS.song, sd = 60 / S.bpm / 2;
+          while (MUS.t < now + 0.25) {
+            if (MUS.step % (S.spb || 8) === 0 && want !== MUS.songId) { /* 換時段：在小節線上淡出、換曲、淡入 */
+              var tf = MUS.t; MUS.bus.gain.setTargetAtTime(0.0001, tf, 0.15);
+              MUS.songId = want; MUS.song = S = SONGS[want]; sd = 60 / S.bpm / 2; MUS.step = 0; MUS.t = tf + 0.7;
+              MUS.bus.gain.setTargetAtTime(0.22 * S.vol, tf + 0.7, 0.4);
+            }
+            var tt = MUS.t + (MUS.step % 2 ? (S.swing || 0) * sd : 0);
+            mStep(S, MUS.step, tt, sd);
+            MUS.step = (MUS.step + 1) % (S.mel.length);
+            MUS.t += sd;
+          }
+        }
+        function musicReset() { MUS.song = null; if (MUS.bus && AC) { MUS.bus.gain.cancelScheduledValues(AC.currentTime); MUS.bus.gain.setValueAtTime(0.0001, AC.currentTime); } }
+        upd.push(function () { try { musicTick(); } catch (e) { } });
+        /* 切到別的 App／分頁就暫停，回來再繼續 */
+        document.addEventListener('visibilitychange', function () { if (!AC) return; try { if (document.hidden) AC.suspend(); else if (soundOn) { AC.resume(); musicReset(); } } catch (e) { } });
         /* 點擊互動時也有聲音 */
         var _ti = triggerSpeechNow;
         triggerSpeechNow = function (actor, msg) { _ti(actor, msg); if (soundOn) { var k = actor && actor.kind; sfx(k === 'horse' ? 'neigh' : (k === 'dog' ? 'bark' : 'pop')); } };
         var nextAmb = 0;
         upd.push(function (t, nowMs) {
-          if (!soundOn || !AC) return;
-          if (amb) amb.__g.gain.value = weather === 'rain' ? 1.6 : 0.5;
+          if (!soundOn || !AC || document.hidden) return;
+          if (amb) amb.__g.gain.value = weather === 'rain' ? 1.6 : 0; /* v73：晴天不再播放低頻環境底噪（像風聲／流水的轟轟聲），只有下雨時當雨聲 */
           if (amb) amb.__f.frequency.value = weather === 'rain' ? 2400 : 500;
           if (nowMs > nextAmb) {
-            nextAmb = nowMs + 1800 + Math.random() * 3500;
+            nextAmb = nowMs + 5000 + Math.random() * 6000; /* v72：有背景音樂了，環境音放慢一點，不會太吵 */
             var r = Math.random();
             if (currentMoodId === 'night') sfx(r < 0.7 ? 'cricket' : 'neigh');
             else if (r < 0.35) sfx('hoof'); else if (r < 0.55) sfx('bird'); else if (r < 0.68) sfx('neigh'); else if (r < 0.78) sfx('bark'); else if (r < 0.86) sfx('cheer');
@@ -7493,19 +7545,20 @@
         var upd = [];
         /* 路線：[x, z, 站名(可省略), 講解, 面向角度(可省略)] —— 都走在走道上 */
         var ROUTE = [
-          [4.9, 8.75, '大門', '汪！歡迎來到尼普頓馬術創藝園區！我是珍珠 🐾 跟著我的小腳印，帶你逛一圈～'],
-          [5.25, 6.0], [5.25, 2.2, '停車場', '右手邊是停車場，一般車和載馬拖車都停得下喔。'],
-          [5.25, 5.95], [2.0, 5.95], [1.0, 4.75, '客服中心', '這裡是客服中心，報到、預約體驗課都在這。旁邊的休息棚可以坐下來喝飲料、看魚缸！', Math.PI],
-          [2.5, 4.3, '觀眾席', '觀眾席上大家正在幫學員加油，有時候還會一起做人浪 👏', 0],
-          [-1.2, 4.3, '吊馬樁', '吊馬樁這邊，工作人員正在幫小馬刷背、上鞍，準備上課。', Math.PI],
+          [4.9, 9.03, '大門', '汪！歡迎來到尼普頓馬術創藝園區！我是珍珠 🐾 跟著我的小腳印，帶你逛一圈～'],
+          [5.25, 6.12], [5.25, 2.2, '停車場', '右手邊是停車場，一般車和載馬拖車都停得下喔。'],
+          [5.25, 6.12], [1.8, 5.95], [1.0, 4.75, '客服中心', '這裡是客服中心，報到、預約體驗課都在這。旁邊的休息棚可以坐下來喝飲料、看魚缸！', Math.PI],
+          [2.55, 4.18, '觀眾席（沙發區）', '觀眾席上大家正在幫學員加油，有時候還會一起做人浪 👏', 0],
+          /* v68：室內場改在南側門口介紹，講完珍珠會進場跟著馬兒跑一圈（搜尋「v68 珍珠進場」） */
+          [0.92, 4.3], [0.9, 3.3, '室內場', '這裡是有屋頂的室內場，地上鋪著進口白沙，還有兩座大型直升機風扇幫忙降溫。跟我進去跑一圈吧！🐾', Math.PI],
+          [0.92, 4.3], [-1.2, 4.3, '吊馬樁', '吊馬樁這邊，工作人員正在幫小馬刷背、上鞍，準備上課。', Math.PI],
           [-2.9, 4.4, '鞍具室', '鞍具室收著馬兒的馬鞍、韁繩和各種馬具裝備，每匹馬都有自己的一套喔！', Math.PI],
-          [-3.65, 4.4], [-3.65, 8.2, '廁所', '西南角是洗手間，打掃阿姨隨時維護，門口還有洗手台和飲水機。', -Math.PI / 2],
+          [-3.65, 4.4], [-3.62, 7.3, '洗手間', '西南角是洗手間，男女各一間，另外還附設一間淋浴間喔。', -Math.PI / 2], /* v68：停在打掃阿姨與水桶前面，不再穿過水桶 */
           [-3.65, 4.4], [-3.65, 1.2, '洗馬樁', '洗馬樁讓馬兒沖涼洗澡，6666 教練常常站在這附近。', Math.PI / 2],
-          [-3.6, 0.0, '室內場', '右邊是全天候的室內場，四匹訓練馬正在上課，下雨也不怕！', Math.PI / 2],
-          [-3.55, -2.85], [-1.0, -2.85, '馬廄', '兩排馬房住著園區的馬兒，每一匹個性都不一樣，有空點點看牠們吧 🐴', Math.PI],
-          [1.5, -2.85, '玻璃屋', '這間玻璃屋是比賽時裁判看室外場的地方。', Math.PI],
-          [3.67, -2.85], [3.67, -3.9, '室外場', '前面就是室外場，可以練習跳障礙，晚上還會打燈！', Math.PI],
-          [3.67, -2.85], [-3.55, -2.85], [-3.55, -4.45, '草間', '最後一站是草間，馬兒們的乾草都放在這。謝謝你陪珍珠逛完一圈，汪汪～歡迎再來玩！🌾', Math.PI]
+          [-3.6, 0.0], [-3.55, -2.85], [-1.4, -2.65, '馬廄', '兩排馬房住著園區的馬兒，每一匹個性都不一樣，有空點點看牠們吧 🐴', Math.PI],
+          /* v68：不再停玻璃屋，直接走到室外場；講完珍珠會進場跑一圈並飛越障礙 */
+          [3.76, -2.85], [3.82, -3.8, '室外場', '前面就是室外場，比室內場大 2.5 倍，可以辦比賽、練跳障礙，晚上還能夜騎！看我也來跳一下 🐾', Math.PI],
+          [3.76, -2.85], [-3.55, -2.85], [-3.55, -4.45, '草間', '最後一站是草間，馬兒們的乾草都放在這。謝謝你陪珍珠逛完一圈，汪汪～歡迎再來玩！🌾', Math.PI]
         ];
         /* ===== v52 導航尋路：用障礙物地圖做 A* 尋路，自動繞過車子、建築、圍欄，路徑再拉直平滑 ===== */
         var BASE_ROUTE = ROUTE.map(function (r) { return r.slice(); });
@@ -7514,7 +7567,7 @@
         try { [stL, stR, stN, stW, stA, stB, tack, cs, room, wc, wash, hay, glass, ind, out, rest].forEach(function (z) { if (z) NOGO.push([Math.min(z.p[0][0], z.p[2][0]), Math.min(z.p[0][1], z.p[2][1]), Math.max(z.p[0][0], z.p[2][0]), Math.max(z.p[0][1], z.p[2][1])]); }); } catch (e) { }
         NOGO.push([-5.45, -4.6, -4.0, -0.4]); /* v53 洗衣／精料區 */
         function inNogo(x, z, m) { for (var q = 0; q < NOGO.length; q++) { var b = NOGO[q]; if (x > b[0] - m && x < b[2] + m && z > b[1] - m && z < b[3] + m) return true; } return false; }
-        var NAV = { x0: -6.2, z0: -6.2, x1: 7.2, z1: 10.2, c: 0.08, R: 0.1 }, navMap = null, NW = 0, NH = 0;
+        var NAV = { x0: -6.2, z0: -6.2, x1: 7.2, z1: 10.2, c: 0.08, R: 0.12 } /* v68：尋路時離障礙物多留一點距離（珍珠身長較長，轉彎時不會擦到） */, navMap = null, NW = 0, NH = 0;
         function navBuild() {
           NW = Math.ceil((NAV.x1 - NAV.x0) / NAV.c); NH = Math.ceil((NAV.z1 - NAV.z0) / NAV.c);
           navMap = new Uint8Array(NW * NH);
@@ -7600,8 +7653,206 @@
         document.getElementById('app').appendChild(cap);
         var curZone = null, off = [0, 0], on = false, seg = 0, segT = 0, waitT = 0, stopIdx = 0, btn = null, userLookUntil = 0, savedBubbles = 0, heading = 0;
         var stops = ROUTE.filter(function (r) { return r[2]; }).length;
+
+        /* ===== v68 珍珠進場跑一圈：室內場跟在外圈馬後面跑一圈＋旋轉跳；室外場沿跨欄馬路線跑一圈並飛越障礙。
+           出發前先用每匹馬的路線公式預測整圈，確定不會撞到馬才起跑；路線也先檢查過不會穿過圍欄、教練、障礙架 ===== */
+        var lap = null, lapDone = {};
+        var LAPCFG = {
+          '室內場': { kind: 'in', zone: ind, gy: iT, ent: [[0.8, 2.95]], W: [0.78, 2.56], cx: ind.cx, cz: ind.cz, rx: 3.15, rz: 1.62, dip: 0.12, w: 0.46, B: 0.7, camTh: 0.25, camRad: 6.4,
+            say0: ['跟著馬兒跑一圈！🐾', 'Follow the horses for a lap! 🐾'], sayEnd: ['跑完一圈！汪汪～轉個圈給你看 ✨', 'Lap done! Woof~ here\'s a spin ✨'],
+            cap: ['珍珠進室內場跟著馬兒跑一圈，還會表演旋轉跳喔！', 'Pearl runs a lap of the indoor arena behind the horses — with spin jumps!'], trickHop: 0.08 }, /* 等待點在紅色門框下，收尾跳低一點才不會頂到橫樑 */
+          '室外場': { kind: 'out', zone: out, gy: oT, ent: [[4.5, -3.95]], W: [4.5, -4.58], cx: out.cx + 0.5, cz: out.cz, rx: 3.1, rz: 1.75, dip: 0, w: 0.64, B: 0.8, camTh: 0.55, camRad: 7.8,
+            say0: ['看我也來跳障礙！🐾', 'Watch me jump too! 🐾'], sayEnd: ['全部飛過去了！我也是跳障礙高手 🏆', 'Cleared them all! I\'m a show jumper too 🏆'],
+            cap: ['珍珠沿著跨欄馬的路線跑一圈，一起飛越障礙！', 'Pearl follows the jumpers around the arena and clears the jumps!'], trickHop: 0.17 }
+        };
+        var SAY_WAIT = ['等馬兒先跑過去～', 'Waiting for the horses to pass~'], SAY_JUMP = ['嘿咻～飛越障礙！', 'Hup! Over the jump!'];
+        function L2(a) { return window.__lang === 'en' ? a[1] : a[0]; }
+        /* 珍珠的跑道：室內場走在外圈馬與圍欄之間（不會碰到內圈三匹馬的路線），經過門口兩位教練時稍微往內收 */
+        function ellP(c, p) { var sn = Math.sin(p), rz = c.rz - (c.dip ? c.dip * Math.pow(Math.max(0, sn), 8) : 0); return [c.cx + Math.cos(p) * c.rx, c.cz + sn * rz]; }
+        function smx(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+        /* 依 simT 推算場內每匹馬的基本位置與方向（與主迴圈的馬匹路線公式相同） */
+        function horseAt(st, kind) {
+          var H = [];
+          if (kind === 'out') {
+            for (var i = 0; i < 2; i++) { var a = st * 0.64 + i * 3.14; H.push([out.cx + 0.5 + Math.cos(a) * 3.1, out.cz + Math.sin(a) * 1.75, -Math.sin(a) * 3.1, Math.cos(a) * 1.75]); }
+            var a2 = -st * 0.78; H.push([-1.4 + Math.cos(a2) * 1.25, -6.7 + Math.sin(a2) * 1.65, Math.sin(a2) * 1.25, -Math.cos(a2) * 1.65]);
+          } else {
+            var a0 = st * 0.62; H.push([ind.cx + Math.sin(a0) * 2.55, ind.cz + Math.sin(a0 * 2) * 1.25 * 0.65, Math.cos(a0) * 2.55, 2 * Math.cos(a0 * 2) * 1.25 * 0.65]);
+            var b = -st * 0.78; H.push([ind.cx - 1.35 + Math.cos(b) * 1.05, ind.cz + Math.sin(b) * 1.05, Math.sin(b) * 1.05, -Math.cos(b) * 1.05]);
+            var c3 = st * 0.58 + 1.4; H.push([ind.cx + 1.45 + Math.cos(c3) * 1.1, ind.cz - 0.1 + Math.sin(c3) * 1.0, -Math.sin(c3) * 1.1, Math.cos(c3) * 1.0]);
+            var d4 = st * 0.46 + 3.8; H.push([ind.cx + Math.cos(d4) * 2.85, ind.cz + Math.sin(d4) * 1.48, -Math.sin(d4) * 2.85, Math.cos(d4) * 1.48]);
+          }
+          return H;
+        }
+        /* 珍珠身體（中心前後各 0.13 的線段）到馬身（中心前後各 0.27 的線段）的最短距離；身體半寬：馬約 0.12、珍珠約 0.06 */
+        function segD(ax, az, bx, bz, cx2, cz2, dx2, dz2) {
+          var d1x = bx - ax, d1z = bz - az, d2x = dx2 - cx2, d2z = dz2 - cz2, rx = ax - cx2, rz = az - cz2;
+          var a = d1x * d1x + d1z * d1z, e = d2x * d2x + d2z * d2z, f = d2x * rx + d2z * rz, c = d1x * rx + d1z * rz, b = d1x * d2x + d1z * d2z, den = a * e - b * b;
+          var s = den > 1e-9 ? Math.min(1, Math.max(0, (b * f - c * e) / den)) : 0, t = e > 1e-9 ? (b * s + f) / e : 0;
+          if (t < 0) { t = 0; s = a > 1e-9 ? Math.min(1, Math.max(0, -c / a)) : 0; } else if (t > 1) { t = 1; s = a > 1e-9 ? Math.min(1, Math.max(0, (b - c) / a)) : 0; }
+          return Math.hypot(ax + d1x * s - (cx2 + d2x * t), az + d1z * s - (cz2 + d2z * t));
+        }
+        function bodyD(px, pz, pux, puz, hx, hz, vx, vz) {
+          var l = Math.hypot(vx, vz) || 1, ux = vx / l, uz = vz / l;
+          return segD(px - pux * 0.13, pz - puz * 0.13, px + pux * 0.13, pz + puz * 0.13, hx - ux * 0.27, hz - uz * 0.27, hx + ux * 0.27, hz + uz * 0.27);
+        }
+        function dirAt(L, tau) { var a = lapPos(L, tau), b = lapPos(L, tau + 0.02), dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz); return l > 1e-6 ? [dx / l, dz / l] : [Math.sin(guide.rotation.y), Math.cos(guide.rotation.y)]; }
+        function liveHorses(kind) { return kind === 'out' ? outJumpers.concat([outSerpentine]) : inHorses.slice(); }
+        /* τ（simT 時間）時珍珠在這一圈的位置：等待點 → 漸漸接上外圈 → 跑一整圈 → 漸漸回到等待點 */
+        function lapPos(L, tau) {
+          var c = L.c, e = ellP(c, L.th0 + c.w * tau);
+          if (tau < c.B) { var b = smx(tau / c.B); return [L.W[0] + (e[0] - L.W[0]) * b, L.W[1] + (e[1] - L.W[1]) * b]; }
+          if (tau > L.T - c.B) { var b2 = smx((tau - (L.T - c.B)) / c.B); return [e[0] + (L.W[0] - e[0]) * b2, e[1] + (L.W[1] - e[1]) * b2]; }
+          return e;
+        }
+        function lapOK(L, st0) {
+          for (var tau = 0; tau <= L.T; tau += 0.03) {
+            var p = lapPos(L, tau), u = dirAt(L, tau), hs = horseAt(st0 + tau, L.c.kind);
+            for (var k = 0; k < hs.length; k++) if (bodyD(p[0], p[1], u[0], u[1], hs[k][0], hs[k][1], hs[k][2], hs[k][3]) < 0.3) return false; /* 0.3 = 馬半寬 0.12 + 珍珠半寬 0.06 + 再留 0.12 */
+          }
+          return true;
+        }
+        /* 障礙架：每個零件的方塊範圍（算出要跳多高） */
+        var jumpBoxes = null;
+        function buildJumpBoxes() {
+          jumpBoxes = [];
+          try {
+            scene.children.forEach(function (o) {
+              if (!o.isGroup) return;
+              var hit = jumpSpots.some(function (j) { return Math.abs(o.position.x - j.x) < 1e-3 && Math.abs(o.position.z - j.z) < 1e-3 && Math.abs(o.position.y - oT) < 1e-3; });
+              if (!hit) return;
+              o.updateMatrixWorld(true);
+              o.traverse(function (m) { if (!m.isMesh) return; var bb = new THREE.Box3().setFromObject(m); if (isFinite(bb.min.x)) jumpBoxes.push(bb); });
+            });
+          } catch (e) { }
+        }
+        function needH(x, z, gyA) {
+          var h = 0, R = 0.21; /* 珍珠身長的一半（約 0.2）＋餘裕：身體任何一部分在障礙上方時，腳都已經高過障礙 */
+          for (var i = 0; i < jumpBoxes.length; i++) { var b = jumpBoxes[i]; if (x > b.min.x - R && x < b.max.x + R && z > b.min.z - R && z < b.max.z + R) h = Math.max(h, b.max.y - gyA + 0.07); }
+          return h;
+        }
+        function buildLift(L) {
+          var N = Math.ceil(L.T / 0.01), req = new Float32Array(N + 2), lift = new Float32Array(N + 2);
+          if (L.c.kind === 'out') { if (!jumpBoxes) buildJumpBoxes(); for (var i = 0; i <= N; i++) { var p = lapPos(L, i * 0.01); req[i] = needH(p[0], p[1], L.c.gy); } }
+          /* 每段需要離地的區間做一個拋物線跳躍：起跳、落地前後各多 0.18 的距離，保證整段都高過障礙 */
+          var i0 = 0;
+          while (i0 <= N) {
+            if (req[i0] <= 0) { i0++; continue; }
+            var a = i0, hm = 0; while (i0 <= N && req[i0] > 0) { hm = Math.max(hm, req[i0]); i0++; } var bI = i0 - 1;
+            var pa = lapPos(L, a * 0.01), pb = lapPos(L, Math.min(N, a + 1) * 0.01), spd = Math.max(0.2, Math.hypot(pb[0] - pa[0], pb[1] - pa[1]) / 0.01);
+            /* 起跳／落地距離 ≥ 障礙區間長度，拋物線最高點約為需要高度的 1.1 倍（不會跳得太誇張） */
+            var m = Math.max(bI - a, Math.round(0.16 / spd / 0.01), 4), s0 = Math.max(0, a - m), s1 = Math.min(N, bI + m), span = Math.max(1, s1 - s0);
+            var uA = (a - s0) / span, uB = (s1 - bI) / span, uu = Math.max(0.05, Math.min(uA, uB)), H = hm / (4 * uu * (1 - uu));
+            for (var q = s0; q <= s1; q++) { var u = (q - s0) / span; lift[q] = Math.max(lift[q], H * 4 * u * (1 - u)); }
+          }
+          L.lift = lift; L.liftN = N;
+        }
+        function liftAt(L, tau) { if (!L.lift) return 0; var f = tau / 0.01, i = Math.floor(f); if (i < 0 || i >= L.liftN) return 0; return L.lift[i] + (L.lift[i + 1] - L.lift[i]) * (f - i); }
+        /* 地面上的路段不能碰到任何靜態物件（圍欄、教練、障礙架、拖拉機…）；跳過障礙的離地段另外算高度 */
+        function lapStaticOK(L) {
+          if (!window.__avoBlocked) return true;
+          for (var tau = 0; tau <= L.T; tau += 0.02) { var p = lapPos(L, tau); if (liftAt(L, tau) > 0.005) continue; if (window.__avoBlocked(p[0], p[1], 0.1)) { L.blockAt = p; return false; } }
+          var pts = L.walk;
+          for (var i = 0; i < pts.length - 1; i++) { var A = pts[i], B = pts[i + 1], d = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1e-4; for (var s2 = 0; s2 <= d; s2 += 0.03) { var x = A[0] + (B[0] - A[0]) * s2 / d, z = A[1] + (B[1] - A[1]) * s2 / d; if (window.__avoBlocked(x, z, 0.09)) { L.blockAt = [x, z]; return false; } } }
+          return true;
+        }
+        function inZ(zn, x, z) { var r = zn.p, xa = Math.min(r[0][0], r[2][0]), xb = Math.max(r[0][0], r[2][0]), za = Math.min(r[0][1], r[2][1]), zb = Math.max(r[0][1], r[2][1]); return x > xa && x < xb && z > za && z < zb; }
+        function groundAt(x, z) { return inZ(out, x, z) ? oT : (inZ(ind, x, z) ? iT : Y + 0.03); }
+        function lapBegin(r) {
+          var c = LAPCFG[r[2]]; if (!c) return false;
+          var S = [guide.position.x, guide.position.z];
+          var L = { c: c, name: r[2], phase: 'enter', W: c.W.slice(), walk: [S].concat(c.ent, [c.W]), wi: 0, wt: 0, waitR: 0, said: false, trickT: 0 };
+          var best = 1e9, th = 0; for (var a = 0; a < 6.283; a += 0.005) { var e = ellP(c, a), d = Math.hypot(e[0] - L.W[0], e[1] - L.W[1]); if (d < best) { best = d; th = a; } }
+          L.th0 = th - c.w * c.B * 0.5; L.T = 2 * Math.PI / c.w + c.B;
+          buildLift(L);
+          if (!lapStaticOK(L)) { console.warn('v68 珍珠進場：路線被擋住，這次略過' + r[2] + ' @' + (L.blockAt || []).map(function (v) { return v.toFixed(2); }).join(',')); return false; }
+          lap = L; lapDone[r[2]] = true; window.__pearlLap = L;
+          document.getElementById('v48-tx').textContent = L2(c.cap); cap.classList.add('show');
+          return true;
+        }
+        function lapEnd() {
+          lap = null; window.__pearlLap = null; window.__pearlLapPos = null; guide.rotation.x = 0; guide.rotation.z = 0;
+          var u = guide.userData; if (u.legs) u.legs.forEach(function (lg) { lg.rotation.x = 0; }); if (u.head) u.head.rotation.z = 0;
+          cap.classList.remove('show');
+        }
+        function turnTo(want, k) { var dh = ((want - guide.rotation.y + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; guide.rotation.y += dh * k; }
+        function walkAlong(L, dt, t) {
+          var pts = L.walk, A = pts[L.wi], B = pts[L.wi + 1]; if (!B) return true;
+          var dx = B[0] - A[0], dz = B[1] - A[1], d = Math.hypot(dx, dz) || 1e-4;
+          L.wt += SPEED * dt / d;
+          if (L.wt >= 1) { L.wt = 0; L.wi++; if (L.wi >= pts.length - 1) { guide.position.set(B[0], groundAt(B[0], B[1]), B[1]); return true; } return false; }
+          var x = A[0] + dx * L.wt, z = A[1] + dz * L.wt, u = guide.userData;
+          guide.position.set(x, groundAt(x, z) + Math.abs(Math.sin(t * 12)) * 0.016, z);
+          heading = Math.atan2(dx, dz); turnTo(heading, Math.min(1, dt * 8));
+          if (u.legs) u.legs.forEach(function (lg, j) { lg.rotation.x = Math.sin(t * 12 + ((j === 1 || j === 2) ? Math.PI : 0)) * 0.55; });
+          if (u.tail) u.tail.rotation.z = Math.sin(t * 16) * 0.5;
+          if (dropPaw && performance.now() - (u.__gPaw || 0) > 200) { u.__gPaw = performance.now(); try { dropPaw(x, z, guide.rotation.y); } catch (e) { } }
+          return false;
+        }
+        function faceCam(dt) { turnTo(Math.atan2(cam.position.x - guide.position.x, cam.position.z - guide.position.z), Math.min(1, dt * 5)); }
+        /* 每一幀更新；回傳珍珠是否在移動 */
+        function lapStep(t, nowMs, dt) {
+          var L = lap, c = L.c, u = guide.userData;
+          if (L.phase === 'enter') { if (walkAlong(L, dt, t)) { L.phase = 'ready'; L.waitR = 0; } return true; }
+          if (L.phase === 'ready') {
+            L.waitR += dt; faceCam(dt);
+            guide.position.set(L.W[0], c.gy + Math.abs(Math.sin(t * 3)) * 0.008, L.W[1]);
+            if (u.tail) u.tail.rotation.z = Math.sin(t * 22) * 0.6; if (u.legs) u.legs.forEach(function (lg) { lg.rotation.x *= 0.8; });
+            if (lapOK(L, simT)) { L.phase = 'run'; L.st0 = simT; triggerSpeechNow(gAct, L2(c.say0)); try { window.__sfx && window.__sfx('pop'); } catch (e) { } }
+            else {
+              if (L.waitR > 1.2 && !L.said) { L.said = true; triggerSpeechNow(gAct, L2(SAY_WAIT)); }
+              if (L.waitR > 45) { L.phase = 'exit'; L.walk = L.walk.slice().reverse(); L.wi = 0; L.wt = 0; } /* 等太久就不跑了，直接出場 */
+            }
+            return false;
+          }
+          if (L.phase === 'run') {
+            var tau = Math.min(L.T, simT - L.st0), p = lapPos(L, tau), p2 = lapPos(L, Math.min(L.T + 0.03, tau + 0.03));
+            var x = p[0], z = p[1], lf = liftAt(L, tau);
+            /* 保險：馬匹互相避讓偏離路線時若靠太近，珍珠往旁邊讓（只在地面時，跳躍中照原路線） */
+            if (lf < 0.005) {
+              var du = dirAt(L, tau);
+              liveHorses(c.kind).forEach(function (h) { var hd = h.rotation.y, d = bodyD(x, z, du[0], du[1], h.position.x, h.position.z, Math.sin(hd), Math.cos(hd)); if (d < 0.19) { var dx = x - h.position.x, dz = z - h.position.z, l = Math.hypot(dx, dz) || 1; x += dx / l * (0.19 - d); z += dz / l * (0.19 - d); } });
+              if (window.__avoResolve) { var rs = window.__avoResolve(x, z, 0.1); x = rs[0]; z = rs[1]; }
+            }
+            window.__pearlLapPos = [x, z];
+            var vx = p2[0] - p[0], vz = p2[1] - p[1]; if (Math.hypot(vx, vz) > 1e-5) heading = Math.atan2(vx, vz);
+            /* 室內場：跑到 1/3、2/3 圈各來一次旋轉跳 */
+            var spin = 0, hop = 0, runT = (tau - c.B) / (L.T - 2 * c.B);
+            if (c.kind === 'in') { [0.3, 0.64].forEach(function (k) { var f = (runT - k) / 0.07; if (f > 0 && f < 1) { spin = f * Math.PI * 2; hop = Math.sin(f * Math.PI) * 0.16; } }); }
+            guide.position.set(x, c.gy + Math.max(lf, hop) + (lf > 0.005 || hop > 0 ? 0 : Math.abs(Math.sin(t * 14)) * 0.02), z);
+            if (spin) guide.rotation.y = heading + spin; else turnTo(heading, Math.min(1, dt * 10));
+            if (lf > 0.005) {
+              var dl = liftAt(L, Math.min(L.T, tau + 0.02)) - lf; guide.rotation.x = Math.max(-0.25, Math.min(0.25, -dl * 10));
+              if (u.legs) u.legs.forEach(function (lg, j) { lg.rotation.x = j < 2 ? -0.9 : 0.8; });
+              if (!L.jumpSaid && lf > 0.2) { L.jumpSaid = true; triggerSpeechNow(gAct, L2(SAY_JUMP)); }
+            } else {
+              guide.rotation.x = 0;
+              if (u.legs) u.legs.forEach(function (lg, j) { lg.rotation.x = Math.sin(t * 16 + ((j === 1 || j === 2) ? Math.PI : 0)) * (hop > 0 ? 0.2 : 0.75); });
+            }
+            if (u.tail) u.tail.rotation.z = Math.sin(t * 20) * 0.55;
+            if (u.head) u.head.rotation.x = Math.sin(t * 8) * 0.1;
+            if (dropPaw && lf < 0.005 && hop === 0 && nowMs - (u.__gPaw || 0) > 160) { u.__gPaw = nowMs; try { dropPaw(x, z, guide.rotation.y); } catch (e) { } }
+            if (tau >= L.T) {
+              L.phase = 'trick'; L.trickT = 0; window.__pearlLapPos = null; guide.rotation.x = 0;
+              guide.position.set(L.W[0], c.gy, L.W[1]);
+              triggerSpeechNow(gAct, L2(c.sayEnd)); try { window.__sfx && window.__sfx('pop'); } catch (e) { }
+              try { spawnFloatingHeart(L.W[0], c.gy + 0.35, L.W[1], 0xFF8FAB); } catch (e) { }
+            }
+            return true;
+          }
+          if (L.phase === 'trick') {
+            /* 收尾特技：歪頭開心小跳三下 → 原地轉一圈跳 */
+            L.trickT += dt; var k2 = L.trickT;
+            if (k2 < 1.2) { faceCam(dt); var hp = Math.abs(Math.sin(k2 * Math.PI * 2.5)) * 0.07; guide.position.set(L.W[0], c.gy + hp, L.W[1]); if (u.head) u.head.rotation.z = Math.sin(k2 * 5) * 0.35; if (u.tail) u.tail.rotation.z = Math.sin(t * 28) * 0.7; if (u.legs) u.legs.forEach(function (lg, j) { lg.rotation.x = hp > 0.01 ? (j < 2 ? -0.4 : 0.35) : 0; }); }
+            else if (k2 < 1.9) { if (u.head) u.head.rotation.z = 0; var f2 = (k2 - 1.2) / 0.7; guide.rotation.y += dt * Math.PI * 2 / 0.7; guide.position.set(L.W[0], c.gy + Math.sin(f2 * Math.PI) * c.trickHop, L.W[1]); if (u.legs) u.legs.forEach(function (lg, j) { lg.rotation.x = j < 2 ? -0.6 : 0.5; }); }
+            else { guide.position.set(L.W[0], c.gy, L.W[1]); if (u.legs) u.legs.forEach(function (lg) { lg.rotation.x = 0; }); L.phase = 'exit'; L.walk = L.walk.slice().reverse(); L.wi = 0; L.wt = 0; }
+            return false;
+          }
+          if (L.phase === 'exit') { if (walkAlong(L, dt, t)) lapEnd(); return true; }
+          return false;
+        }
         function start(b) {
-          planRoute(); roofUserOverride = false; btn = b; on = true; seg = 0; segT = 0; waitT = 0; stopIdx = 0;
+          planRoute(); lap = null; lapDone = {}; window.__pearlLapPos = null; roofUserOverride = false; btn = b; on = true; seg = 0; segT = 0; waitT = 0; stopIdx = 0;
           guide.position.set(ROUTE[0][0], Y + 0.03, ROUTE[0][1]); off = [0, 0]; window.__pearlGuiding = true;
           try { exitPovMode(true); endTour(true); } catch (e) { }
           try { document.getElementById('v47-sheet').classList.remove('open'); document.body.classList.remove('sheet-open'); } catch (e) { }
@@ -7612,7 +7863,7 @@
           if (btn) { btn.innerHTML = '<span>■</span>停止'; btn.classList.add('on'); }
         }
         function stop() {
-          on = false; window.__pearlGuiding = false; cap.classList.remove('show'); try { restoreRoofs(); } catch (e) { } document.body.classList.remove('guiding');
+          on = false; window.__pearlGuiding = false; if (lap) lapEnd(); cap.classList.remove('show'); try { restoreRoofs(); } catch (e) { } document.body.classList.remove('guiding');
           maxAutoBubbles = savedBubbles || maxAutoBubbles;
           gAct.visibleUntil = 0;
           if (btn) { btn.innerHTML = '<span>🐾</span>珍珠導覽'; btn.classList.remove('on'); }
@@ -7646,9 +7897,14 @@
             var L = Math.hypot(off[0], off[1]); if (L > 0.8) { off[0] *= 0.8 / L; off[1] *= 0.8 / L; }
             return p;
           }
-          if (waitT > 0) {
+          if (lap) { moving = lapStep(t, nowMs, dt); }
+          else if (waitT > 0) {
             waitT -= dt;
-            if (waitT <= 0) { if (seg >= ROUTE.length - 1) { stop(); try { showToast('導覽結束，謝謝參觀！🐾'); } catch (e) { } return; } cap.classList.remove('show'); }
+            if (waitT <= 0) {
+              var _lr = ROUTE[seg];
+              if (_lr && _lr[2] && LAPCFG[_lr[2]] && !lapDone[_lr[2]] && lapBegin(_lr)) { waitT = 0; }
+              else { if (seg >= ROUTE.length - 1) { stop(); try { showToast('導覽結束，謝謝參觀！🐾'); } catch (e) { } return; } cap.classList.remove('show'); }
+            }
             var face = Math.atan2(cam.position.x - guide.position.x, cam.position.z - guide.position.z);
             var df = ((face - guide.rotation.y + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
             guide.rotation.y += df * 0.08;
@@ -7683,6 +7939,13 @@
             csPeople.forEach(function (p) { if (!p.visible) return; var d = Math.hypot(p.position.x - guide.position.x, p.position.z - guide.position.z); if (p === guide) return; if (d < 0.45 && nowMs > (p.userData.__hiUntil || 0)) { p.userData.waveUntil = nowMs + 1400; p.userData.__hiUntil = nowMs + 15000; } });
           }
           /* 鏡頭：跟在後方斜上方（使用者拖曳時暫停 4 秒） */
+          if (lap && lap.phase !== 'enter' && lap.phase !== 'exit') {
+            /* v68：繞場時鏡頭拉高拉遠，從場邊看珍珠跑一圈 */
+            var _lc = lap.c;
+            G.tx = _lc.zone.cx + (guide.position.x - _lc.zone.cx) * 0.5; G.ty = 0.38; G.tz = _lc.zone.cz + (guide.position.z - _lc.zone.cz) * 0.5;
+            if (nowMs > userLookUntil) { G.th = nearTh(_lc.camTh) * 0.04 + G.th * 0.96; G.rad += (_lc.camRad - G.rad) * 0.03; G.ph += (0.95 - G.ph) * 0.03; }
+            return;
+          }
           var _fz = waitT > 0 && curZone ? 0.45 : 0;
           G.tx = guide.position.x + (_fz ? (curZone.cx - guide.position.x) * _fz : 0); G.ty = 0.38; G.tz = guide.position.z + (_fz ? (curZone.cz - guide.position.z) * _fz : 0);
           if (nowMs > userLookUntil) {
@@ -7783,7 +8046,7 @@
           nc(bx(0.025, 0.06, 0.02, 0x5A646C, 0.15, 0.19, 0.185, wm));         /* 門把 */
           nc(bx(0.3, 0.012, 0.02, 0x9AA3AA, 0, 0.05, 0.175, wm));             /* 下方踢板 */
           /* 給水管 */
-          nc(cy(0.012, 0.012, 0.3, 0x2F6F95, -0.12, 0.55, -0.15, wm)); nc(cy(0.012, 0.012, 0.3, 0xE05D5D, -0.08, 0.55, -0.15, wm));
+          nc(cy(0.012, 0.012, 0.21, 0x2F6F95, -0.12, 0.5, -0.15, wm)); nc(cy(0.012, 0.012, 0.21, 0xE05D5D, -0.08, 0.5, -0.15, wm)); /* v71：冷熱水管接到屋頂下緣就好，不穿出屋頂 */
           /* ---- 工業用脫水機（直立式，上掀蓋） ---- */
           var dm = new THREE.Group(); dm.position.set(-4.95, G0, -3.4); dm.rotation.y = Math.PI / 2; scene.add(dm);
           cy(0.16, 0.17, 0.34, 0xC9CED2, 0, 0.17, 0, dm);
@@ -7861,6 +8124,12 @@
         try {
           for (var mi = __n0; mi < scene.children.length; mi++) {
             var o = scene.children[mi];
+            if (o.isGroup && o.position.x === 0 && o.position.z === 0 && o.rotation.y === 0) {
+              /* v71 修正：放在原點、子物件用世界座標的群組（例如洗衣區鐵皮屋頂），要逐一鏡射子物件；
+                 以前整組轉 180° 會把 x 也翻過去，屋頂就飛到右側停車場的車子上方 */
+              o.children.forEach(function (c) { c.position.z = -5 - c.position.z; c.rotation.x = -c.rotation.x; });
+              continue;
+            }
             o.position.z = -5 - o.position.z;
             o.rotation.y = Math.PI - o.rotation.y;
           }
@@ -8056,34 +8325,32 @@
       (function () {
         try {
           var EN = {
-            zone: { '大門': 'Main Gate', '停車場': 'Parking', '客服中心': 'Service Center', '廁所': 'Restrooms', '觀眾席': 'Spectator Stand', '鞍具室': 'Tack Room', '吊馬樁': 'Grooming Rail', '洗馬樁': 'Wash Bay', '室內場': 'Indoor Arena', '室外場': 'Outdoor Arena', '玻璃屋': 'Judge House', '馬廄': 'Stables', '草間': 'Hay Barn', '通道': 'Walkway', '房間': 'Rooms' },
+            zone: { '大門': 'Main Gate', '停車場': 'Parking', '客服中心': 'Service Center', '洗手間': 'Restrooms', '觀眾席（沙發區）': 'Spectator Stand (Sofa Area)', '鞍具室': 'Tack Room', '吊馬樁': 'Grooming Rail', '洗馬樁': 'Wash Bay', '室內場': 'Indoor Arena', '室外場': 'Outdoor Arena', '玻璃屋': 'Judge House', '馬廄': 'Stables', '草間': 'Hay Barn', '通道': 'Walkway', '房間': 'Rooms' },
             desc: {
               '大門': 'Main entrance of Neptune Equestrian Park. The parking lot and Service Center are right ahead.',
               '停車場': 'Free parking with room for cars and horse trailers.',
-              '客服中心': 'Check in, ask questions and book lessons here (LINE: @neptune6676). Next to it is a covered lounge with tables and a fish tank.',
-              '廁所': 'Clean restrooms in the southwest corner, with sinks, a water fountain and a baby-changing table.',
-              '觀眾席': 'A raised stand where families cheer for riders — sometimes with a wave!',
-              '鞍具室': 'Where the horses\' saddles, bridles and tack are kept. Every horse has its own set.',
-              '吊馬樁': 'Horses are tied here to be brushed and saddled before lessons.',
-              '洗馬樁': 'Horses get showered and cooled down here. The laundry and feed area is right next to it.',
-              '室內場': 'An all-weather indoor arena with sand footing — rain or shine, lessons go on.',
-              '室外場': 'A large outdoor arena for jumping practice, lit up at night.',
-              '玻璃屋': 'The judges watch competitions in the outdoor arena from this glass house.',
-              '馬廄': 'Rows of stables where our horses live. Each one has its own personality — tap them!',
-              '草間': 'The hay barn, where the horses\' hay is stored.'
+              '客服中心': 'Check in, ask questions and book lessons here (LINE: @neptune6676). First-time visitors and students put on safety helmets and protective vests here, and indoor group classes are held here too. There\'s a drink vending machine by the door; inside you\'ll find member lockers, a trophy case, a meeting table, a water dispenser and an equestrian shop. Tap "Hide Roofs" to see inside.',
+              '洗手間': 'The park restrooms: one for men and one for women, plus a shower room for members.',
+              '觀眾席（沙發區）': 'A raised platform with green matting and a row of rattan sofas. It has the best view of the riding — our guests\' favourite place to sit and watch.',
+              '鞍具室': 'Where saddles and horse gear are kept. A full row of saddles lines the wall, green boards on both sides are hung with bridles and reins, and the white walls keep it bright and fresh. Tap "Hide Roofs" to see inside.',
+              '吊馬樁': 'Next to the indoor arena gate: a row of steel posts and rails where horses are tied to be groomed and tacked up (heads facing out, tails toward the arena). Rubber matting on the floor — the most-used area every day.',
+              '洗馬樁': 'Where horses get washed, with a horse-rug washing machine. Individual wash stalls with rubber mats and mesh dividers, a view of the rice fields behind, a roof overhead, and staff to help hose and brush.',
+              '室內場': 'A covered open-sided indoor arena with two large HVLS "helicopter" fans for cooling and airflow. The imported white sand gives horses a springy surface that helps prevent injuries. White wooden fencing all around — the most-used riding area. Tap "Hide Roofs" to see inside.',
+              '室外場': 'A sand outdoor arena 2.5 times the size of the indoor one, used for competitions, jumping training and advanced riders. Fencing and floodlights all around for night riding, and a wide view over the rice fields — riding here feels amazing.',
+              '馬廄': 'The horses\' rooms. Each stall has its own fan, an automatic waterer and a feed trough — and because Taiwan is hot, misting systems keep the horses cool and comfy.',
+              '草間': 'Where the horses\' hay is stored — a favourite playground for kids at the stable and a great photo spot for photographers.'
             },
             cap: {
               '大門': 'Woof! Welcome to Neptune Equestrian Park! I\'m Pearl 🐾 Follow my paw prints and I\'ll show you around!',
               '停車場': 'On the right is the parking lot — big enough even for horse trailers.',
               '客服中心': 'This is the Service Center, where you check in and book lessons. The lounge next door has drinks and a fish tank!',
-              '觀眾席': 'Everyone in the stand is cheering for the riders — sometimes they even do a wave 👏',
+              '觀眾席（沙發區）': 'Everyone in the stand is cheering for the riders — sometimes they even do a wave 👏',
               '吊馬樁': 'At the grooming rail, staff are brushing and saddling the horses for class.',
               '鞍具室': 'The tack room holds saddles, bridles and all kinds of horse gear — every horse has its own set!',
-              '廁所': 'Restrooms are in the southwest corner, with sinks and a water fountain outside.',
+              '洗手間': 'The restrooms are in the southwest corner — one for men, one for women, plus a shower room.',
               '洗馬樁': 'The wash bay is where horses take a shower to cool off.',
-              '室內場': 'On the right is the all-weather indoor arena — four horses are in class right now!',
-              '室外場': 'Up ahead is the outdoor arena for jumping practice. It\'s lit up at night!',
-              '玻璃屋': 'Judges watch competitions from this glass house.',
+              '室內場': 'This is the covered indoor arena, with imported white sand and two big helicopter fans. Come on, let\'s run a lap inside! 🐾',
+              '室外場': 'Here\'s the outdoor arena — 2.5 times bigger than the indoor one, with jumps and night lights. Watch me jump too! 🐾',
               '馬廄': 'Our horses live in these stables. Each one is different — come tap them later 🐴',
               '草間': 'Last stop: the hay barn. Thanks for touring with Pearl — woof, come back soon! 🌾'
             },
@@ -8147,8 +8414,8 @@
       /* ===== v65 完整英文翻譯：角色對話、時段台詞、彩蛋提示、園區資訊、歡迎卡、提示訊息，切到 English 時全部跟著換（字典搜尋「__EN_ALL」） ===== */
       (function () {
         try {
-          window.__EN_SIGN = {"🚻 洗手間": "🚻 Restrooms", "洗手30秒": "Wash 30s", "精料區｜請勿餵食": "Feed Area|No Feeding", "洗衣區｜馬衣・毛毯": "Laundry|Rugs & Blankets", "↑ 停車場": "↑ Parking", "← 客服中心": "← Service Center", "↑ 觀眾席・室內場": "↑ Stand · Indoor Arena", "← 洗馬樁・廁所": "← Wash Bay · Restrooms", "男": "MEN", "女": "WOMEN"};
-          var D = window.__EN_ALL = {"🗺️ 俯視圖": "🗺️ Top View", "🎥 一般視角": "🎥 Normal View", "俯視圖：單指旋轉、兩指平移縮放": "Top view: one finger rotates, two fingers pan & zoom", "一般視角": "Normal view", "單指拖曳旋轉，兩指縮放與平移（電腦：右鍵或 Shift 拖曳平移）。點點看各馬廄裡的小馬與走道客人都有專屬互動彩蛋！": "Drag to rotate; two fingers to zoom and pan (desktop: right-click or Shift-drag to pan). Tap the ponies and visitors for surprises!","4 匹訓練馬": "4 training horses", "6 匹馬": "6 horses", "6666 教練": "Coach 6666", "CHARACTERS · 角色": "CHARACTERS", "COACH 01 · 室內場教練": "COACH 01 · Indoor Arena", "COACH 02 · 室內場教練": "COACH 02 · Indoor Arena", "COACH 03 · 洗馬樁旁教練": "COACH 03 · By the Wash Bay", "ENTRANCE · 入口": "ENTRANCE", "GROOMING · 刷馬": "GROOMING", "HAY BARN · 乾草": "HAY BARN", "INDOOR ARENA · 室內場": "INDOOR ARENA", "JUDGE HOUSE · 裁判": "JUDGE HOUSE", "LINE 客服": "LINE Chat", "LINE 客服帳號": "LINE ID", "LINE 客服招牌": "LINE Chat Sign", "LINE 連結": "LINE link", "LIST · 區域清單": "LIST · AREAS", "Neptune Equestrian 3D 導覽": "Neptune Equestrian 3D Tour", "OUTDOOR ARENA · 跳障礙": "OUTDOOR ARENA · JUMPING", "PARKING · 停車": "PARKING", "RESTROOM · 洗手間": "RESTROOMS", "SERVICE · 報到": "SERVICE · CHECK-IN", "STABLES · 馬房": "STABLES", "STAND · 觀賽": "SPECTATOR STAND", "SUPER 教練": "Coach SUPER", "SUPER!~ 今天的節奏超棒！": "SUPER!~ Great rhythm today!", "TACK ROOM · 馬具": "TACK ROOM", "TIME & WEATHER · 時間天氣": "TIME & WEATHER", "WASH BAY · 洗馬": "WASH BAY", "……汪。（偷偷開心）": "...woof. (secretly happy)", "……汪。（默默不太愛叫）": "...woof. (Momo doesn't bark much)", "← 客服中心": "← Service Center", "← 洗馬樁・廁所": "← Wash Bay · Restrooms", "↑ 停車場": "↑ Parking", "↑ 觀眾席・室內場": "↑ Stand · Indoor Arena", "⏸ 暫停": "⏸ Pause", "▶ 繼續播放": "▶ Resume", "◀ 上一區": "◀ Prev", "下一區 ▶": "Next ▶", "☀️ 日間": "☀️ Day", "⚙️ 更多": "⚙️ More", "✕ 收合": "✕ Close", "✨ 園區導覽": "✨ Park Guide", "❓ 常見 Q&A": "❓ FAQ", "「SUPER!~ 騎得好，就是要大聲說出來！」": "\"SUPER!~ When you ride well, say it out loud!\"", "「下馬是朋友，上了馬就是教練。」": "\"Off the horse I'm your friend. On the horse I'm your coach.\"", "「不要騎我的平衡車。」": "\"Don't ride my balance scooter.\"", "一排排馬房住著個性不同的馬兒，還有可愛的迷你馬，點點看每一格吧！": "Rows of stalls are home to horses with all kinds of personalities, plus adorable mini horses. Tap every stall!", "一起去看小馬 🐴": "Let's go see the ponies 🐴", "一起游水吧 🦆": "Let's swim together 🦆", "一起玩丟球吧！": "Let's play fetch!", "上鞍": "Saddling", "上馬前先跟小馬打個招呼，牠會更放鬆喔 🐴": "Say hi to the pony before you mount — it'll relax 🐴", "上馬模式！再來一圈，這次要更標準！💢": "Riding mode! One more lap — cleaner this time! 💢", "上馬模式！背挺直！節奏不要亂！": "Riding mode! Back straight! Keep the rhythm!", "上馬模式！腳跟壓下去！視線抬高！🔥": "Riding mode! Heels down! Eyes up! 🔥", "下一堂課準備中": "Getting ready for the next class", "下一組換誰？": "Who's up next?", "下一組是誰？": "Who's next?", "下次要帶朋友一起來體驗！": "Next time I'm bringing friends!", "下雨": "Rain", "下雨了 🌧️ 小馬們躲進馬房": "It's raining 🌧️ The ponies are hiding in their stalls", "下馬模式：先喝口水，肩膀放鬆。": "Off-horse mode: have some water, relax your shoulders.", "下馬模式：慢慢來，不用緊張，我在旁邊。": "Off-horse mode: take your time, I'm right here.", "下馬模式：頭盔沒扣好？過來，我幫你調。": "Off-horse mode: helmet loose? Come here, I'll fix it.", "下馬的時候我很好說話，有問題儘管問。": "Off the horse I'm easygoing — ask me anything.", "不要騎我的平衡車！": "Don't ride my balance scooter!", "乖乖站好，等等幫你擦乾～": "Stand still, I'll dry you off soon~", "乾草倉": "Hay storage", "乾草！乾草！": "Hay! Hay!", "互動模式": "Interactive mode", "人浪加油": "Do the wave", "今天也要當最可愛的小馬～": "Gonna be the cutest pony again today~", "今天也要認真巡邏園區！": "Patrolling the park seriously today!", "今天大家表現都很棒，SUPER!~": "Everyone did great today, SUPER!~", "今天天氣很棒，很適合騎馬！☀️": "Perfect weather for riding today! ☀️", "今天天氣真好，在草地上野餐 ☀️": "Lovely day for a picnic on the grass ☀️", "今天天氣真好～": "What a lovely day~", "今天就到這裡，晚安": "That's all for today, good night", "今天工作辛苦了，嘶～": "Hard day's work, neigh~", "今天帶小朋友來體驗騎馬，好期待！": "Brought the kids for a riding trial — so excited!", "今天心情一百分！": "Feeling 100% today!", "今天心情超級好！": "I'm in a super good mood!", "今天放假，慢慢吃草～": "Day off — munching slowly~", "今天最後一批，洗完收工 🌅": "Last load of the day, then we're done 🌅", "今天的表演好精彩！": "What a great show today!", "今天的課好有趣！": "Today's class was so fun!", "今天的課表滿滿的，要好好準備！": "Busy schedule today, let's get ready!", "今天的風好舒服～": "Such a nice breeze today~", "今天表現滿分！": "Full marks today!", "今天要上課，要帥帥的 ✨": "Class today — gotta look sharp ✨", "今天要帶哪位小朋友呢？好期待！": "Which kid am I carrying today? Can't wait!", "今天走了好多路，腳好痠～": "Walked so much today, my feet hurt~", "今天辛苦了，嘶～": "Good work today, neigh~", "今天辛苦大家了～": "Thanks for the hard work, everyone~", "今天進步很多喔！": "You improved a lot today!", "今天陽光好好～": "Such nice sunshine~", "今天預約滿滿！": "Fully booked today!", "休息棚": "Lounge", "你也想分一口胡蘿蔔嗎？": "Want a bite of my carrot?", "你今天看起來特別帥喔～": "You look extra handsome today~", "你再靠近一步，我就喊：不要騎我的平衡車！": "One more step and I'll shout: don't ride my balance scooter!", "你好呀！也在逛園區嗎？": "Hi! Touring the park too?", "你有看到我的主人Pony跟Caesar嗎": "Have you seen my humans, Pony and Caesar?", "你的手暖暖的，好舒服～": "Your hand is so warm~", "來來來，大家一起喊：SUPER!~": "Come on, everyone together: SUPER!~", "來洗馬樁很棒，但不要騎我的平衡車～": "Visiting the wash bay is great, but don't ride my balance scooter~", "停止": "Stop", "停車場": "Parking", "停車好方便～": "Parking is so easy~", "優惠碼": "coupon code", "先來穿防護背心與安全頭盔喔！": "Put on your safety vest and helmet first!", "先到客服中心報到，旁邊的休息棚可以喝飲料、看魚缸。": "Check in at the Service Center first. The lounge next door has drinks and a fish tank.", "先刷背、再刷腿，小馬最愛這個順序！": "Back first, then legs — the ponies love that order!", "先去客服中心報名吧～": "Let's sign up at the Service Center~", "先拍張合照再進去 📸": "Group photo before we go in 📸", "先拍張照留念 📸": "Let's take a photo 📸", "先用硬刷再用軟刷！": "Hard brush first, then the soft one!", "免費停車": "Free parking", "入口前方的停車與通行空間，入園後可先在此停妥車輛再前往客服中心報到。": "Parking and driveway in front of the entrance. Park here, then walk to the Service Center to check in.", "全天候": "All-weather", "全天候的室內場，四匹訓練馬正在上課。": "The all-weather indoor arena, with four horses in class.", "全景": "Overview", "兩排馬廄之間的通行走道。": "The walkway between the two rows of stables.", "兩排馬房住著園區的馬兒，每一匹個性都不一樣，有空點點看牠們吧 🐴": "Our horses live in these two rows of stalls. Each one is different — tap them when you can 🐴", "再一次！再一次！": "Again! Again!", "再巡一次就下班囉 🌅": "One more round and I'm off work 🌅", "再快一點！": "Faster!", "再拍一張！": "One more photo!", "再摸一下，我再跑一圈！": "Pet me again and I'll run another lap!", "再摸一下，我留更多腳印！": "Pet me again and I'll leave more paw prints!", "再轉一圈？給我一點掌聲～": "Another spin? Give me some applause~", "再高一點就能碰到雲了 ☁️": "A bit higher and I'll touch the clouds ☁️", "分享": "Share", "別亂動啦，泡泡會跑到我臉上！": "Stop wiggling, the bubbles are getting on my face!", "別看我小，我可是很會跑的！": "I may be small, but I can run!", "別看我現在笑咪咪，上了馬可是很嚴格的 👓": "I'm all smiles now, but I'm strict on horseback 👓", "刷刷刷，洗得乾乾淨淨！": "Scrub scrub, squeaky clean!", "刷完可以吃胡蘿蔔嗎？🥕": "Can I have a carrot after brushing? 🥕", "刷完就要回家吃晚餐囉 🌾": "After brushing it's dinner time 🌾", "刷完就讓牠回馬房休息": "After brushing, back to the stall to rest", "刷毛": "Brushing", "刷毛工作人員": "Grooming staff", "刷毛最舒服了～再摸一下 ❤️": "Brushing feels the best~ pet me again ❤️", "刷背中～": "Brushing back~", "刷背好舒服～再用力一點！": "Back brushing feels great~ a little harder!", "前面就是室外場，可以練習跳障礙，晚上還會打燈！": "Up ahead is the outdoor arena for jumping practice. It's lit up at night!", "前面是不是有小馬在上課？去看看！": "Is that a pony class up ahead? Let's look!", "剛上完課好餓喔，想吃乾草 🌿": "So hungry after class, want hay 🌿", "剛下課要去洗馬樁跟鞍具室看看！": "Class is over — off to the wash bay and tack room!", "剛剛看到有小馬在跳障礙，好帥！": "Just saw a pony jumping — so cool!", "剛剛那個轉彎好厲害": "That turn was amazing", "加入 LINE 就能收到上課提醒喔！": "Add us on LINE for class reminders!", "加入好友": "Add friend", "加油加油！衝啊～": "Go go! Charge~", "加油加油！跳得太棒了 👏": "Go go! Great jump 👏", "加油加油！騎得好穩～": "Go go! So steady~", "加油！加油！": "Go! Go!", "卸鞍後幫牠刷刷背 🌅": "Brush its back after unsaddling 🌅", "口頭禪 SUPER!~": "Catchphrase: SUPER!~", "口頭禪：不要騎我的平衡車": "Catchphrase: don't ride my balance scooter", "叭叭！停好車準備去客服中心報到 🚗": "Beep beep! Parked and heading to check in 🚗", "可可": "Cocoa", "右手邊是停車場，一般車和載馬拖車都停得下喔。": "On the right is the parking lot — big enough even for horse trailers.", "右邊是全天候的室內場，四匹訓練馬正在上課，下雨也不怕！": "On the right is the all-weather indoor arena — four horses are in class, rain or shine!", "吃飽再去體驗騎馬！": "Eat first, then try riding!", "吃飽飽才有力氣上課！": "A full tummy means energy for class!", "吊馬樁": "Grooming Rail", "吊馬樁旁工作人員正在幫小馬刷背、上鞍。": "At the grooming rail, staff are brushing and saddling the ponies.", "吊馬樁這邊，工作人員正在幫小馬刷背、上鞍，準備上課。": "At the grooming rail, staff are brushing and saddling the ponies for class.", "同樣戴著耳機的活力教練，最喜歡粉紅色。站在門口替學員打氣、帶動氣氛，口頭禪就是「SUPER!~」。": "An energetic coach who also wears a headset and loves pink. Stands at the door cheering riders on. Catchphrase: \"SUPER!~\"", "名稱": "Name", "呱呱！水圳好涼快～": "Quack! The canal is so cool~", "呱呱！水花濺起來囉 💦": "Quack! Splash 💦", "呱～有沒有麵包屑呀？": "Quack~ got any breadcrumbs?", "呼呼～風車慢慢轉": "Whoosh~ the windmill turns slowly", "呼嚕…呼嚕… 💤": "Zzz... zzz... 💤", "呼嚕嚕～晚安，明天見 ✨": "Snore~ good night, see you tomorrow ✨", "呼嚕嚕～（開心地甩尾巴）": "Brrr~ (happily swishing tail)", "呼嚕嚕～（開心甩尾巴）": "Brrr~ (swishing tail happily)", "呼～風車加速轉轉轉 🌬️": "Whoosh~ the windmill spins faster 🌬️", "咕嚕嚕～錦鯉在游泳": "Blub blub~ the koi are swimming", "咖啡": "Coffee", "咻咻咻～脫水中！": "Whirrr~ spinning dry!", "咻咻咻～高速脫水！": "Whirrr~ high-speed spin!", "咿呀咿呀～風車唱歌中 🎵": "Creak creak~ the windmill is singing 🎵", "哇！小馬轉彎好帥氣 ✨": "Wow! What a cool turn ✨", "哇，剛剛那個轉彎好漂亮！": "Wow, that turn was beautiful!", "哇～第一次來，這裡好大！": "Wow~ first time here, it's huge!", "哇～跳過去了！👏": "Wow~ cleared it! 👏", "哈哈，我也這麼覺得": "Haha, I think so too", "單指拖曳旋轉，兩指縮放。點點看各馬廄裡的小馬與走道客人都有專屬互動彩蛋！": "Drag with one finger to rotate, pinch to zoom. Tap the ponies and visitors — everyone has a surprise!", "嗅嗅嗅～這裡有好玩的味道！": "Sniff sniff~ something fun smells here!", "嗚嗚～（叼著球說不了話）": "Mmmf~ (can't talk with a ball in my mouth)", "嗯嗯，小聲點": "Mm-hm, quietly", "嗯？你有帶胡蘿蔔嗎 🥕": "Hm? Did you bring a carrot? 🥕", "嘎嘎！一起游水吧 🦆": "Quack! Let's swim 🦆", "嘎嘎～今天陽光真好！": "Quack~ lovely sunshine today!", "嘎嘎～水裡有小魚在看我！": "Quack~ a little fish is watching me!", "嘶嘶～你來看我啦！好開心 ❤️": "Neigh~ you came to see me! So happy ❤️", "嘶嘶～準備出發跳障礙！": "Neigh~ ready to jump!", "嘶嘶～謝謝你來找我玩！": "Neigh~ thanks for visiting!", "嘶～好想去跑跑！": "Neigh~ I want to run!", "嘶～衝刺！": "Neigh~ sprint!", "嘿～我在草地上放風啦！": "Hey~ I'm out on the grass!", "噓～小聲點": "Shh~ quietly", "噗噗噗～引擎啟動！準備整平室外場沙地 🚜": "Putt putt~ engine on! Time to level the arena sand 🚜", "噗噗噗～準備整平沙地場地 🚜": "Putt putt~ ready to level the sand 🚜", "噗通！錦鯉被你嚇到了 🐟": "Splash! You startled the koi 🐟", "噠噠噠～跑起來超過癮！": "Clip-clop~ running is so fun!", "噠噠噠～迷你小碎步登場 ✨": "Clip-clop~ mini steps coming through ✨", "嚼嚼嚼～別打擾我吃草 🌿": "Munch munch~ don't interrupt my snack 🌿", "嚼嚼嚼～剛吃完香香的乾草 🌿": "Munch munch~ just had some tasty hay 🌿", "嚼嚼～草地的草最好吃了 🌿": "Munch~ fresh grass is the best 🌿", "園區主要出入口，位於竹北市東海里東興路一段 769 巷 66-1 號。進門後前方即為停車場與客服中心。": "Main entrance of the park. The parking lot and Service Center are straight ahead.", "園區可以拍照，但請不要用閃光燈驚動小馬 📸": "Photos are welcome, but no flash please — it startles the ponies 📸", "園區右側的車輛通道兼停車空間。": "Driveway and parking on the right side of the park.", "園區地址": "Address", "園區提供寬敞的停車場，連載馬拖車都停得下。": "Spacious parking — even horse trailers fit.", "園區洗手間，位在西側馬廄南端（西南角）。男女各一間，門開在東側，米色外牆，藍色和粉色的門，上面有男女標示。": "Restrooms in the southwest corner, at the south end of the west stables. Men's and women's rooms with blue and pink doors.", "園區西側的通行走道，連接草間與洗馬樁。": "Walkway on the west side, connecting the hay barn and wash bay.", "園區西側的長條馬廄（南端靠近廁所住著超可愛的迷你馬！）。採用綠色斜屋頂與灰米色半截門＋鐵條欄杆樣式，馬房內有木屑、飼料盆、水盆與乾草。": "The long west stables (super cute mini horses live at the south end by the restrooms!). Green roof, half doors with bars, and stalls with shavings, feed, water and hay.", "在這裡休息聊天好舒服～": "So nice to rest and chat here~", "在這裡喝飲料看小馬好愜意～": "Sipping a drink while watching ponies — so relaxing~", "在高空看園區好漂亮 🎈": "The park looks great from up high 🎈", "地板剛拖過，小心滑 ⚠️": "Floor just mopped — careful, it's slippery ⚠️", "報到、詢問與購課的服務窗口（LINE 客服帳號：@neptune6676），初訪體驗或上課學員也會在此穿戴安全頭盔、防護背心等防護裝備。東側大門設有四扇玻璃拉門、木棧板平台、盆栽、飲水機、白色飲料販賣機與雙門置物櫃；裡面有行事曆白板、長條木櫃台、獎盃櫃與會議桌。點「隱藏屋頂」可以看到內部。": "Check in, ask questions and book lessons here (LINE: @neptune6676). Riders get their helmets and safety vests here. Inside: schedule board, counter, trophy case and meeting table. Tap \"Hide Roofs\" to see inside.", "夕陽下奔跑好舒服": "Running in the sunset feels great", "夕陽下準備上車回家囉 🌅": "Heading home in the sunset 🌅", "夕陽下的跳躍好帥 🌅": "Jumping in the sunset looks so cool 🌅", "夕陽下的馬場好有氣氛！": "The arena at sunset is so atmospheric!", "夕陽好溫暖～": "The sunset is so warm~", "夕陽好溫暖～汪": "Warm sunset~ woof", "夕陽把天空染成橘粉色，好美啊 🌅": "The sunset painted the sky orange and pink 🌅", "夕陽斜照在走道上，準備收操囉 🌅": "Sunset over the walkway — time to cool down 🌅", "夕陽映在水圳上好美～": "The sunset on the canal is beautiful~", "夕陽漸漸落下，準備收操整理裝備囉 🌅": "The sun is setting — time to put the gear away 🌅", "夕陽灑在身上好暖和～": "The setting sun feels so warm~", "夕陽照在馬背上好美 🌅": "Sunset on the horses' backs is beautiful 🌅", "夕陽照進馬廄暖洋洋的～ 🌅": "The sunset fills the stables with warmth~ 🌅", "夕陽餘暉好美，準備收操吃點心囉 🌅": "Beautiful afterglow — snack time after cool-down 🌅", "夜晚": "Night", "夜晚也一樣，不要騎我的平衡車 🌙": "Same at night: don't ride my balance scooter 🌙", "夜晚的馬場別有一番寧靜的美 ✨": "The stable at night has a quiet beauty ✨", "夜深了，在草地上看著月亮打盹 🌙": "Late night, dozing under the moon on the grass 🌙", "夜深了，大家注意安全喔 🌙": "It's late, everyone stay safe 🌙", "夜深了，小馬準備休息囉 🌙": "It's late, the ponies are going to bed 🌙", "夜深了，小鴨準備睡覺囉 🌙": "It's late, the ducklings are going to sleep 🌙", "夜深了，歡迎明天白天再來騎馬 ✨": "It's late — come ride with us tomorrow ✨", "夜深了，車燈開好注意安全 🌙": "It's late — headlights on, drive safe 🌙", "夜深了，迷你馬蓋好小被被睡覺囉 🌙": "It's late, the mini horses are tucked in 🌙", "夜深了，錦鯉在水底輕輕游動 🌙": "It's late, the koi glide quietly below 🌙", "夜跑也很帥吧 🌙": "Night runs look cool too, right? 🌙", "夜間上馬也一樣嚴格！腳步看清楚！🌙": "Just as strict at night! Watch your steps! 🌙", "夜間保養一下 🌙": "A little night-time care 🌙", "夜間巡視吊馬樁，小馬都乖乖休息中 🌙": "Night check at the grooming rail — all ponies resting 🌙", "夜間巡邏中 🔦": "On night patrol 🔦", "夜間散步好安靜，記得放輕腳步喔 ✨": "Night walks are quiet — tread softly ✨", "夜間模式": "Night mode", "夜間洗衣，小聲一點 🌙": "Night laundry, keeping it quiet 🌙", "夜間洗馬樁已關閉，小馬都洗好休息囉 🌙": "Wash bay closed for the night — all ponies clean and resting 🌙", "夜間熄火休息中，明天再幫沙地翻鬆 🌙": "Engine off for the night — I'll fluff the sand tomorrow 🌙", "夜間熱氣球燈光亮起，像小燈籠 🌙": "The balloon lights up at night like a lantern 🌙", "夜間燈亮了，進場請留意腳下 🌙": "Lights are on — watch your step 🌙", "夜間燈光": "Night lights", "夜間燈光亮亮，SUPER!~ 也要小聲一點，小馬在睡覺 🌙": "Lights are on — SUPER!~ but quietly, the ponies are sleeping 🌙", "夜間練習也好認真 🌙": "Working hard even at night 🌙", "夜間課程注意安全": "Stay safe in night classes", "夜風輕輕吹，風車伴你賞星星 🌙": "A gentle night breeze — stargaze with the windmill 🌙", "夢到一整片草原…": "Dreaming of endless meadows...", "大家排隊，一人一份～": "Line up, one portion each~", "大家都叫我珍珠～": "Everyone calls me Pearl~", "大家都叫我藍莓～": "Everyone calls me Blueberry~", "大門": "Main Gate", "大門口集合囉～": "Meet at the main gate~", "天氣：晴天 🌤️": "Weather: sunny 🌤️", "天空好藍，馬馬好可愛！": "Blue sky and cute horses!", "天色變橘色了，好浪漫～": "The sky's turning orange, so romantic~", "太陽好大，記得擦防曬 ☀️": "Strong sun — don't forget sunscreen ☀️", "奧利奧": "Oreo", "女": "W", "奶茶": "Milk Tea", "好主意！": "Good idea!", "好乖好乖，等一下就去上課囉！": "Good pony, class is coming up!", "好冷喔，但好好看！": "So cold, but so pretty!", "好冷，快走～": "So cold, let's go~", "好厲害！繼續保持節奏～": "Amazing! Keep that rhythm~", "好啊，再看一下就走": "Sure, one more look and we'll go", "好啊，走吧！": "Sure, let's go!", "好好吃～野餐最棒了！": "Yummy~ picnics are the best!", "好想帶小朋友來體驗！": "I'd love to bring the kids to try!", "好想摸摸看小馬喔～": "I really want to pet a pony~", "好期待等一下的體驗課 😆": "Can't wait for the trial lesson 😆", "好熱～想喝水 💦": "So hot~ I need water 💦", "好睏…刷完要睡覺 💤": "So sleepy... bed after brushing 💤", "好精彩的課程！": "What a great class!", "好舒服～再多摸摸我！": "That feels nice~ pet me more!", "好，我們回家吧": "OK, let's go home", "好～": "OK~", "存放乾草的地方，在室外場西側。": "Where the hay is stored, west of the outdoor arena.", "安安靜靜發呆最舒服～": "Quietly zoning out is the best~", "完美起跳！耶～ 🌟": "Perfect takeoff! Yay~ 🌟", "客人": "Visitor", "客服中心": "Service Center", "客服中心後面的房間。": "Rooms behind the Service Center.", "室內場": "Indoor Arena", "室內場北側的長條馬廄，在走道的對面。一排馬房，門朝北面向走道。灰米色半截門，上半是鐵條欄杆，後牆是實心牆，頂上是鋼骨加鐵皮屋頂。": "The long stable north of the indoor arena, across the walkway. Half doors with bars face the walkway.", "室內場是砂地，轉彎請放慢速度喔": "The indoor arena is sand — slow down on turns", "室內場訓練馬": "Indoor training horse", "室內場門口旁，一排鋼柱加橫桿，馬匹綁在這裡刷洗、上鞍（馬頭朝外、馬屁股朝室內場）。地上鋪橡膠墊，頂上有採光屋頂。": "Next to the indoor arena door: a row of posts and rails where horses are tied for grooming and saddling. Rubber mats below, skylight roof above.", "室外場": "Outdoor Arena", "室外場南側的馬廄（右）。一排馬房，門朝南面向走道。灰米色半截門，上半是鐵條欄杆，後牆是實心牆，頂上是鋼骨加鐵皮屋頂。": "Stables south of the outdoor arena (right). Half doors with bars face the walkway.", "室外場南側的馬廄（左）。一排馬房，門朝南面向走道。灰米色半截門，上半是鐵條欄杆，後牆是實心牆，頂上是鋼骨加鐵皮屋頂。": "Stables south of the outdoor arena (left). Half doors with bars face the walkway.", "室外場可以練習跳障礙，夜晚還有燈光。": "The outdoor arena is for jumping, with lights at night.", "宵夜時間，小聲點 🌙": "Midnight snack — quietly 🌙", "對啊對啊！": "Yeah, totally!", "對對對，就是這個感覺，SUPER!~ 🎉": "Yes yes, that's the feeling, SUPER!~ 🎉", "導覽結束，謝謝參觀！🐾": "Tour complete — thanks for visiting! 🐾", "小周可以帶我去散步嗎？": "Can Xiao Zhou take me for a walk?", "小太陽": "Sunny", "小心馬的後腳喔～": "Watch out for the hind legs~", "小朋友一定會喜歡這裡的～": "Kids are going to love it here~", "小朋友來摸摸我，我最溫柔了～": "Come pet me, kids, I'm super gentle~", "小朋友可以騎別台，就是不要騎我的平衡車": "Kids can ride anything else — just not my balance scooter", "小朋友最喜歡來找我玩囉 ❤️": "Kids love coming to play with me ❤️", "小朋友騎得好棒！": "The kids ride so well!", "小朋友，要不要去餵小馬？": "Kids, want to feed the ponies?", "小聲一點，別吵醒馬馬～": "Shh, don't wake the horses~", "小肉桂": "Little Cinnamon", "小馬今天很有精神！": "The ponies are lively today!", "小馬今天狀態滿分，SUPER!~ 🐴": "The ponies are in top form, SUPER!~ 🐴", "小馬們應該都睡了吧？": "Are the ponies all asleep?", "小馬們要回馬房吃晚餐囉": "The ponies are heading back for dinner", "小馬好可愛！": "The ponies are so cute!", "小馬跑起來好有節奏感！": "The ponies run with such rhythm!", "小魚小魚排隊游～": "Little fish swimming in a line~", "尼普頓": "Neptune", "尼普頓馬術創藝園區": "Neptune Equestrian Park", "尼普頓馬術創藝園區 3D 導覽": "Neptune Equestrian Park 3D Tour", "尿布台": "Changing table", "工作人員": "Staff", "左邊一點…對對對就是那裡！": "A bit to the left... yes, right there!", "已切回空中鳥瞰視角": "Back to bird's-eye view", "已切換為": "Switched to ", "已恢復跟隨現實時間自動變換": "Following real time again", "已結束第一人稱導覽，切回鳥瞰視角": "First-person tour ended, back to bird's-eye view", "已複製": "Copied ", "布丁": "Pudding", "帶點心來野餐真是對的決定 🧺": "Bringing snacks for a picnic was the right call 🧺", "常見 Q&A": "FAQ", "幫": "Brushing ", "幫你把毛刷得亮晶晶～": "I'll brush you nice and shiny~", "幫你拍了一張好照片 📸": "Got a great photo of you 📸", "幫小馬刷毛上鞍，等一下就出發囉 ✨": "Brushing and saddling — off we go soon ✨", "幫我把汗擦乾～": "Please wipe off my sweat~", "幫我抓抓脖子～": "Scratch my neck~", "幫我拍張帥氣的照片吧 📸": "Take a cool photo of me 📸", "廁所": "Restrooms", "廁所剛打掃好，香香的喔": "Restrooms just cleaned — smells fresh", "廁所剛打掃好，香香的喔～": "Restrooms just cleaned — smells fresh~", "廁所旁的小小住戶": "The tiny resident by the restrooms", "彩虹": "Rainbow", "很好，保持節奏！": "Good, keep the rhythm!", "從上面看小馬像小點點～": "From up here the ponies look like dots~", "從側面靠近我，我會更安心～": "Approach me from the side, I'll feel safer~", "微風吹過來好舒服": "The breeze feels great", "微風吹過草地好舒服 🌿": "A lovely breeze over the grass 🌿", "您好！我們是來參加初體驗課程的！": "Hi! We're here for the trial lesson!", "想吃香香的乾草 🌿": "I want some tasty hay 🌿", "想喝水水 💧": "I want water 💧", "想回馬房休息了": "I want to go back to my stall", "想看小馬上課，可以到場邊安全區參觀～": "Want to watch class? Use the safe area by the arena~", "想跟我拍合照嗎？我會乖乖站好！": "Want a photo with me? I'll stand still!", "想跟我當好朋友嗎？": "Want to be friends?", "想預約課程可以點旁邊的 LINE 招牌喔，汪！": "Tap the LINE sign next to me to book, woof!", "想預約課程，點旁邊的 LINE 招牌最快！": "Fastest way to book: tap the LINE sign!", "想體驗騎馬？點我加 LINE！": "Want to try riding? Tap to add us on LINE!", "慢慢走，靠近馬匹時不要大聲喔～": "Walk slowly, and stay quiet near the horses~", "慢慢走～看看馬房裡的小馬！": "Walking slowly~ looking at the ponies!", "慢慢靠近我，我很溫馴喔！": "Come slowly, I'm very gentle!", "我也好想上去試試看 🏇": "I want to try too 🏇", "我也想學騎馬！": "I want to learn to ride too!", "我也想試試看騎馬！": "I want to try riding too!", "我也想！": "Me too!", "我也洗得亮晶晶囉 ✨": "I'm all shiny and clean too ✨", "我也要去馬廄看看哪匹小馬最乖！": "I'm going to find the best-behaved pony!", "我今天毛刷得亮亮的 ✨": "My coat is extra shiny today ✨", "我今天第一次體驗騎馬，好期待！": "My first riding lesson today — so excited!", "我們去看騎馬課 🏇": "Let's watch the riding class 🏇", "我們正在認真上馬術課喔！": "We're working hard in riding class!", "我們等一下去看跳障礙！": "Let's watch the jumping later!", "我叫": "I'm ", "我叫珍珠！🤍": "I'm Pearl! 🤍", "我叫藍莓！🫐": "I'm Blueberry! 🫐", "我喜歡吃蘋果": "I love apples", "我在這守著，不要騎我的平衡車！": "I'm on guard — don't ride my balance scooter!", "我在這裡等你好久了！": "I've been waiting for you!", "我想買一頂騎士帽！": "I want to buy a riding helmet!", "我是不是很帥？再多看我一眼嘛 ✨": "Aren't I handsome? Look at me again ✨", "我是園區最會游泳的鴨鴨！": "I'm the best swimmer in the park!", "我是最快的馬！": "I'm the fastest horse!", "我是貪吃鬼": "I'm a total foodie", "我是迷你馬！雖然個子小小但很有精神 🐎": "I'm a mini horse! Small but full of energy 🐎", "我的腿短短的，但是走得很穩喔 🐾": "My legs are short, but I walk steady 🐾", "我的馬鞍擦得亮晶晶～": "My saddle is polished and shiny~", "我的鬃毛帥不帥？": "Is my mane cool or what?", "我聞到好東西了": "I smell something good", "我要選帥氣的騎士頭盔 ⛑️": "I'm picking a cool riding helmet ⛑️", "我負責看門，大家放心進來玩！": "I'm guarding the gate — come on in!", "我跑得比小馬還快喔！（才怪）": "I run faster than the ponies! (not really)", "我雖然瘦瘦長長，但跑起來很快！": "I'm long and skinny, but I'm fast!", "戴紅項圈、最愛叼球跑的毛孩": "The furry friend with a red collar who loves running with a ball", "戴綠項圈、會留下小腳印的毛孩": "The furry friend with a green collar who leaves little paw prints", "房間": "Rooms", "把汗水刷掉才不會著涼": "Brush off the sweat so it doesn't catch a chill", "把沙地整得平平軟軟的！": "Making the sand smooth and soft!", "把馬鞍收回馬鞍室": "Putting the saddles back in the tack room", "拍到了拍到了 📸": "Got it, got it 📸", "拍夕陽剪影超好看 📸": "Sunset silhouettes look amazing 📸", "拍幾張照片帶回去給家人看 📸": "A few photos for the family 📸", "拍手拍手 👏👏": "Clap clap 👏👏", "拍照": "Photo", "拍照拍照～比個耶 ✌️": "Photo time~ peace sign ✌️", "拍照模式：拖曳取景，按「拍照存圖」": "Photo mode: drag to frame, then tap \"Save Photo\"", "推車推到馬房一格一格發～": "Wheeling the cart stall to stall~", "搖搖屁股，游起來～": "Wiggle wiggle, off I swim~", "摸摸我的頭，我會搖尾巴喔 🐕": "Pat my head and I'll wag my tail 🐕", "摸摸我的額頭吧～": "Pet my forehead~", "收到，這裡是室內場門口，請說～🎧": "Copy, indoor arena door here, go ahead~ 🎧", "收合": "Close", "收工前最後一匹！": "Last horse before quitting time!", "放假日最幸福，什麼都不用做～": "Days off are the best — nothing to do~", "日": "Sun", "日間": "Day", "日間模式": "Day mode", "明天早上的份量已經備好 🌙": "Tomorrow morning's portions are ready 🌙", "明天見，SUPER!~ ✨": "See you tomorrow, SUPER!~ ✨", "明天還要再來！": "Coming back tomorrow!", "星星好多，好漂亮 ✨": "So many stars, so pretty ✨", "時間": "Time", "晚上也保持乾乾淨淨 🌙": "Keeping it clean at night too 🌙", "晚上刷毛好放鬆 🌙": "Night brushing is so relaxing 🌙", "晚上好！園區燈光都亮起囉 🌙": "Good evening! The park lights are on 🌙", "晚上好！客服中心已打烊，歡迎加 LINE @neptune6676 留言 🌙": "Good evening! The Service Center is closed — leave us a message on LINE @neptune6676 🌙", "晚上有點涼，外套穿起來": "It's chilly tonight, put on a jacket", "晚上的園區好安靜 🌙": "The park is so quiet at night 🌙", "晚上看燈光下的馬場好浪漫 ✨": "The lit-up arena at night is so romantic ✨", "晚上草地好涼，看星星中 ✨": "Cool grass at night, stargazing ✨", "晚上走道燈光好溫馨，小馬們準備睡覺囉 🌙": "Cozy walkway lights — the ponies are going to sleep 🌙", "晚安囉，乖孩子": "Good night, good pony", "晚安小馬～明天還要再來找你們玩 🌙": "Good night ponies~ I'll be back tomorrow 🌙", "晚安尼普頓，準備返家休息 ✨": "Good night Neptune, heading home ✨", "晚安汪 🌙": "Good night, woof 🌙", "晚安，我要睡了 🌙": "Good night, I'm going to sleep 🌙", "晚安，明天見！": "Good night, see you tomorrow!", "晚安～": "Good night~", "晚安～小馬在馬廄裡準備休息囉 🌙": "Good night~ the ponies are settling in 🌙", "晚安～明天見！": "Good night~ see you tomorrow!", "晚餐時間到！🌅": "Dinner time! 🌅", "晚餐時間快到了吧？🌾": "Is it dinner time yet? 🌾", "晚餐精料準備好了 🌅": "Dinner feed is ready 🌅", "晚點要不要去吃晚餐？": "Want to get dinner later?", "晴天": "Sunny", "曬曬太陽，補充元氣 ☀️": "Soaking up the sun ☀️", "最後一圈加油 ✨": "Last lap, go! ✨", "最後一圈囉！": "Last lap!", "最後一堂課快結束了吧？": "Is the last class almost over?", "最後一站是草間，馬兒們的乾草都放在這。謝謝你陪珍珠逛完一圈，汪汪～歡迎再來玩！🌾": "Last stop: the hay barn. Thanks for touring with Pearl — woof, come back soon! 🌾", "最後一趟，做好收操": "Last round — cool down properly", "最後一輪了，加油！": "Final round, go!", "最後巡一次，晚安～": "Final round, good night~", "最後是草間，馬兒們的乾草都存放在這裡。謝謝參觀！": "Finally, the hay barn, where the horses' hay is stored. Thanks for visiting!", "月亮好圓喔": "What a round moon", "有任何問題，LINE 上隨時問我們～": "Any questions? Ask us on LINE anytime~", "有問題可以問我！": "Ask me anything!", "有胡蘿蔔嗎？🥕": "Got a carrot? 🥕", "本田教練": "Coach Honda", "東側草地小景": "East meadow", "某位教練的寶貝": "A certain coach's treasure", "栗子": "Chestnut", "棉花糖": "Marshmallow", "檢查馬蹄與馬鞍都準備好了！": "Hooves and saddle checked — all set!", "歡迎來到 尼普頓馬術創藝園區": "Welcome to Neptune Equestrian Park", "歡迎來到尼普頓馬術創藝園區！": "Welcome to Neptune Equestrian Park!", "歡迎來到尼普頓馬術創藝園區！從大門進來，我們一起逛逛 🐴": "Welcome to Neptune Equestrian Park! Let's start at the gate 🐴", "歡迎來到尼普頓！": "Welcome to Neptune!", "歡迎光臨！想預約可以直接加 LINE @neptune6676 💬": "Welcome! To book, add us on LINE @neptune6676 💬", "歡迎報到！先幫你挑選合身的頭盔與防護背心 ✨": "Welcome! Let's find you a helmet and vest that fit ✨", "歡迎搭乘熱氣球，俯瞰整個園區 🎈": "Welcome aboard the balloon — see the whole park 🎈", "正在帶你前往 LINE 客服 💬": "Taking you to LINE chat 💬", "正在開啟 LINE 客服…": "Opening LINE chat...", "正在開啟地圖指引…": "Opening map directions...", "此裝置或瀏覽器無法啟用 3D 顯示（WebGL），請更新瀏覽器或換一個瀏覽器再試。": "This device or browser can't display 3D (WebGL). Please update or try another browser.", "步伐整齊又帥氣 🐴": "Neat, stylish steps 🐴", "每格都有驚喜": "A surprise in every stall", "比室內場更大的淺色沙地障礙場，場內擺著深藍、粉色、白底黑叉和藍色波浪等障礙，四周有燈桿和圍欄。比賽時，裁判在南側的玻璃屋看場地。場地東邊一直延伸到停車場旁，中間只隔一道閘門，拖拉機平常停在閘門旁靠角落的地方。": "A sand jumping arena larger than the indoor one, with colorful fences, light poles and railings. Judges watch from the glass house to the south. A tractor usually parks by the gate in the corner.", "比賽時裁判會在玻璃屋觀察室外場。": "Judges watch the outdoor arena from the glass house during competitions.", "比賽時裁判看室外場的地方。深色框架的玻璃小屋，架在木平台上，有階梯，緊鄰室外場，位在兩間馬廄中間。": "Where judges watch the outdoor arena: a dark-framed glass hut on a wooden deck between two stables.", "比賽觀測": "Competition viewing", "水桶要記得補滿": "Remember to refill the buckets", "水波映著星星真漂亮 ✨": "Stars reflected in the water ✨", "水溫剛剛好，不會冷喔～": "The water's just right, not cold~", "水面好涼快 💦": "The water's so cool 💦", "汪…夜晚默默站崗中，只剩眼睛看得到 🌙": "Woof... Momo on night watch — you can only see my eyes 🌙", "汪…（小聲）巡邏中": "Woof... (quietly) on patrol", "汪汪汪～你想知道我的名字嗎？": "Woof woof woof~ want to know my name?", "汪汪！": "Woof woof!", "汪汪！小馬們都很乖喔": "Woof woof! The ponies are being good", "汪汪！歡迎來尼普頓玩": "Woof woof! Welcome to Neptune", "汪汪～散步好開心": "Woof woof~ walks are so fun", "汪！": "Woof!", "汪！一起玩！": "Woof! Let's play!", "汪！夜間巡邏中 🌙": "Woof! On night patrol 🌙", "汪！我是藍莓 🫐": "Woof! I'm Blueberry 🫐", "汪！歡迎來到尼普頓馬術創藝園區！我是珍珠 🐾 跟著我的小腳印，帶你逛一圈～": "Woof! Welcome to Neptune Equestrian Park! I'm Pearl 🐾 Follow my paw prints and I'll show you around~", "汪！歡迎來玩～我是默默": "Woof! Welcome~ I'm Momo", "汪！歡迎光臨園區！": "Woof! Welcome to the park!", "汪！默默收到～尾巴搖搖搖！": "Woof! Momo got it~ wag wag wag!", "汪～": "Woof~", "汪～夕陽下留腳印！": "Woof~ paw prints in the sunset!", "汪～夕陽下的默默更帥了吧 🌅": "Woof~ Momo looks even cooler at sunset 🌅", "汪～夜晚也陪你 🐾": "Woof~ I'll keep you company at night 🐾", "汪～我是珍珠 🤍": "Woof~ I'm Pearl 🤍", "汪～晚餐呢？": "Woof~ where's dinner?", "汪～有人要摸我嗎？": "Woof~ anyone want to pet me?", "汪～黃昏散步中！": "Woof~ sunset walk!", "沒有錯誤 ✅": "No errors ✅", "沖水囉～涼涼的很舒服！": "Rinse time~ nice and cool!", "沖澡": "Shower", "沙地今天軟軟的，跑起來好舒服！": "The sand is soft today, great for running!", "沙地平整了，小馬跑起來更安全～": "Sand is smooth — safer for the ponies~", "泡泡好多，變香香小馬囉！": "So many bubbles — I'm a sweet-smelling pony!", "泡泡浴涼涼的好開心 🫧": "A cool bubble bath, so happy 🫧", "泡泡浴開洗！兩匹小馬都要洗得香噴噴 🫧": "Bubble bath time! Both ponies getting squeaky clean 🫧", "波光粼粼，好漂亮 ✨": "Sparkling water, so pretty ✨", "洗乾淨才能舒舒服服去上課 ✨": "Clean and comfy for class ✨", "洗完澡就是最帥的小馬了！": "Fresh from the bath — the handsomest pony!", "洗手30秒": "Wash 30 sec", "洗手要洗 30 秒喔！": "Wash your hands for 30 seconds!", "洗衣區": "Laundry", "洗衣區｜馬衣・毛毯": "Laundry | Rugs & Blankets", "洗馬樁": "Wash Bay", "洗馬樁讓馬兒沖涼洗澡，6666 教練常常站在這附近。": "The wash bay is where horses shower and cool off. Coach 6666 is often nearby.", "洗馬樁讓馬兒沖涼，6666 教練就在旁邊。": "Horses cool off at the wash bay, with Coach 6666 right beside it.", "洗馬的地方。一格一格的洗馬位，鋪橡膠地墊、用網狀板隔開，靠西側是半透明的牆面，有屋頂遮蔽，並有工作人員協助沖洗刷毛。": "Where horses are washed: covered bays with rubber mats and mesh dividers, with staff helping to rinse and brush.", "深呼吸，笑一個，SUPER!~ 😄": "Deep breath, smile, SUPER!~ 😄", "清單": "Areas", "準備收操囉 🌅": "Time to cool down 🌅", "準備飛越障礙架！看我的 🏇": "Ready to clear the fence! Watch me 🏇", "準備，起坐！": "Ready, rise!", "焦糖": "Caramel", "燈光下的馬好有氣勢": "The horses look majestic under the lights", "燈光亮起，晚安～ ✨": "Lights on, good night~ ✨", "燈光好亮，看得清楚！": "Bright lights, I can see clearly!", "燈都亮起來了好溫馨": "All the lights are on, so cozy", "燈都檢查過了 ✅": "All lights checked ✅", "燕麥、玉米、苜蓿粒，每匹馬配方都不同！": "Oats, corn, alfalfa pellets — every horse has its own recipe!", "狗狗追逐": "Dog chase", "獎盃櫃裡的獎盃好閃亮啊 🏆": "The trophies in the case are so shiny 🏆", "玻璃屋": "Judge House", "珍珠導覽": "Tour with Pearl", "珍珠陪你逛園區！": "Pearl will show you around!", "珍珠（綠項圈）": "Pearl (green collar)", "球呢球呢？誰要陪我玩～": "Where's my ball? Who wants to play~", "用法：setMaxBubbles(數字)，例如 setMaxBubbles(3)": "Usage: setMaxBubbles(number), e.g. setMaxBubbles(3)", "甩乾才不會有怪味道～": "Spin it dry so it won't smell~", "男": "M", "男女分廁": "Men's & women's", "發現新朋友！搖尾巴～": "New friend spotted! Wag wag~", "看到馬場、草地、停車場全都在下面～": "I can see the arena, the grass and the parking lot below~", "看完要去吃晚餐囉": "Dinner after the show", "看我優雅的轉身 💃": "Watch my graceful turn 💃", "看我跳過去！": "Watch me jump!", "看課程": "Watch class", "看，我走過的地方有小腳印 🐾": "Look, I left paw prints 🐾", "真的好漂亮 ✨": "Really beautiful ✨", "真的好美喔": "So beautiful", "真的耶～": "So true~", "眼睛看前面！": "Eyes forward!", "確認馬房門都關好了": "All stall doors checked", "秋天落葉 🍂": "Autumn leaves 🍂", "穩穩繞圈練習中！": "Steady circles in practice!", "站在洗馬樁旁、面朝室內場的教練，沒戴眼鏡，視線一直盯著場上的學員，身旁永遠停著他心愛的小平衡車。": "The coach by the wash bay, facing the indoor arena. No glasses, eyes always on the riders, and his beloved balance scooter always by his side.", "站得高，看得遠！": "Stand tall, see far!", "第": "Stop ", "第一次騎就這麼穩？SUPER!~": "This steady on your first ride? SUPER!~", "第一次騎馬嗎？教練會全程陪著你！": "First time riding? A coach will be with you the whole time!", "等一下去看小馬！": "Let's see the ponies later!", "等一下就要去場地上課囉 🏇": "Off to class in a bit 🏇", "等一下我上馬示範，你們看到的會是另一個我 🐴": "When I demo on horseback, you'll see a different me 🐴", "等一下要去看小馬跳障礙！": "Going to watch the ponies jump later!", "等一下要去看小馬！": "Going to see the ponies later!", "等等我～": "Wait for me~", "粉紅色最棒了，SUPER!~ 💗": "Pink is the best, SUPER!~ 💗", "精料區": "Feed area", "精料區｜請勿餵食": "Feed Area | Please don't feed", "精料是馬兒的營養餐 🌾": "Feed is the horses' power meal 🌾", "紅項圈就是藍莓我！": "Red collar = me, Blueberry!", "給我紅蘿蔔🥕": "Give me a carrot 🥕", "綠項圈就是珍珠我！": "Green collar = me, Pearl!", "耳朵動一動～我有在聽你說話喔": "Ears twitching~ I'm listening", "耳機裡傳來新課表，SUPER!~ 準備進場！": "New schedule in my headset, SUPER!~ heading in!", "耳機裡在對時間：下一堂 10 分鐘後進場～": "Checking times on the headset: next class in 10 minutes~", "聖誕快樂 🎄": "Merry Christmas 🎄", "聖誕雪花": "Christmas snow", "聯絡電話": "Phone", "聽說可以餵小馬吃草？": "I heard we can feed the ponies?", "聽說這裡可以預約體驗課！": "I heard you can book trial lessons here!", "聽說這裡還有迷你馬，我要去找找！": "I heard there are mini horses — I'm going to find them!", "肚子也餓了…": "I'm getting hungry too...", "肚子咕嚕咕嚕叫": "My tummy is rumbling", "肚帶再檢查一次，安全第一 ✅": "Check the girth again — safety first ✅", "肥皂補好了～": "Soap refilled~", "背刷亮亮，馬鞍才不會磨": "A shiny back means the saddle won't rub", "脫完水拿去晾，明天就乾了": "Hang it after spinning — dry by tomorrow", "脫水完成 ✅": "Spin done ✅", "腰桿挺直！SUPER!~": "Sit up straight! SUPER!~", "腳跟往下壓！": "Heels down!", "臉型瘦長、常穿灰色「尼普頓」上衣的硬漢教練，下馬時沉穩低調、有問必答；可是一旦上了馬就像變了一個人，口令簡短、要求嚴格。": "A tough coach with a long face and a gray \"Neptune\" shirt. Calm and helpful off the horse — but on horseback he's a different person: short commands, high standards.", "自動對話框上限已設為 ": "Auto bubble limit set to ", "自動導覽開始，點「停止」可結束": "Auto tour started — tap \"Stop\" to end", "花捲": "Flower Roll", "草地上好舒服～": "The grass feels so nice~", "草間": "Hay Barn", "落葉": "Falling leaves", "蒼蠅走開啦（甩尾）": "Go away, flies (tail swish)", "藍莓巡邏中，一切平安！": "Blueberry on patrol — all clear!", "藍莓最愛叼著球跑跑跑 🎾": "Blueberry loves running with a ball 🎾", "藍莓（紅項圈）": "Blueberry (red collar)", "表演賽開場": "Show opening", "西南角是乾淨的洗手間，打掃阿姨隨時維護。": "Clean restrooms in the southwest corner, kept tidy all day.", "西南角是洗手間，打掃阿姨隨時維護，門口還有洗手台和飲水機。": "Restrooms are in the southwest corner, kept tidy by our cleaner, with sinks and a water fountain outside.", "觀眾席": "Spectator Stand", "觀眾席上大家正在幫學員加油，有時候還會一起做人浪 👏": "Everyone in the stand is cheering for the riders — sometimes they even do a wave 👏", "觀眾席上大家正在為學員加油，還會做人浪喔！": "Everyone in the stand is cheering — they even do the wave!", "觀眾席：高起的平台，鋪綠色地墊，擺著一排排藤椅。上方有鐵皮屋頂和遮陽網，左側有階梯，前面放著回收桶和一排盆栽，圍欄上常掛著馬墊。": "Spectator stand: a raised platform with green matting and rows of rattan chairs, a metal roof and shade net, and potted plants along the front.", "角色": "Characters", "記得拉手煞車、鎖好車門再進園區喔～": "Remember the handbrake and lock your car~", "讓場地隨時都是最佳狀態 ✨": "Keeping the arena in top shape ✨", "豆豆": "Bean", "走 8 字步態練習好有趣！": "Figure-eight practice is so fun!", "走道上的馬兒好可愛，輕輕走過去看牠們～": "The horses along the walkway are adorable — walk by gently~", "走道兩旁都是我的好朋友喔～": "Both sides of the walkway are my friends~", "起霧": "Fog", "起霧了 🌫️": "Foggy 🌫️", "跑完就要去睡覺了": "Bedtime after this run", "跑完要吃晚餐～": "Dinner after the run~", "跟著我的小腳印走～ 🐾": "Follow my paw prints~ 🐾", "跟著我走，帶你逛園區！": "Follow me, I'll show you around!", "跟著節奏，一二一二，SUPER!~": "With the rhythm, one-two, one-two, SUPER!~", "跟著黑狗珍珠逛一圈，還有隱藏彩蛋！🐴": "Tour the park with Pearl the black dog — with hidden surprises! 🐴", "路燈下面散步好舒服": "Strolling under the street lights is lovely", "跳障礙騎手": "Jumping rider", "踏踏小碎步～歡迎來到馬廄！": "Tiny steps~ welcome to the stables!", "蹄也要清乾淨喔": "Clean the hooves too", "載馬拖車可停": "Horse trailers OK", "轉一圈給你看！厲害吧 ✨": "Watch me spin! Cool, right? ✨", "轟隆轟隆在轉的東西": "Something rumbling and spinning", "轟隆轟隆～正在洗馬衣和毛毯 🧺": "Rumble rumble~ washing horse rugs and blankets 🧺", "轟隆轟隆～洗馬衣中 🧺": "Rumble rumble~ washing rugs 🧺", "轟隆隆～整地工作進行中！": "Rumble~ leveling the arena!", "迷你馬": "Mini horses", "這個園區的風景好適合散步！": "This park is perfect for a stroll!", "這台很寶貝的，不要騎我的平衡車": "This one is precious — don't ride my balance scooter", "這是我的房間，歡迎參觀！": "This is my room, come take a look!", "這根乾草特別香，你要聞聞看嗎？": "This hay smells extra good — want a sniff?", "這條走道兩旁都是馬房，走起來很有儀式感！": "Stalls on both sides — walking here feels special!", "這條路邊走邊看風景好舒服～": "Such a nice path for sightseeing~", "這片草特別甜！": "This grass is extra sweet!", "這裡也要刷刷，馬蹄縫要特別乾淨！": "This bit too — the hoof grooves need to be spotless!", "這裡好好拍照 📸": "Great photo spot 📸", "這裡好適合辦生日派對！": "Perfect for a birthday party!", "這裡是客服中心，報到、預約體驗課都在這。旁邊的休息棚可以坐下來喝飲料、看魚缸！": "This is the Service Center, where you check in and book lessons. The lounge next door has drinks and a fish tank!", "這裡無障礙動線很友善 ♿": "Very wheelchair-friendly here ♿", "這裡的空氣好好，來這走走心情都變好了 🌿": "The air here is great — walking here cheers me up 🌿", "這裡的草地好乾淨、好整齊！": "The lawns here are so neat!", "這裡的陽光剛剛好～": "The sunshine here is just right~", "這邊停車好方便～": "Parking here is so easy~", "這間玻璃屋是比賽時裁判看室外場的地方。": "Judges watch the outdoor arena from this glass house during competitions.", "通道": "Walkway", "連點 3 下有驚喜": "Tap 3 times for a surprise", "進室內場前，請先在門口停一下，等教練點頭再進來": "Before entering the indoor arena, wait at the door for the coach's nod", "選單": "Menu", "那匹白馬好漂亮！": "That white horse is gorgeous!", "那匹馬好帥！": "That horse is so handsome!", "那台是我的！不要騎我的平衡車 🚲": "That's mine! Don't ride my balance scooter 🚲", "那邊有隻貓咪在曬太陽～": "There's a cat sunbathing over there~", "那隻黑狗好酷～": "That black dog is so cool~", "都說不要騎我的平衡車了啦！！😭": "I SAID don't ride my balance scooter!! 😭", "鋼骨鐵皮屋頂的開放式室內場，砂地，周圍有白色木板圍欄，門開在南側（靠吊馬樁）。點「隱藏屋頂」可以看內部。": "An open indoor arena with a steel roof, sand footing and white fencing. The door is on the south side by the grooming rail. Tap \"Hide Roofs\" to see inside.", "鏡頭跟隨：": "Camera following: ", "閃電": "Lightning", "開飯囉～乾草來了！🌾": "Dinner's served~ hay is here! 🌾", "阿福": "Lucky Fu", "陪家人來看小馬～": "Here with family to see the ponies~", "障礙跳躍": "Show jumping", "雪球": "Snowball", "雲朵": "Cloud", "需要詢問體驗課嗎？可以加 LINE 找我們！": "Questions about trial lessons? Find us on LINE!", "靠近大門的馬廄。": "Stables near the main gate.", "鞍具室": "Tack Room", "鞍具室收著馬兒的馬鞍、韁繩和各種馬具裝備。": "The tack room holds the horses' saddles, bridles and gear.", "鞍具室收著馬兒的馬鞍、韁繩和各種馬具裝備，每匹馬都有自己的一套喔！": "The tack room holds saddles, bridles and all kinds of horse gear — every horse has its own set!", "韁繩": "Bridles", "音效": "Sound", "音效已開啟": "Sound on", "音效已關閉": "Sound off", "順著毛的方向刷～": "Brush with the grain~", "預約、詢問課程都可以找我們 💬": "Book or ask about lessons with us 💬", "預約諮詢": "Bookings", "風來了，我轉得更快囉～": "Here comes the wind, I'm spinning faster~", "飄呀飄～風景一覽無遺！": "Floating along~ what a view!", "飲水機": "Water fountain", "餵晚餐時間到！": "Dinner feeding time!", "餵食時間": "Feeding time", "餵馬前要先問過工作人員喔，不能亂餵！": "Ask staff before feeding the horses — no random snacks!", "馬具保養": "Tack care", "馬匹後方是盲區，經過請走側面": "Behind a horse is a blind spot — pass by the side", "馬匹的後方是盲區，經過時記得從側面走～": "A horse can't see behind it — walk past from the side~", "馬廄": "Stables", "馬廄的味道好有農場感～": "The stables smell like a real farm~", "馬廄裡的小馬好可愛，每隻都不一樣～": "The ponies in the stables are adorable, each one different~", "馬房一格一格，木板隔間，上半部是木條柵欄門，地上鋪木屑，內有餵飯盆、餵水盆、乾草與馬糞。這是走道東側的一排，緊鄰客服中心旁的房間。": "Wooden stalls with slatted doors, shavings on the floor, feed and water buckets, and hay. This is the east row, next to the Service Center.", "馬房一格一格，木板隔間，上半部是木條柵欄門，地上鋪木屑，內有餵飯盆、餵水盆、乾草與馬糞。這是走道西側的一排，兩排中間是鋪橡膠磚的走道。": "Wooden stalls with slatted doors, shavings on the floor, feed and water buckets, and hay. This is the west row, with a rubber-tiled walkway between.", "馬鞍": "Saddles", "馬鞍墊洗得乾乾淨淨！": "Saddle pads washed spotless!", "馬鞍與馬匹裝備擺放處，位在馬廄走道西側那排的北端，門朝北面向室內場。裡面牆上掛滿皮製馬鞍架，兩側綠色掛板掛著籠頭、轡頭與牽馬繩，還有木頭鞍架、汗墊與刷具提籃。點「隱藏屋頂」可以看到內部。": "Where saddles and horse gear are kept, at the north end of the west stables. Leather saddles, halters, bridles, lead ropes, saddle pads and grooming kits. Tap \"Hide Roofs\" to see inside.", "馬馬好可愛～": "The horses are so cute~", "騎乘時背挺直、眼睛看前方，馬兒會很聽話～": "Sit up straight and look ahead — the horse will listen~", "騎手好穩喔！": "The rider is so steady!", "騎手抓好喔～": "Hold on tight, rider~", "騎手辛苦了～": "Great job, rider~", "騎馬看起來真好玩！": "Riding looks like so much fun!", "體驗課不用自備裝備，現場都有提供！": "No gear needed for trial lessons — we provide everything!", "體驗課名額有限，歡迎先來 LINE 詢問！": "Trial spots are limited — ask us on LINE first!", "體驗課報名": "Trial lesson sign-up", "鬃毛梳順順，上課更有精神～": "Mane combed smooth, ready for class~", "麥芽": "Malt", "黃昏": "Sunset", "黃昏了還是要有精神，SUPER!~ 🌅": "Still full of energy at sunset, SUPER!~ 🌅", "黃昏了，今天課程快結束囉，歡迎預約下次體驗 🌅": "It's evening — classes are wrapping up. Book your next visit! 🌅", "黃昏了，幫小馬卸鞍準備回馬房囉 🌅": "Evening — unsaddling the ponies for the night 🌅", "黃昏了，平衡車也要收好，不要騎我的平衡車 🌅": "Evening — putting the scooter away. Don't ride my balance scooter 🌅", "黃昏了，準備收操吃晚餐囉 🌾": "Evening — cool-down, then dinner 🌾", "黃昏了，燈先打開": "Evening — lights on", "黃昏了，迷你馬也要準備吃晚餐囉 🌾": "Evening — the mini horses are getting dinner too 🌾", "黃昏了，馬兒是不是肚子餓了呢？ 🌾": "Evening — are the horses getting hungry? 🌾", "黃昏吃飽飽，準備散步回馬房囉 🌅": "Full tummy at sunset, strolling back to the stall 🌅", "黃昏微風吹來好舒服～": "The evening breeze feels great~", "黃昏微風吹過來囉 🌅": "Here comes the evening breeze 🌅", "黃昏微風吹過馬廄走道，好舒服～ 🌅": "An evening breeze through the stable walkway~ 🌅", "黃昏整地收工，拖拉機準備停好囉 🌅": "Evening — done leveling, parking the tractor 🌅", "黃昏模式": "Sunset mode", "黃昏水面金光閃閃，錦鯉游得更悠閒了 🌅": "Golden water at sunset, the koi drift lazily 🌅", "黃昏沖涼降溫中，洗完就準備回房吃草囉 🌅": "An evening rinse to cool down, then back for hay 🌅", "黃昏海風吹過來，風車轉得更輕快囉 🌅": "The evening wind picks up — the windmill spins faster 🌅", "黃昏的風好涼好舒服": "The evening wind is so cool", "黃昏看騎馬好舒服～": "Watching riding at sunset is lovely~", "黃昏走道好涼快，陪家人散步看馬兒 🌅": "Cool evening walkway — strolling with family to see the horses 🌅", "黃昏車燈亮起，行車小心喔～": "Headlights on at dusk, drive safe~", "黃昏野餐好浪漫，準備收東西回家囉 🌅": "A romantic sunset picnic — packing up to go home 🌅", "黑珍珠": "Black Pearl", "黑糖": "Brown Sugar", "黑黑的我，晚上請找我的眼睛 👀": "I'm all black — at night, look for my eyes 👀", "默默安靜守在門口～": "Momo quietly guards the gate~", "默默是門口守衛，看起來很酷 🐾": "Momo is the gate guard — looking cool 🐾", "點我切換模式": "Tap to switch mode", "點我開啟 ›": "Tap to open ›", "點點頭跟你打招呼 🐴": "Nodding hello 🐴", "（拖曳畫面可取消）": "(drag the screen to cancel)", "（搖尾巴搖尾巴）": "(wag wag)", "（站著打瞌睡）": "(dozing while standing)", "🌀 脫水機": "🌀 Spin dryer", "🌅 黃昏": "🌅 Sunset", "🌙 夜間": "🌙 Night", "🌤️ 陰影：開": "🌤️ Shadows: on", "🌤️ 陰影：關": "🌤️ Shadows: off", "🌾 精料區": "🌾 Feed area", "🌾 餵食時間！工作人員推著乾草車巡馬房": "🌾 Feeding time! Staff are pushing the hay cart around the stables", "🎉 找到彩蛋 ": "🎉 Found a surprise ", "🎉 表演賽開場！觀眾席歡呼": "🎉 Show time! The crowd is cheering", "🎒 鞍具室門口": "🎒 Tack room door", "🎧 SUPER 教練": "🎧 Coach SUPER", "🎧 戴耳機": "🎧 Headset", "🎧 本田教練": "🎧 Coach Honda", "🏇 室外障礙場邊": "🏇 Outdoor arena side", "🏡 客服中心門口": "🏡 Service Center door", "🏷️ 標籤：開": "🏷️ Labels: on", "🏷️ 標籤：關": "🏷️ Labels: off", "🐕 藍莓和珍珠開始追逐玩耍！": "🐕 Blueberry and Pearl are chasing each other!", "🐕 默默": "🐕 Momo", "🐴 上馬變一個人": "🐴 Different person on horseback", "🐴 本田教練・上馬中": "🐴 Coach Honda · Riding", "🐴 馬兒": "🐴 Horse", "🐾 毛孩": "🐾 Dog", "👓 戴眼鏡": "👓 Glasses", "👕 灰色尼普頓上衣": "👕 Gray Neptune shirt", "💗 最愛粉紅色": "💗 Loves pink", "💬 LINE 預約": "💬 Book on LINE", "🔍 彩蛋 ": "🔍 Surprises ", "🔗 吊馬樁與馬廄走道": "🔗 Grooming rail & stable walkway", "🔭 玻璃屋看室外場": "🔭 Outdoor arena from the judge house", "🕒 自動：": "🕒 Auto: ", "🕒 自動：日間": "🕒 Auto: Day", "🖐️ 手動：": "🖐️ Manual: ", "🚗 導航": "🚗 Directions", "🚩 大門迎賓視角": "🚩 Main gate view", "🚫 沒戴眼鏡": "🚫 No glasses", "🚲 6666 教練": "🚲 Coach 6666", "🚲 守護平衡車": "🚲 Scooter guardian", "🚶 初體驗導覽": "🚶 First-visit tour", "🚶 第一人稱導覽（": "🚶 First-person tour (", "🚻 洗手間": "🚻 Restrooms", "🚿 西側洗馬樁小徑": "🚿 West wash bay path", "🦅 切回鳥瞰": "🦅 Bird's-eye view", "🦆 呱呱": "🦆 Quack", "🧢 黃色帽子": "🧢 Yellow cap", "🧺 洗衣機": "🧺 Washer", "🪑 觀眾席看室內場": "🪑 Indoor arena from the stand", "一": "Mon", "二": "Tue", "三": "Wed", "四": "Thu", "五": "Fri", "六": "Sat", "我叫大饅頭你好❤️": "I'm Big Bun, nice to meet you ❤️", "我叫PlayBoy👋": "I'm PlayBoy 👋", "閃電 ": "Lightning", "3D 元件載入失敗，請確認網路後重新整理。": "3D failed to load. Please check your connection and refresh.", "📍 園區資訊與 LINE 客服": "📍 Park Info & LINE Chat", "💬 LINE 線上客服與聯絡方式": "💬 LINE Chat & Contact", "園區名稱：": "Name: ", "尼普頓馬術創藝園區 Neptune Equestrian": "Neptune Equestrian Park", "LINE 客服帳號：": "LINE ID: ", "聯絡電話：": "Phone: ", "園區地址：": "Address: ", "302 新竹縣竹北市東海里東興路一段 769 巷 66-1 號": "No. 66-1, Ln. 769, Sec. 1, Dongxing Rd., Zhubei City, Hsinchu County 302, Taiwan", "💬 加入 LINE 客服 (@neptune6676)": "💬 Add us on LINE (@neptune6676)", "📋 複製 LINE ID": "📋 Copy LINE ID", "🔗 複製 LINE 連結": "🔗 Copy LINE link", "📞 撥打 0983-666-676": "📞 Call 0983-666-676", "📋 複製電話": "📋 Copy phone", "🗺️ 開啟地圖指引": "🗺️ Open map", "📋 複製地址": "📋 Copy address", "🧭 關鍵設施快速定位（點擊立即前往）": "🧭 Key spots (tap to go)", "🚩 園區大門入口": "🚩 Main gate", "🚗 停車場位置": "🚗 Parking", "🏡 報到與穿防護裝備": "🏡 Check-in & safety gear", "🚻 洗手間（男女廁）": "🚻 Restrooms", "🪑 家長休息觀眾席": "🪑 Family spectator stand", "🎒 鞍具室（馬匹裝備）": "🎒 Tack room (horse gear)", "🔗 吊馬樁（上鞍準備）": "🔗 Grooming rail (saddling)", "🏛️ 室內場（上課場地）": "🏛️ Indoor arena (lessons)", "🎈 園區明星與互動彩蛋（點點看）": "🎈 Park stars & surprises (tap them!)", "全區馬廄小馬 &amp; 廁所旁迷你馬": "Stable ponies & mini horses", "全區馬廄小馬 & 廁所旁迷你馬": "Stable ponies & mini horses", "：每格馬廄的小馬都有不同互動反應，西南角靠近廁所還有超可愛迷你馬！": ": every pony reacts differently, and there are adorable mini horses by the restrooms!", "藍莓": "Blueberry", "（紅項圈）叼著網球；🤍": " (red collar) carries a tennis ball; 🤍", "珍珠": "Pearl", "（綠項圈）走過會留下腳印。連續多點幾下會自我介紹！": " (green collar) leaves paw prints. Tap a few times and they'll introduce themselves!", "現實時間同步": "Real-time sync", "：06:00–16:29 為日間、16:30–18:29 為黃昏、18:30–05:59 為夜間，夜間室內外燈光會自動點亮。": ": 06:00–16:29 day, 16:30–18:29 sunset, 18:30–05:59 night. Lights turn on automatically at night.", "💡 新手入園小提醒": "💡 Tips for first-time visitors", "入園停車與報到：": "Parking & check-in: ", "從東南側大門進入後，車輛可停放於右側停車場，接著步行前往": "Enter through the southeast gate, park on the right, then walk to the ", "報到並穿戴防護背心與安全頭盔。": " to check in and put on a safety vest and helmet.", "飲水與洗手間：": "Water & restrooms: ", "客服中心東側門口設有飲水機與飲料販賣機；洗手間位於園區西南角（西側長條馬廄南端）。": "There's a water fountain and vending machine by the Service Center; restrooms are in the southwest corner.", "馬匹安全禮儀：": "Horse safety: ", "經過吊馬樁、洗馬樁與馬廄走道時請放慢腳步、勿從馬匹正後方突然靠近或大聲喧嘩。": "Walk slowly near the grooming rail, wash bay and stables. Never approach a horse suddenly from behind or make loud noises.", "我是園區的黑狗": "I'm the park's black dog, ", "第一次來嗎？跟著我的小腳印逛一圈吧！": "First time here? Follow my paw prints!", "🐾 跟珍珠出發（約 2 分鐘）": "🐾 Go with Pearl (about 2 min)", "我自己逛逛": "I'll explore on my own", "園區尋寶 ": "Treasure Hunt ", "園區裡藏著 5 個彩蛋，點點看找出牠們！": "5 surprises are hidden in the park — tap around to find them!", "全部找到就送你優惠碼 🎁": "Find them all for a coupon code 🎁", "繼續找": "Keep looking", "恭喜找到全部彩蛋！": "You found all the surprises!", "出示這組優惠碼給 LINE 客服，預約課程享專屬優惠 🐴": "Show this code to us on LINE for a special lesson discount 🐴", "💬 用 LINE 預約": "💬 Book on LINE", "📋 複製優惠碼": "📋 Copy code", "關閉": "Close", "📸 拍照存圖": "📸 Save photo", "✕ 離開": "✕ Exit", "營業時間": "Hours"};
+          window.__EN_SIGN = {"🚻 洗手間": "🚻 Restrooms", "洗手30秒": "Wash 30s", "精料區｜請勿餵食": "Feed Area|No Feeding", "洗衣區｜馬衣・毛毯": "Laundry|Rugs & Blankets", "↑ 停車場": "↑ Parking", "← 客服中心": "← Service Center", "↑ 觀眾席・室內場": "↑ Stand · Indoor Arena", "← 洗馬樁・洗手間": "← Wash Bay · Restrooms", "男": "MEN", "女": "WOMEN"};
+          var D = window.__EN_ALL = {"🗺️ 俯視圖": "🗺️ Top View", "🎥 一般視角": "🎥 Normal View", "俯視圖：單指旋轉、兩指平移縮放": "Top view: one finger rotates, two fingers pan & zoom", "一般視角": "Normal view", "單指拖曳旋轉，兩指縮放與平移（電腦：右鍵或 Shift 拖曳平移）。點點看各馬廄裡的小馬與走道客人都有專屬互動彩蛋！": "Drag to rotate; two fingers to zoom and pan (desktop: right-click or Shift-drag to pan). Tap the ponies and visitors for surprises!","4 匹訓練馬": "4 training horses", "6 匹馬": "6 horses", "6666 教練": "Coach 6666", "CHARACTERS · 角色": "CHARACTERS", "COACH 01 · 室內場教練": "COACH 01 · Indoor Arena", "COACH 02 · 室內場教練": "COACH 02 · Indoor Arena", "COACH 03 · 洗馬樁旁教練": "COACH 03 · By the Wash Bay", "ENTRANCE · 入口": "ENTRANCE", "GROOMING · 刷馬": "GROOMING", "HAY BARN · 乾草": "HAY BARN", "INDOOR ARENA · 室內場": "INDOOR ARENA", "JUDGE HOUSE · 裁判": "JUDGE HOUSE", "LINE 客服": "LINE Chat", "LINE 客服帳號": "LINE ID", "LINE 客服招牌": "LINE Chat Sign", "LINE 連結": "LINE link", "LIST · 區域清單": "LIST · AREAS", "Neptune Equestrian 3D 導覽": "Neptune Equestrian 3D Tour", "OUTDOOR ARENA · 跳障礙": "OUTDOOR ARENA · JUMPING", "PARKING · 停車": "PARKING", "RESTROOM · 洗手間": "RESTROOMS", "SERVICE · 報到": "SERVICE · CHECK-IN", "STABLES · 馬房": "STABLES", "STAND · 觀賽": "SPECTATOR STAND", "SUPER 教練": "Coach SUPER", "SUPER!~ 今天的節奏超棒！": "SUPER!~ Great rhythm today!", "TACK ROOM · 馬具": "TACK ROOM", "TIME & WEATHER · 時間天氣": "TIME & WEATHER", "WASH BAY · 洗馬": "WASH BAY", "……汪。（偷偷開心）": "...woof. (secretly happy)", "……汪。（默默不太愛叫）": "...woof. (Momo doesn't bark much)", "← 客服中心": "← Service Center", "← 洗馬樁・洗手間": "← Wash Bay · Restrooms", "↑ 停車場": "↑ Parking", "↑ 觀眾席・室內場": "↑ Stand · Indoor Arena", "⏸ 暫停": "⏸ Pause", "▶ 繼續播放": "▶ Resume", "◀ 上一區": "◀ Prev", "下一區 ▶": "Next ▶", "☀️ 日間": "☀️ Day", "⚙️ 更多": "⚙️ More", "✕ 收合": "✕ Close", "✨ 園區導覽": "✨ Park Guide", "❓ 常見 Q&A": "❓ FAQ", "「SUPER!~ 騎得好，就是要大聲說出來！」": "\"SUPER!~ When you ride well, say it out loud!\"", "「下馬是朋友，上了馬就是教練。」": "\"Off the horse I'm your friend. On the horse I'm your coach.\"", "「不要騎我的平衡車。」": "\"Don't ride my balance scooter.\"", "一排排馬房住著個性不同的馬兒，還有可愛的迷你馬，點點看每一格吧！": "Rows of stalls are home to horses with all kinds of personalities, plus adorable mini horses. Tap every stall!", "一起去看小馬 🐴": "Let's go see the ponies 🐴", "一起游水吧 🦆": "Let's swim together 🦆", "一起玩丟球吧！": "Let's play fetch!", "上鞍": "Saddling", "上馬前先跟小馬打個招呼，牠會更放鬆喔 🐴": "Say hi to the pony before you mount — it'll relax 🐴", "上馬模式！再來一圈，這次要更標準！💢": "Riding mode! One more lap — cleaner this time! 💢", "上馬模式！背挺直！節奏不要亂！": "Riding mode! Back straight! Keep the rhythm!", "上馬模式！腳跟壓下去！視線抬高！🔥": "Riding mode! Heels down! Eyes up! 🔥", "下一堂課準備中": "Getting ready for the next class", "下一組換誰？": "Who's up next?", "下一組是誰？": "Who's next?", "下次要帶朋友一起來體驗！": "Next time I'm bringing friends!", "下雨": "Rain", "下雨了 🌧️ 小馬們躲進馬房": "It's raining 🌧️ The ponies are hiding in their stalls", "下馬模式：先喝口水，肩膀放鬆。": "Off-horse mode: have some water, relax your shoulders.", "下馬模式：慢慢來，不用緊張，我在旁邊。": "Off-horse mode: take your time, I'm right here.", "下馬模式：頭盔沒扣好？過來，我幫你調。": "Off-horse mode: helmet loose? Come here, I'll fix it.", "下馬的時候我很好說話，有問題儘管問。": "Off the horse I'm easygoing — ask me anything.", "不要騎我的平衡車！": "Don't ride my balance scooter!", "乖乖站好，等等幫你擦乾～": "Stand still, I'll dry you off soon~", "乾草倉": "Hay storage", "乾草！乾草！": "Hay! Hay!", "互動模式": "Interactive mode", "人浪加油": "Do the wave", "今天也要當最可愛的小馬～": "Gonna be the cutest pony again today~", "今天也要認真巡邏園區！": "Patrolling the park seriously today!", "今天大家表現都很棒，SUPER!~": "Everyone did great today, SUPER!~", "今天天氣很棒，很適合騎馬！☀️": "Perfect weather for riding today! ☀️", "今天天氣真好，在草地上野餐 ☀️": "Lovely day for a picnic on the grass ☀️", "今天天氣真好～": "What a lovely day~", "今天就到這裡，晚安": "That's all for today, good night", "今天工作辛苦了，嘶～": "Hard day's work, neigh~", "今天帶小朋友來體驗騎馬，好期待！": "Brought the kids for a riding trial — so excited!", "今天心情一百分！": "Feeling 100% today!", "今天心情超級好！": "I'm in a super good mood!", "今天放假，慢慢吃草～": "Day off — munching slowly~", "今天最後一批，洗完收工 🌅": "Last load of the day, then we're done 🌅", "今天的表演好精彩！": "What a great show today!", "今天的課好有趣！": "Today's class was so fun!", "今天的課表滿滿的，要好好準備！": "Busy schedule today, let's get ready!", "今天的風好舒服～": "Such a nice breeze today~", "今天表現滿分！": "Full marks today!", "今天要上課，要帥帥的 ✨": "Class today — gotta look sharp ✨", "今天要帶哪位小朋友呢？好期待！": "Which kid am I carrying today? Can't wait!", "今天走了好多路，腳好痠～": "Walked so much today, my feet hurt~", "今天辛苦了，嘶～": "Good work today, neigh~", "今天辛苦大家了～": "Thanks for the hard work, everyone~", "今天進步很多喔！": "You improved a lot today!", "今天陽光好好～": "Such nice sunshine~", "今天預約滿滿！": "Fully booked today!", "休息棚": "Lounge", "你也想分一口胡蘿蔔嗎？": "Want a bite of my carrot?", "你今天看起來特別帥喔～": "You look extra handsome today~", "你再靠近一步，我就喊：不要騎我的平衡車！": "One more step and I'll shout: don't ride my balance scooter!", "你好呀！也在逛園區嗎？": "Hi! Touring the park too?", "你有看到我的主人Pony跟Caesar嗎": "Have you seen my humans, Pony and Caesar?", "你的手暖暖的，好舒服～": "Your hand is so warm~", "來來來，大家一起喊：SUPER!~": "Come on, everyone together: SUPER!~", "來洗馬樁很棒，但不要騎我的平衡車～": "Visiting the wash bay is great, but don't ride my balance scooter~", "停止": "Stop", "停車場": "Parking", "停車好方便～": "Parking is so easy~", "優惠碼": "coupon code", "先來穿防護背心與安全頭盔喔！": "Put on your safety vest and helmet first!", "先到客服中心報到，旁邊的休息棚可以喝飲料、看魚缸。": "Check in at the Service Center first. The lounge next door has drinks and a fish tank.", "先刷背、再刷腿，小馬最愛這個順序！": "Back first, then legs — the ponies love that order!", "先去客服中心報名吧～": "Let's sign up at the Service Center~", "先拍張合照再進去 📸": "Group photo before we go in 📸", "先拍張照留念 📸": "Let's take a photo 📸", "先用硬刷再用軟刷！": "Hard brush first, then the soft one!", "免費停車": "Free parking", "入口前方的停車與通行空間，入園後可先在此停妥車輛再前往客服中心報到。": "Parking and driveway in front of the entrance. Park here, then walk to the Service Center to check in.", "全天候": "All-weather", "全天候的室內場，四匹訓練馬正在上課。": "The all-weather indoor arena, with four horses in class.", "全景": "Overview", "兩排馬廄之間的通行走道。": "The walkway between the two rows of stables.", "兩排馬房住著園區的馬兒，每一匹個性都不一樣，有空點點看牠們吧 🐴": "Our horses live in these two rows of stalls. Each one is different — tap them when you can 🐴", "再一次！再一次！": "Again! Again!", "再巡一次就下班囉 🌅": "One more round and I'm off work 🌅", "再快一點！": "Faster!", "再拍一張！": "One more photo!", "再摸一下，我再跑一圈！": "Pet me again and I'll run another lap!", "再摸一下，我留更多腳印！": "Pet me again and I'll leave more paw prints!", "再轉一圈？給我一點掌聲～": "Another spin? Give me some applause~", "再高一點就能碰到雲了 ☁️": "A bit higher and I'll touch the clouds ☁️", "分享": "Share", "別亂動啦，泡泡會跑到我臉上！": "Stop wiggling, the bubbles are getting on my face!", "別看我小，我可是很會跑的！": "I may be small, but I can run!", "別看我現在笑咪咪，上了馬可是很嚴格的 👓": "I'm all smiles now, but I'm strict on horseback 👓", "刷刷刷，洗得乾乾淨淨！": "Scrub scrub, squeaky clean!", "刷完可以吃胡蘿蔔嗎？🥕": "Can I have a carrot after brushing? 🥕", "刷完就要回家吃晚餐囉 🌾": "After brushing it's dinner time 🌾", "刷完就讓牠回馬房休息": "After brushing, back to the stall to rest", "刷毛": "Brushing", "刷毛工作人員": "Grooming staff", "刷毛最舒服了～再摸一下 ❤️": "Brushing feels the best~ pet me again ❤️", "刷背中～": "Brushing back~", "刷背好舒服～再用力一點！": "Back brushing feels great~ a little harder!", "前面就是室外場，可以練習跳障礙，晚上還會打燈！": "Up ahead is the outdoor arena for jumping practice. It's lit up at night!", "前面是不是有小馬在上課？去看看！": "Is that a pony class up ahead? Let's look!", "剛上完課好餓喔，想吃乾草 🌿": "So hungry after class, want hay 🌿", "剛下課要去洗馬樁跟鞍具室看看！": "Class is over — off to the wash bay and tack room!", "剛剛看到有小馬在跳障礙，好帥！": "Just saw a pony jumping — so cool!", "剛剛那個轉彎好厲害": "That turn was amazing", "加入 LINE 就能收到上課提醒喔！": "Add us on LINE for class reminders!", "加入好友": "Add friend", "加油加油！衝啊～": "Go go! Charge~", "加油加油！跳得太棒了 👏": "Go go! Great jump 👏", "加油加油！騎得好穩～": "Go go! So steady~", "加油！加油！": "Go! Go!", "卸鞍後幫牠刷刷背 🌅": "Brush its back after unsaddling 🌅", "口頭禪 SUPER!~": "Catchphrase: SUPER!~", "口頭禪：不要騎我的平衡車": "Catchphrase: don't ride my balance scooter", "叭叭！停好車準備去客服中心報到 🚗": "Beep beep! Parked and heading to check in 🚗", "可可": "Cocoa", "右手邊是停車場，一般車和載馬拖車都停得下喔。": "On the right is the parking lot — big enough even for horse trailers.", "右邊是全天候的室內場，四匹訓練馬正在上課，下雨也不怕！": "On the right is the all-weather indoor arena — four horses are in class, rain or shine!", "吃飽再去體驗騎馬！": "Eat first, then try riding!", "吃飽飽才有力氣上課！": "A full tummy means energy for class!", "吊馬樁": "Grooming Rail", "吊馬樁旁工作人員正在幫小馬刷背、上鞍。": "At the grooming rail, staff are brushing and saddling the ponies.", "吊馬樁這邊，工作人員正在幫小馬刷背、上鞍，準備上課。": "At the grooming rail, staff are brushing and saddling the ponies for class.", "同樣戴著耳機的活力教練，最喜歡粉紅色。站在門口替學員打氣、帶動氣氛，口頭禪就是「SUPER!~」。": "An energetic coach who also wears a headset and loves pink. Stands at the door cheering riders on. Catchphrase: \"SUPER!~\"", "名稱": "Name", "呱呱！水圳好涼快～": "Quack! The canal is so cool~", "呱呱！水花濺起來囉 💦": "Quack! Splash 💦", "呱～有沒有麵包屑呀？": "Quack~ got any breadcrumbs?", "呼呼～風車慢慢轉": "Whoosh~ the windmill turns slowly", "呼嚕…呼嚕… 💤": "Zzz... zzz... 💤", "呼嚕嚕～晚安，明天見 ✨": "Snore~ good night, see you tomorrow ✨", "呼嚕嚕～（開心地甩尾巴）": "Brrr~ (happily swishing tail)", "呼嚕嚕～（開心甩尾巴）": "Brrr~ (swishing tail happily)", "呼～風車加速轉轉轉 🌬️": "Whoosh~ the windmill spins faster 🌬️", "咕嚕嚕～錦鯉在游泳": "Blub blub~ the koi are swimming", "咖啡": "Coffee", "咻咻咻～脫水中！": "Whirrr~ spinning dry!", "咻咻咻～高速脫水！": "Whirrr~ high-speed spin!", "咿呀咿呀～風車唱歌中 🎵": "Creak creak~ the windmill is singing 🎵", "哇！小馬轉彎好帥氣 ✨": "Wow! What a cool turn ✨", "哇，剛剛那個轉彎好漂亮！": "Wow, that turn was beautiful!", "哇～第一次來，這裡好大！": "Wow~ first time here, it's huge!", "哇～跳過去了！👏": "Wow~ cleared it! 👏", "哈哈，我也這麼覺得": "Haha, I think so too", "單指拖曳旋轉，兩指縮放。點點看各馬廄裡的小馬與走道客人都有專屬互動彩蛋！": "Drag with one finger to rotate, pinch to zoom. Tap the ponies and visitors — everyone has a surprise!", "嗅嗅嗅～這裡有好玩的味道！": "Sniff sniff~ something fun smells here!", "嗚嗚～（叼著球說不了話）": "Mmmf~ (can't talk with a ball in my mouth)", "嗯嗯，小聲點": "Mm-hm, quietly", "嗯？你有帶胡蘿蔔嗎 🥕": "Hm? Did you bring a carrot? 🥕", "嘎嘎！一起游水吧 🦆": "Quack! Let's swim 🦆", "嘎嘎～今天陽光真好！": "Quack~ lovely sunshine today!", "嘎嘎～水裡有小魚在看我！": "Quack~ a little fish is watching me!", "嘶嘶～你來看我啦！好開心 ❤️": "Neigh~ you came to see me! So happy ❤️", "嘶嘶～準備出發跳障礙！": "Neigh~ ready to jump!", "嘶嘶～謝謝你來找我玩！": "Neigh~ thanks for visiting!", "嘶～好想去跑跑！": "Neigh~ I want to run!", "嘶～衝刺！": "Neigh~ sprint!", "嘿～我在草地上放風啦！": "Hey~ I'm out on the grass!", "噓～小聲點": "Shh~ quietly", "噗噗噗～引擎啟動！準備整平室外場沙地 🚜": "Putt putt~ engine on! Time to level the arena sand 🚜", "噗噗噗～準備整平沙地場地 🚜": "Putt putt~ ready to level the sand 🚜", "噗通！錦鯉被你嚇到了 🐟": "Splash! You startled the koi 🐟", "噠噠噠～跑起來超過癮！": "Clip-clop~ running is so fun!", "噠噠噠～迷你小碎步登場 ✨": "Clip-clop~ mini steps coming through ✨", "嚼嚼嚼～別打擾我吃草 🌿": "Munch munch~ don't interrupt my snack 🌿", "嚼嚼嚼～剛吃完香香的乾草 🌿": "Munch munch~ just had some tasty hay 🌿", "嚼嚼～草地的草最好吃了 🌿": "Munch~ fresh grass is the best 🌿", "園區主要出入口，位於竹北市東海里東興路一段 769 巷 66-1 號。進門後前方即為停車場與客服中心。": "Main entrance of the park. The parking lot and Service Center are straight ahead.", "園區可以拍照，但請不要用閃光燈驚動小馬 📸": "Photos are welcome, but no flash please — it startles the ponies 📸", "園區右側的車輛通道兼停車空間。": "Driveway and parking on the right side of the park.", "園區地址": "Address", "園區提供寬敞的停車場，連載馬拖車都停得下。": "Spacious parking — even horse trailers fit.", "園區洗手間，位在西側馬廄南端（西南角）。男女各一間，門開在東側，米色外牆，藍色和粉色的門，上面有男女標示。": "Restrooms in the southwest corner, at the south end of the west stables. Men's and women's rooms with blue and pink doors.", "園區西側的通行走道，連接草間與洗馬樁。": "Walkway on the west side, connecting the hay barn and wash bay.", "園區西側的長條馬廄（南端靠近廁所住著超可愛的迷你馬！）。採用綠色斜屋頂與灰米色半截門＋鐵條欄杆樣式，馬房內有木屑、飼料盆、水盆與乾草。": "The long west stables (super cute mini horses live at the south end by the restrooms!). Green roof, half doors with bars, and stalls with shavings, feed, water and hay.", "在這裡休息聊天好舒服～": "So nice to rest and chat here~", "在這裡喝飲料看小馬好愜意～": "Sipping a drink while watching ponies — so relaxing~", "在高空看園區好漂亮 🎈": "The park looks great from up high 🎈", "地板剛拖過，小心滑 ⚠️": "Floor just mopped — careful, it's slippery ⚠️", "報到、詢問與購課的服務窗口（LINE 客服帳號：@neptune6676），初訪體驗或上課學員也會在此穿戴安全頭盔、防護背心等防護裝備。東側大門設有四扇玻璃拉門、木棧板平台、盆栽、飲水機、白色飲料販賣機與雙門置物櫃；裡面有行事曆白板、長條木櫃台、獎盃櫃與會議桌。點「隱藏屋頂」可以看到內部。": "Check in, ask questions and book lessons here (LINE: @neptune6676). Riders get their helmets and safety vests here. Inside: schedule board, counter, trophy case and meeting table. Tap \"Hide Roofs\" to see inside.", "夕陽下奔跑好舒服": "Running in the sunset feels great", "夕陽下準備上車回家囉 🌅": "Heading home in the sunset 🌅", "夕陽下的跳躍好帥 🌅": "Jumping in the sunset looks so cool 🌅", "夕陽下的馬場好有氣氛！": "The arena at sunset is so atmospheric!", "夕陽好溫暖～": "The sunset is so warm~", "夕陽好溫暖～汪": "Warm sunset~ woof", "夕陽把天空染成橘粉色，好美啊 🌅": "The sunset painted the sky orange and pink 🌅", "夕陽斜照在走道上，準備收操囉 🌅": "Sunset over the walkway — time to cool down 🌅", "夕陽映在水圳上好美～": "The sunset on the canal is beautiful~", "夕陽漸漸落下，準備收操整理裝備囉 🌅": "The sun is setting — time to put the gear away 🌅", "夕陽灑在身上好暖和～": "The setting sun feels so warm~", "夕陽照在馬背上好美 🌅": "Sunset on the horses' backs is beautiful 🌅", "夕陽照進馬廄暖洋洋的～ 🌅": "The sunset fills the stables with warmth~ 🌅", "夕陽餘暉好美，準備收操吃點心囉 🌅": "Beautiful afterglow — snack time after cool-down 🌅", "夜晚": "Night", "夜晚也一樣，不要騎我的平衡車 🌙": "Same at night: don't ride my balance scooter 🌙", "夜晚的馬場別有一番寧靜的美 ✨": "The stable at night has a quiet beauty ✨", "夜深了，在草地上看著月亮打盹 🌙": "Late night, dozing under the moon on the grass 🌙", "夜深了，大家注意安全喔 🌙": "It's late, everyone stay safe 🌙", "夜深了，小馬準備休息囉 🌙": "It's late, the ponies are going to bed 🌙", "夜深了，小鴨準備睡覺囉 🌙": "It's late, the ducklings are going to sleep 🌙", "夜深了，歡迎明天白天再來騎馬 ✨": "It's late — come ride with us tomorrow ✨", "夜深了，車燈開好注意安全 🌙": "It's late — headlights on, drive safe 🌙", "夜深了，迷你馬蓋好小被被睡覺囉 🌙": "It's late, the mini horses are tucked in 🌙", "夜深了，錦鯉在水底輕輕游動 🌙": "It's late, the koi glide quietly below 🌙", "夜跑也很帥吧 🌙": "Night runs look cool too, right? 🌙", "夜間上馬也一樣嚴格！腳步看清楚！🌙": "Just as strict at night! Watch your steps! 🌙", "夜間保養一下 🌙": "A little night-time care 🌙", "夜間巡視吊馬樁，小馬都乖乖休息中 🌙": "Night check at the grooming rail — all ponies resting 🌙", "夜間巡邏中 🔦": "On night patrol 🔦", "夜間散步好安靜，記得放輕腳步喔 ✨": "Night walks are quiet — tread softly ✨", "夜間模式": "Night mode", "夜間洗衣，小聲一點 🌙": "Night laundry, keeping it quiet 🌙", "夜間洗馬樁已關閉，小馬都洗好休息囉 🌙": "Wash bay closed for the night — all ponies clean and resting 🌙", "夜間熄火休息中，明天再幫沙地翻鬆 🌙": "Engine off for the night — I'll fluff the sand tomorrow 🌙", "夜間熱氣球燈光亮起，像小燈籠 🌙": "The balloon lights up at night like a lantern 🌙", "夜間燈亮了，進場請留意腳下 🌙": "Lights are on — watch your step 🌙", "夜間燈光": "Night lights", "夜間燈光亮亮，SUPER!~ 也要小聲一點，小馬在睡覺 🌙": "Lights are on — SUPER!~ but quietly, the ponies are sleeping 🌙", "夜間練習也好認真 🌙": "Working hard even at night 🌙", "夜間課程注意安全": "Stay safe in night classes", "夜風輕輕吹，風車伴你賞星星 🌙": "A gentle night breeze — stargaze with the windmill 🌙", "夢到一整片草原…": "Dreaming of endless meadows...", "大家排隊，一人一份～": "Line up, one portion each~", "大家都叫我珍珠～": "Everyone calls me Pearl~", "大家都叫我藍莓～": "Everyone calls me Blueberry~", "大門": "Main Gate", "大門口集合囉～": "Meet at the main gate~", "天氣：晴天 🌤️": "Weather: sunny 🌤️", "天空好藍，馬馬好可愛！": "Blue sky and cute horses!", "天色變橘色了，好浪漫～": "The sky's turning orange, so romantic~", "太陽好大，記得擦防曬 ☀️": "Strong sun — don't forget sunscreen ☀️", "奧利奧": "Oreo", "女": "W", "奶茶": "Milk Tea", "好主意！": "Good idea!", "好乖好乖，等一下就去上課囉！": "Good pony, class is coming up!", "好冷喔，但好好看！": "So cold, but so pretty!", "好冷，快走～": "So cold, let's go~", "好厲害！繼續保持節奏～": "Amazing! Keep that rhythm~", "好啊，再看一下就走": "Sure, one more look and we'll go", "好啊，走吧！": "Sure, let's go!", "好好吃～野餐最棒了！": "Yummy~ picnics are the best!", "好想帶小朋友來體驗！": "I'd love to bring the kids to try!", "好想摸摸看小馬喔～": "I really want to pet a pony~", "好期待等一下的體驗課 😆": "Can't wait for the trial lesson 😆", "好熱～想喝水 💦": "So hot~ I need water 💦", "好睏…刷完要睡覺 💤": "So sleepy... bed after brushing 💤", "好精彩的課程！": "What a great class!", "好舒服～再多摸摸我！": "That feels nice~ pet me more!", "好，我們回家吧": "OK, let's go home", "好～": "OK~", "存放乾草的地方，在室外場西側。": "Where the hay is stored, west of the outdoor arena.", "安安靜靜發呆最舒服～": "Quietly zoning out is the best~", "完美起跳！耶～ 🌟": "Perfect takeoff! Yay~ 🌟", "客人": "Visitor", "客服中心": "Service Center", "客服中心後面的房間。": "Rooms behind the Service Center.", "室內場": "Indoor Arena", "室內場北側的長條馬廄，在走道的對面。一排馬房，門朝北面向走道。灰米色半截門，上半是鐵條欄杆，後牆是實心牆，頂上是鋼骨加鐵皮屋頂。": "The long stable north of the indoor arena, across the walkway. Half doors with bars face the walkway.", "室內場是砂地，轉彎請放慢速度喔": "The indoor arena is sand — slow down on turns", "室內場訓練馬": "Indoor training horse", "室內場門口旁，一排鋼柱加橫桿，馬匹綁在這裡刷洗、上鞍（馬頭朝外、馬屁股朝室內場）。地上鋪橡膠墊，頂上有採光屋頂。": "Next to the indoor arena door: a row of posts and rails where horses are tied for grooming and saddling. Rubber mats below, skylight roof above.", "室外場": "Outdoor Arena", "室外場南側的馬廄（右）。一排馬房，門朝南面向走道。灰米色半截門，上半是鐵條欄杆，後牆是實心牆，頂上是鋼骨加鐵皮屋頂。": "Stables south of the outdoor arena (right). Half doors with bars face the walkway.", "室外場南側的馬廄（左）。一排馬房，門朝南面向走道。灰米色半截門，上半是鐵條欄杆，後牆是實心牆，頂上是鋼骨加鐵皮屋頂。": "Stables south of the outdoor arena (left). Half doors with bars face the walkway.", "室外場可以練習跳障礙，夜晚還有燈光。": "The outdoor arena is for jumping, with lights at night.", "宵夜時間，小聲點 🌙": "Midnight snack — quietly 🌙", "對啊對啊！": "Yeah, totally!", "對對對，就是這個感覺，SUPER!~ 🎉": "Yes yes, that's the feeling, SUPER!~ 🎉", "導覽結束，謝謝參觀！🐾": "Tour complete — thanks for visiting! 🐾", "小周可以帶我去散步嗎？": "Can Xiao Zhou take me for a walk?", "小太陽": "Sunny", "小心馬的後腳喔～": "Watch out for the hind legs~", "小朋友一定會喜歡這裡的～": "Kids are going to love it here~", "小朋友來摸摸我，我最溫柔了～": "Come pet me, kids, I'm super gentle~", "小朋友可以騎別台，就是不要騎我的平衡車": "Kids can ride anything else — just not my balance scooter", "小朋友最喜歡來找我玩囉 ❤️": "Kids love coming to play with me ❤️", "小朋友騎得好棒！": "The kids ride so well!", "小朋友，要不要去餵小馬？": "Kids, want to feed the ponies?", "小聲一點，別吵醒馬馬～": "Shh, don't wake the horses~", "小肉桂": "Little Cinnamon", "小馬今天很有精神！": "The ponies are lively today!", "小馬今天狀態滿分，SUPER!~ 🐴": "The ponies are in top form, SUPER!~ 🐴", "小馬們應該都睡了吧？": "Are the ponies all asleep?", "小馬們要回馬房吃晚餐囉": "The ponies are heading back for dinner", "小馬好可愛！": "The ponies are so cute!", "小馬跑起來好有節奏感！": "The ponies run with such rhythm!", "小魚小魚排隊游～": "Little fish swimming in a line~", "尼普頓": "Neptune", "尼普頓馬術創藝園區": "Neptune Equestrian Park", "尼普頓馬術創藝園區 3D 導覽": "Neptune Equestrian Park 3D Tour", "尿布台": "Changing table", "工作人員": "Staff", "左邊一點…對對對就是那裡！": "A bit to the left... yes, right there!", "已切回空中鳥瞰視角": "Back to bird's-eye view", "已切換為": "Switched to ", "已恢復跟隨現實時間自動變換": "Following real time again", "已結束第一人稱導覽，切回鳥瞰視角": "First-person tour ended, back to bird's-eye view", "已複製": "Copied ", "布丁": "Pudding", "帶點心來野餐真是對的決定 🧺": "Bringing snacks for a picnic was the right call 🧺", "常見 Q&A": "FAQ", "幫": "Brushing ", "幫你把毛刷得亮晶晶～": "I'll brush you nice and shiny~", "幫你拍了一張好照片 📸": "Got a great photo of you 📸", "幫小馬刷毛上鞍，等一下就出發囉 ✨": "Brushing and saddling — off we go soon ✨", "幫我把汗擦乾～": "Please wipe off my sweat~", "幫我抓抓脖子～": "Scratch my neck~", "幫我拍張帥氣的照片吧 📸": "Take a cool photo of me 📸", "廁所": "Restrooms", "洗手間": "Restrooms", "廁所剛打掃好，香香的喔": "Restrooms just cleaned — smells fresh", "廁所剛打掃好，香香的喔～": "Restrooms just cleaned — smells fresh~", "廁所旁的小小住戶": "The tiny resident by the restrooms", "彩虹": "Rainbow", "很好，保持節奏！": "Good, keep the rhythm!", "從上面看小馬像小點點～": "From up here the ponies look like dots~", "從側面靠近我，我會更安心～": "Approach me from the side, I'll feel safer~", "微風吹過來好舒服": "The breeze feels great", "微風吹過草地好舒服 🌿": "A lovely breeze over the grass 🌿", "您好！我們是來參加初體驗課程的！": "Hi! We're here for the trial lesson!", "想吃香香的乾草 🌿": "I want some tasty hay 🌿", "想喝水水 💧": "I want water 💧", "想回馬房休息了": "I want to go back to my stall", "想看小馬上課，可以到場邊安全區參觀～": "Want to watch class? Use the safe area by the arena~", "想跟我拍合照嗎？我會乖乖站好！": "Want a photo with me? I'll stand still!", "想跟我當好朋友嗎？": "Want to be friends?", "想預約課程可以點旁邊的 LINE 招牌喔，汪！": "Tap the LINE sign next to me to book, woof!", "想預約課程，點旁邊的 LINE 招牌最快！": "Fastest way to book: tap the LINE sign!", "想體驗騎馬？點我加 LINE！": "Want to try riding? Tap to add us on LINE!", "慢慢走，靠近馬匹時不要大聲喔～": "Walk slowly, and stay quiet near the horses~", "慢慢走～看看馬房裡的小馬！": "Walking slowly~ looking at the ponies!", "慢慢靠近我，我很溫馴喔！": "Come slowly, I'm very gentle!", "我也好想上去試試看 🏇": "I want to try too 🏇", "我也想學騎馬！": "I want to learn to ride too!", "我也想試試看騎馬！": "I want to try riding too!", "我也想！": "Me too!", "我也洗得亮晶晶囉 ✨": "I'm all shiny and clean too ✨", "我也要去馬廄看看哪匹小馬最乖！": "I'm going to find the best-behaved pony!", "我今天毛刷得亮亮的 ✨": "My coat is extra shiny today ✨", "我今天第一次體驗騎馬，好期待！": "My first riding lesson today — so excited!", "我們去看騎馬課 🏇": "Let's watch the riding class 🏇", "我們正在認真上馬術課喔！": "We're working hard in riding class!", "我們等一下去看跳障礙！": "Let's watch the jumping later!", "我叫": "I'm ", "我叫珍珠！🤍": "I'm Pearl! 🤍", "我叫藍莓！🫐": "I'm Blueberry! 🫐", "我喜歡吃蘋果": "I love apples", "我在這守著，不要騎我的平衡車！": "I'm on guard — don't ride my balance scooter!", "我在這裡等你好久了！": "I've been waiting for you!", "我想買一頂騎士帽！": "I want to buy a riding helmet!", "我是不是很帥？再多看我一眼嘛 ✨": "Aren't I handsome? Look at me again ✨", "我是園區最會游泳的鴨鴨！": "I'm the best swimmer in the park!", "我是最快的馬！": "I'm the fastest horse!", "我是貪吃鬼": "I'm a total foodie", "我是迷你馬！雖然個子小小但很有精神 🐎": "I'm a mini horse! Small but full of energy 🐎", "我的腿短短的，但是走得很穩喔 🐾": "My legs are short, but I walk steady 🐾", "我的馬鞍擦得亮晶晶～": "My saddle is polished and shiny~", "我的鬃毛帥不帥？": "Is my mane cool or what?", "我聞到好東西了": "I smell something good", "我要選帥氣的騎士頭盔 ⛑️": "I'm picking a cool riding helmet ⛑️", "我負責看門，大家放心進來玩！": "I'm guarding the gate — come on in!", "我跑得比小馬還快喔！（才怪）": "I run faster than the ponies! (not really)", "我雖然瘦瘦長長，但跑起來很快！": "I'm long and skinny, but I'm fast!", "戴紅項圈、最愛叼球跑的毛孩": "The furry friend with a red collar who loves running with a ball", "戴綠項圈、會留下小腳印的毛孩": "The furry friend with a green collar who leaves little paw prints", "房間": "Rooms", "把汗水刷掉才不會著涼": "Brush off the sweat so it doesn't catch a chill", "把沙地整得平平軟軟的！": "Making the sand smooth and soft!", "把馬鞍收回馬鞍室": "Putting the saddles back in the tack room", "拍到了拍到了 📸": "Got it, got it 📸", "拍夕陽剪影超好看 📸": "Sunset silhouettes look amazing 📸", "拍幾張照片帶回去給家人看 📸": "A few photos for the family 📸", "拍手拍手 👏👏": "Clap clap 👏👏", "拍照": "Photo", "拍照拍照～比個耶 ✌️": "Photo time~ peace sign ✌️", "拍照模式：拖曳取景，按「拍照存圖」": "Photo mode: drag to frame, then tap \"Save Photo\"", "推車推到馬房一格一格發～": "Wheeling the cart stall to stall~", "搖搖屁股，游起來～": "Wiggle wiggle, off I swim~", "摸摸我的頭，我會搖尾巴喔 🐕": "Pat my head and I'll wag my tail 🐕", "摸摸我的額頭吧～": "Pet my forehead~", "收到，這裡是室內場門口，請說～🎧": "Copy, indoor arena door here, go ahead~ 🎧", "收合": "Close", "收工前最後一匹！": "Last horse before quitting time!", "放假日最幸福，什麼都不用做～": "Days off are the best — nothing to do~", "日": "Sun", "日間": "Day", "日間模式": "Day mode", "明天早上的份量已經備好 🌙": "Tomorrow morning's portions are ready 🌙", "明天見，SUPER!~ ✨": "See you tomorrow, SUPER!~ ✨", "明天還要再來！": "Coming back tomorrow!", "星星好多，好漂亮 ✨": "So many stars, so pretty ✨", "時間": "Time", "晚上也保持乾乾淨淨 🌙": "Keeping it clean at night too 🌙", "晚上刷毛好放鬆 🌙": "Night brushing is so relaxing 🌙", "晚上好！園區燈光都亮起囉 🌙": "Good evening! The park lights are on 🌙", "晚上好！客服中心已打烊，歡迎加 LINE @neptune6676 留言 🌙": "Good evening! The Service Center is closed — leave us a message on LINE @neptune6676 🌙", "晚上有點涼，外套穿起來": "It's chilly tonight, put on a jacket", "晚上的園區好安靜 🌙": "The park is so quiet at night 🌙", "晚上看燈光下的馬場好浪漫 ✨": "The lit-up arena at night is so romantic ✨", "晚上草地好涼，看星星中 ✨": "Cool grass at night, stargazing ✨", "晚上走道燈光好溫馨，小馬們準備睡覺囉 🌙": "Cozy walkway lights — the ponies are going to sleep 🌙", "晚安囉，乖孩子": "Good night, good pony", "晚安小馬～明天還要再來找你們玩 🌙": "Good night ponies~ I'll be back tomorrow 🌙", "晚安尼普頓，準備返家休息 ✨": "Good night Neptune, heading home ✨", "晚安汪 🌙": "Good night, woof 🌙", "晚安，我要睡了 🌙": "Good night, I'm going to sleep 🌙", "晚安，明天見！": "Good night, see you tomorrow!", "晚安～": "Good night~", "晚安～小馬在馬廄裡準備休息囉 🌙": "Good night~ the ponies are settling in 🌙", "晚安～明天見！": "Good night~ see you tomorrow!", "晚餐時間到！🌅": "Dinner time! 🌅", "晚餐時間快到了吧？🌾": "Is it dinner time yet? 🌾", "晚餐精料準備好了 🌅": "Dinner feed is ready 🌅", "晚點要不要去吃晚餐？": "Want to get dinner later?", "晴天": "Sunny", "曬曬太陽，補充元氣 ☀️": "Soaking up the sun ☀️", "最後一圈加油 ✨": "Last lap, go! ✨", "最後一圈囉！": "Last lap!", "最後一堂課快結束了吧？": "Is the last class almost over?", "最後一站是草間，馬兒們的乾草都放在這。謝謝你陪珍珠逛完一圈，汪汪～歡迎再來玩！🌾": "Last stop: the hay barn. Thanks for touring with Pearl — woof, come back soon! 🌾", "最後一趟，做好收操": "Last round — cool down properly", "最後一輪了，加油！": "Final round, go!", "最後巡一次，晚安～": "Final round, good night~", "最後是草間，馬兒們的乾草都存放在這裡。謝謝參觀！": "Finally, the hay barn, where the horses' hay is stored. Thanks for visiting!", "月亮好圓喔": "What a round moon", "有任何問題，LINE 上隨時問我們～": "Any questions? Ask us on LINE anytime~", "有問題可以問我！": "Ask me anything!", "有胡蘿蔔嗎？🥕": "Got a carrot? 🥕", "本田教練": "Coach Honda", "東側草地小景": "East meadow", "某位教練的寶貝": "A certain coach's treasure", "栗子": "Chestnut", "棉花糖": "Marshmallow", "檢查馬蹄與馬鞍都準備好了！": "Hooves and saddle checked — all set!", "歡迎來到 尼普頓馬術創藝園區": "Welcome to Neptune Equestrian Park", "歡迎來到尼普頓馬術創藝園區！": "Welcome to Neptune Equestrian Park!", "歡迎來到尼普頓馬術創藝園區！從大門進來，我們一起逛逛 🐴": "Welcome to Neptune Equestrian Park! Let's start at the gate 🐴", "歡迎來到尼普頓！": "Welcome to Neptune!", "歡迎光臨！想預約可以直接加 LINE @neptune6676 💬": "Welcome! To book, add us on LINE @neptune6676 💬", "歡迎報到！先幫你挑選合身的頭盔與防護背心 ✨": "Welcome! Let's find you a helmet and vest that fit ✨", "歡迎搭乘熱氣球，俯瞰整個園區 🎈": "Welcome aboard the balloon — see the whole park 🎈", "正在帶你前往 LINE 客服 💬": "Taking you to LINE chat 💬", "正在開啟 LINE 客服…": "Opening LINE chat...", "正在開啟地圖指引…": "Opening map directions...", "此裝置或瀏覽器無法啟用 3D 顯示（WebGL），請更新瀏覽器或換一個瀏覽器再試。": "This device or browser can't display 3D (WebGL). Please update or try another browser.", "步伐整齊又帥氣 🐴": "Neat, stylish steps 🐴", "每格都有驚喜": "A surprise in every stall", "比室內場更大的淺色沙地障礙場，場內擺著深藍、粉色、白底黑叉和藍色波浪等障礙，四周有燈桿和圍欄。比賽時，裁判在南側的玻璃屋看場地。場地東邊一直延伸到停車場旁，中間只隔一道閘門，拖拉機平常停在閘門旁靠角落的地方。": "A sand jumping arena larger than the indoor one, with colorful fences, light poles and railings. Judges watch from the glass house to the south. A tractor usually parks by the gate in the corner.", "比賽時裁判會在玻璃屋觀察室外場。": "Judges watch the outdoor arena from the glass house during competitions.", "比賽時裁判看室外場的地方。深色框架的玻璃小屋，架在木平台上，有階梯，緊鄰室外場，位在兩間馬廄中間。": "Where judges watch the outdoor arena: a dark-framed glass hut on a wooden deck between two stables.", "比賽觀測": "Competition viewing", "水桶要記得補滿": "Remember to refill the buckets", "水波映著星星真漂亮 ✨": "Stars reflected in the water ✨", "水溫剛剛好，不會冷喔～": "The water's just right, not cold~", "水面好涼快 💦": "The water's so cool 💦", "汪…夜晚默默站崗中，只剩眼睛看得到 🌙": "Woof... Momo on night watch — you can only see my eyes 🌙", "汪…（小聲）巡邏中": "Woof... (quietly) on patrol", "汪汪汪～你想知道我的名字嗎？": "Woof woof woof~ want to know my name?", "汪汪！": "Woof woof!", "汪汪！小馬們都很乖喔": "Woof woof! The ponies are being good", "汪汪！歡迎來尼普頓玩": "Woof woof! Welcome to Neptune", "汪汪～散步好開心": "Woof woof~ walks are so fun", "汪！": "Woof!", "汪！一起玩！": "Woof! Let's play!", "汪！夜間巡邏中 🌙": "Woof! On night patrol 🌙", "汪！我是藍莓 🫐": "Woof! I'm Blueberry 🫐", "汪！歡迎來到尼普頓馬術創藝園區！我是珍珠 🐾 跟著我的小腳印，帶你逛一圈～": "Woof! Welcome to Neptune Equestrian Park! I'm Pearl 🐾 Follow my paw prints and I'll show you around~", "汪！歡迎來玩～我是默默": "Woof! Welcome~ I'm Momo", "汪！歡迎光臨園區！": "Woof! Welcome to the park!", "汪！默默收到～尾巴搖搖搖！": "Woof! Momo got it~ wag wag wag!", "汪～": "Woof~", "汪～夕陽下留腳印！": "Woof~ paw prints in the sunset!", "汪～夕陽下的默默更帥了吧 🌅": "Woof~ Momo looks even cooler at sunset 🌅", "汪～夜晚也陪你 🐾": "Woof~ I'll keep you company at night 🐾", "汪～我是珍珠 🤍": "Woof~ I'm Pearl 🤍", "汪～晚餐呢？": "Woof~ where's dinner?", "汪～有人要摸我嗎？": "Woof~ anyone want to pet me?", "汪～黃昏散步中！": "Woof~ sunset walk!", "沒有錯誤 ✅": "No errors ✅", "沖水囉～涼涼的很舒服！": "Rinse time~ nice and cool!", "沖澡": "Shower", "沙地今天軟軟的，跑起來好舒服！": "The sand is soft today, great for running!", "沙地平整了，小馬跑起來更安全～": "Sand is smooth — safer for the ponies~", "泡泡好多，變香香小馬囉！": "So many bubbles — I'm a sweet-smelling pony!", "泡泡浴涼涼的好開心 🫧": "A cool bubble bath, so happy 🫧", "泡泡浴開洗！兩匹小馬都要洗得香噴噴 🫧": "Bubble bath time! Both ponies getting squeaky clean 🫧", "波光粼粼，好漂亮 ✨": "Sparkling water, so pretty ✨", "洗乾淨才能舒舒服服去上課 ✨": "Clean and comfy for class ✨", "洗完澡就是最帥的小馬了！": "Fresh from the bath — the handsomest pony!", "洗手30秒": "Wash 30 sec", "洗手要洗 30 秒喔！": "Wash your hands for 30 seconds!", "洗衣區": "Laundry", "洗衣區｜馬衣・毛毯": "Laundry | Rugs & Blankets", "洗馬樁": "Wash Bay", "洗馬樁讓馬兒沖涼洗澡，6666 教練常常站在這附近。": "The wash bay is where horses shower and cool off. Coach 6666 is often nearby.", "洗馬樁讓馬兒沖涼，6666 教練就在旁邊。": "Horses cool off at the wash bay, with Coach 6666 right beside it.", "洗馬的地方。一格一格的洗馬位，鋪橡膠地墊、用網狀板隔開，靠西側是半透明的牆面，有屋頂遮蔽，並有工作人員協助沖洗刷毛。": "Where horses are washed: covered bays with rubber mats and mesh dividers, with staff helping to rinse and brush.", "深呼吸，笑一個，SUPER!~ 😄": "Deep breath, smile, SUPER!~ 😄", "清單": "Areas", "準備收操囉 🌅": "Time to cool down 🌅", "準備飛越障礙架！看我的 🏇": "Ready to clear the fence! Watch me 🏇", "準備，起坐！": "Ready, rise!", "焦糖": "Caramel", "燈光下的馬好有氣勢": "The horses look majestic under the lights", "燈光亮起，晚安～ ✨": "Lights on, good night~ ✨", "燈光好亮，看得清楚！": "Bright lights, I can see clearly!", "燈都亮起來了好溫馨": "All the lights are on, so cozy", "燈都檢查過了 ✅": "All lights checked ✅", "燕麥、玉米、苜蓿粒，每匹馬配方都不同！": "Oats, corn, alfalfa pellets — every horse has its own recipe!", "狗狗追逐": "Dog chase", "獎盃櫃裡的獎盃好閃亮啊 🏆": "The trophies in the case are so shiny 🏆", "玻璃屋": "Judge House", "珍珠導覽": "Tour with Pearl", "珍珠陪你逛園區！": "Pearl will show you around!", "珍珠（綠項圈）": "Pearl (green collar)", "球呢球呢？誰要陪我玩～": "Where's my ball? Who wants to play~", "用法：setMaxBubbles(數字)，例如 setMaxBubbles(3)": "Usage: setMaxBubbles(number), e.g. setMaxBubbles(3)", "甩乾才不會有怪味道～": "Spin it dry so it won't smell~", "男": "M", "男女分廁": "Men's & women's", "發現新朋友！搖尾巴～": "New friend spotted! Wag wag~", "看到馬場、草地、停車場全都在下面～": "I can see the arena, the grass and the parking lot below~", "看完要去吃晚餐囉": "Dinner after the show", "看我優雅的轉身 💃": "Watch my graceful turn 💃", "看我跳過去！": "Watch me jump!", "看課程": "Watch class", "看，我走過的地方有小腳印 🐾": "Look, I left paw prints 🐾", "真的好漂亮 ✨": "Really beautiful ✨", "真的好美喔": "So beautiful", "真的耶～": "So true~", "眼睛看前面！": "Eyes forward!", "確認馬房門都關好了": "All stall doors checked", "秋天落葉 🍂": "Autumn leaves 🍂", "穩穩繞圈練習中！": "Steady circles in practice!", "站在洗馬樁旁、面朝室內場的教練，沒戴眼鏡，視線一直盯著場上的學員，身旁永遠停著他心愛的小平衡車。": "The coach by the wash bay, facing the indoor arena. No glasses, eyes always on the riders, and his beloved balance scooter always by his side.", "站得高，看得遠！": "Stand tall, see far!", "第": "Stop ", "第一次騎就這麼穩？SUPER!~": "This steady on your first ride? SUPER!~", "第一次騎馬嗎？教練會全程陪著你！": "First time riding? A coach will be with you the whole time!", "等一下去看小馬！": "Let's see the ponies later!", "等一下就要去場地上課囉 🏇": "Off to class in a bit 🏇", "等一下我上馬示範，你們看到的會是另一個我 🐴": "When I demo on horseback, you'll see a different me 🐴", "等一下要去看小馬跳障礙！": "Going to watch the ponies jump later!", "等一下要去看小馬！": "Going to see the ponies later!", "等等我～": "Wait for me~", "粉紅色最棒了，SUPER!~ 💗": "Pink is the best, SUPER!~ 💗", "精料區": "Feed area", "精料區｜請勿餵食": "Feed Area | Please don't feed", "精料是馬兒的營養餐 🌾": "Feed is the horses' power meal 🌾", "紅項圈就是藍莓我！": "Red collar = me, Blueberry!", "給我紅蘿蔔🥕": "Give me a carrot 🥕", "綠項圈就是珍珠我！": "Green collar = me, Pearl!", "耳朵動一動～我有在聽你說話喔": "Ears twitching~ I'm listening", "耳機裡傳來新課表，SUPER!~ 準備進場！": "New schedule in my headset, SUPER!~ heading in!", "耳機裡在對時間：下一堂 10 分鐘後進場～": "Checking times on the headset: next class in 10 minutes~", "聖誕快樂 🎄": "Merry Christmas 🎄", "聖誕雪花": "Christmas snow", "聯絡電話": "Phone", "聽說可以餵小馬吃草？": "I heard we can feed the ponies?", "聽說這裡可以預約體驗課！": "I heard you can book trial lessons here!", "聽說這裡還有迷你馬，我要去找找！": "I heard there are mini horses — I'm going to find them!", "肚子也餓了…": "I'm getting hungry too...", "肚子咕嚕咕嚕叫": "My tummy is rumbling", "肚帶再檢查一次，安全第一 ✅": "Check the girth again — safety first ✅", "肥皂補好了～": "Soap refilled~", "背刷亮亮，馬鞍才不會磨": "A shiny back means the saddle won't rub", "脫完水拿去晾，明天就乾了": "Hang it after spinning — dry by tomorrow", "脫水完成 ✅": "Spin done ✅", "腰桿挺直！SUPER!~": "Sit up straight! SUPER!~", "腳跟往下壓！": "Heels down!", "臉型瘦長、常穿灰色「尼普頓」上衣的硬漢教練，下馬時沉穩低調、有問必答；可是一旦上了馬就像變了一個人，口令簡短、要求嚴格。": "A tough coach with a long face and a gray \"Neptune\" shirt. Calm and helpful off the horse — but on horseback he's a different person: short commands, high standards.", "自動對話框上限已設為 ": "Auto bubble limit set to ", "自動導覽開始，點「停止」可結束": "Auto tour started — tap \"Stop\" to end", "花捲": "Flower Roll", "草地上好舒服～": "The grass feels so nice~", "草間": "Hay Barn", "落葉": "Falling leaves", "蒼蠅走開啦（甩尾）": "Go away, flies (tail swish)", "藍莓巡邏中，一切平安！": "Blueberry on patrol — all clear!", "藍莓最愛叼著球跑跑跑 🎾": "Blueberry loves running with a ball 🎾", "藍莓（紅項圈）": "Blueberry (red collar)", "表演賽開場": "Show opening", "西南角是乾淨的洗手間，打掃阿姨隨時維護。": "Clean restrooms in the southwest corner, kept tidy all day.", "西南角是洗手間，打掃阿姨隨時維護，門口還有洗手台和飲水機。": "Restrooms are in the southwest corner, kept tidy by our cleaner, with sinks and a water fountain outside.", "觀眾席": "Spectator Stand", "觀眾席（沙發區）": "Spectator Stand (Sofa Area)", "觀眾席上大家正在幫學員加油，有時候還會一起做人浪 👏": "Everyone in the stand is cheering for the riders — sometimes they even do a wave 👏", "觀眾席上大家正在為學員加油，還會做人浪喔！": "Everyone in the stand is cheering — they even do the wave!", "觀眾席：高起的平台，鋪綠色地墊，擺著一排排藤椅。上方有鐵皮屋頂和遮陽網，左側有階梯，前面放著回收桶和一排盆栽，圍欄上常掛著馬墊。": "Spectator stand: a raised platform with green matting and rows of rattan chairs, a metal roof and shade net, and potted plants along the front.", "角色": "Characters", "記得拉手煞車、鎖好車門再進園區喔～": "Remember the handbrake and lock your car~", "讓場地隨時都是最佳狀態 ✨": "Keeping the arena in top shape ✨", "豆豆": "Bean", "走 8 字步態練習好有趣！": "Figure-eight practice is so fun!", "走道上的馬兒好可愛，輕輕走過去看牠們～": "The horses along the walkway are adorable — walk by gently~", "走道兩旁都是我的好朋友喔～": "Both sides of the walkway are my friends~", "起霧": "Fog", "起霧了 🌫️": "Foggy 🌫️", "跑完就要去睡覺了": "Bedtime after this run", "跑完要吃晚餐～": "Dinner after the run~", "跟著我的小腳印走～ 🐾": "Follow my paw prints~ 🐾", "跟著我走，帶你逛園區！": "Follow me, I'll show you around!", "跟著節奏，一二一二，SUPER!~": "With the rhythm, one-two, one-two, SUPER!~", "跟著黑狗珍珠逛一圈，還有隱藏彩蛋！🐴": "Tour the park with Pearl the black dog — with hidden surprises! 🐴", "路燈下面散步好舒服": "Strolling under the street lights is lovely", "跳障礙騎手": "Jumping rider", "踏踏小碎步～歡迎來到馬廄！": "Tiny steps~ welcome to the stables!", "蹄也要清乾淨喔": "Clean the hooves too", "載馬拖車可停": "Horse trailers OK", "轉一圈給你看！厲害吧 ✨": "Watch me spin! Cool, right? ✨", "轟隆轟隆在轉的東西": "Something rumbling and spinning", "轟隆轟隆～正在洗馬衣和毛毯 🧺": "Rumble rumble~ washing horse rugs and blankets 🧺", "轟隆轟隆～洗馬衣中 🧺": "Rumble rumble~ washing rugs 🧺", "轟隆隆～整地工作進行中！": "Rumble~ leveling the arena!", "迷你馬": "Mini horses", "這個園區的風景好適合散步！": "This park is perfect for a stroll!", "這台很寶貝的，不要騎我的平衡車": "This one is precious — don't ride my balance scooter", "這是我的房間，歡迎參觀！": "This is my room, come take a look!", "這根乾草特別香，你要聞聞看嗎？": "This hay smells extra good — want a sniff?", "這條走道兩旁都是馬房，走起來很有儀式感！": "Stalls on both sides — walking here feels special!", "這條路邊走邊看風景好舒服～": "Such a nice path for sightseeing~", "這片草特別甜！": "This grass is extra sweet!", "這裡也要刷刷，馬蹄縫要特別乾淨！": "This bit too — the hoof grooves need to be spotless!", "這裡好好拍照 📸": "Great photo spot 📸", "這裡好適合辦生日派對！": "Perfect for a birthday party!", "這裡是客服中心，報到、預約體驗課都在這。旁邊的休息棚可以坐下來喝飲料、看魚缸！": "This is the Service Center, where you check in and book lessons. The lounge next door has drinks and a fish tank!", "這裡無障礙動線很友善 ♿": "Very wheelchair-friendly here ♿", "這裡的空氣好好，來這走走心情都變好了 🌿": "The air here is great — walking here cheers me up 🌿", "這裡的草地好乾淨、好整齊！": "The lawns here are so neat!", "這裡的陽光剛剛好～": "The sunshine here is just right~", "這邊停車好方便～": "Parking here is so easy~", "這間玻璃屋是比賽時裁判看室外場的地方。": "Judges watch the outdoor arena from this glass house during competitions.", "通道": "Walkway", "連點 3 下有驚喜": "Tap 3 times for a surprise", "進室內場前，請先在門口停一下，等教練點頭再進來": "Before entering the indoor arena, wait at the door for the coach's nod", "選單": "Menu", "那匹白馬好漂亮！": "That white horse is gorgeous!", "那匹馬好帥！": "That horse is so handsome!", "那台是我的！不要騎我的平衡車 🚲": "That's mine! Don't ride my balance scooter 🚲", "那邊有隻貓咪在曬太陽～": "There's a cat sunbathing over there~", "那隻黑狗好酷～": "That black dog is so cool~", "都說不要騎我的平衡車了啦！！😭": "I SAID don't ride my balance scooter!! 😭", "鋼骨鐵皮屋頂的開放式室內場，砂地，周圍有白色木板圍欄，門開在南側（靠吊馬樁）。點「隱藏屋頂」可以看內部。": "An open indoor arena with a steel roof, sand footing and white fencing. The door is on the south side by the grooming rail. Tap \"Hide Roofs\" to see inside.", "鏡頭跟隨：": "Camera following: ", "閃電": "Lightning", "開飯囉～乾草來了！🌾": "Dinner's served~ hay is here! 🌾", "阿福": "Lucky Fu", "陪家人來看小馬～": "Here with family to see the ponies~", "障礙跳躍": "Show jumping", "雪球": "Snowball", "雲朵": "Cloud", "需要詢問體驗課嗎？可以加 LINE 找我們！": "Questions about trial lessons? Find us on LINE!", "靠近大門的馬廄。": "Stables near the main gate.", "鞍具室": "Tack Room", "鞍具室收著馬兒的馬鞍、韁繩和各種馬具裝備。": "The tack room holds the horses' saddles, bridles and gear.", "鞍具室收著馬兒的馬鞍、韁繩和各種馬具裝備，每匹馬都有自己的一套喔！": "The tack room holds saddles, bridles and all kinds of horse gear — every horse has its own set!", "韁繩": "Bridles", "音效": "Sound", "音效已開啟": "Sound on", "音效已關閉": "Sound off", "順著毛的方向刷～": "Brush with the grain~", "預約、詢問課程都可以找我們 💬": "Book or ask about lessons with us 💬", "預約諮詢": "Bookings", "風來了，我轉得更快囉～": "Here comes the wind, I'm spinning faster~", "飄呀飄～風景一覽無遺！": "Floating along~ what a view!", "飲水機": "Water fountain", "餵晚餐時間到！": "Dinner feeding time!", "餵食時間": "Feeding time", "餵馬前要先問過工作人員喔，不能亂餵！": "Ask staff before feeding the horses — no random snacks!", "馬具保養": "Tack care", "馬匹後方是盲區，經過請走側面": "Behind a horse is a blind spot — pass by the side", "馬匹的後方是盲區，經過時記得從側面走～": "A horse can't see behind it — walk past from the side~", "馬廄": "Stables", "馬廄的味道好有農場感～": "The stables smell like a real farm~", "馬廄裡的小馬好可愛，每隻都不一樣～": "The ponies in the stables are adorable, each one different~", "馬房一格一格，木板隔間，上半部是木條柵欄門，地上鋪木屑，內有餵飯盆、餵水盆、乾草與馬糞。這是走道東側的一排，緊鄰客服中心旁的房間。": "Wooden stalls with slatted doors, shavings on the floor, feed and water buckets, and hay. This is the east row, next to the Service Center.", "馬房一格一格，木板隔間，上半部是木條柵欄門，地上鋪木屑，內有餵飯盆、餵水盆、乾草與馬糞。這是走道西側的一排，兩排中間是鋪橡膠磚的走道。": "Wooden stalls with slatted doors, shavings on the floor, feed and water buckets, and hay. This is the west row, with a rubber-tiled walkway between.", "馬鞍": "Saddles", "馬鞍墊洗得乾乾淨淨！": "Saddle pads washed spotless!", "馬鞍與馬匹裝備擺放處，位在馬廄走道西側那排的北端，門朝北面向室內場。裡面牆上掛滿皮製馬鞍架，兩側綠色掛板掛著籠頭、轡頭與牽馬繩，還有木頭鞍架、汗墊與刷具提籃。點「隱藏屋頂」可以看到內部。": "Where saddles and horse gear are kept, at the north end of the west stables. Leather saddles, halters, bridles, lead ropes, saddle pads and grooming kits. Tap \"Hide Roofs\" to see inside.", "馬馬好可愛～": "The horses are so cute~", "騎乘時背挺直、眼睛看前方，馬兒會很聽話～": "Sit up straight and look ahead — the horse will listen~", "騎手好穩喔！": "The rider is so steady!", "騎手抓好喔～": "Hold on tight, rider~", "騎手辛苦了～": "Great job, rider~", "騎馬看起來真好玩！": "Riding looks like so much fun!", "體驗課不用自備裝備，現場都有提供！": "No gear needed for trial lessons — we provide everything!", "體驗課名額有限，歡迎先來 LINE 詢問！": "Trial spots are limited — ask us on LINE first!", "體驗課報名": "Trial lesson sign-up", "鬃毛梳順順，上課更有精神～": "Mane combed smooth, ready for class~", "麥芽": "Malt", "黃昏": "Sunset", "黃昏了還是要有精神，SUPER!~ 🌅": "Still full of energy at sunset, SUPER!~ 🌅", "黃昏了，今天課程快結束囉，歡迎預約下次體驗 🌅": "It's evening — classes are wrapping up. Book your next visit! 🌅", "黃昏了，幫小馬卸鞍準備回馬房囉 🌅": "Evening — unsaddling the ponies for the night 🌅", "黃昏了，平衡車也要收好，不要騎我的平衡車 🌅": "Evening — putting the scooter away. Don't ride my balance scooter 🌅", "黃昏了，準備收操吃晚餐囉 🌾": "Evening — cool-down, then dinner 🌾", "黃昏了，燈先打開": "Evening — lights on", "黃昏了，迷你馬也要準備吃晚餐囉 🌾": "Evening — the mini horses are getting dinner too 🌾", "黃昏了，馬兒是不是肚子餓了呢？ 🌾": "Evening — are the horses getting hungry? 🌾", "黃昏吃飽飽，準備散步回馬房囉 🌅": "Full tummy at sunset, strolling back to the stall 🌅", "黃昏微風吹來好舒服～": "The evening breeze feels great~", "黃昏微風吹過來囉 🌅": "Here comes the evening breeze 🌅", "黃昏微風吹過馬廄走道，好舒服～ 🌅": "An evening breeze through the stable walkway~ 🌅", "黃昏整地收工，拖拉機準備停好囉 🌅": "Evening — done leveling, parking the tractor 🌅", "黃昏模式": "Sunset mode", "黃昏水面金光閃閃，錦鯉游得更悠閒了 🌅": "Golden water at sunset, the koi drift lazily 🌅", "黃昏沖涼降溫中，洗完就準備回房吃草囉 🌅": "An evening rinse to cool down, then back for hay 🌅", "黃昏海風吹過來，風車轉得更輕快囉 🌅": "The evening wind picks up — the windmill spins faster 🌅", "黃昏的風好涼好舒服": "The evening wind is so cool", "黃昏看騎馬好舒服～": "Watching riding at sunset is lovely~", "黃昏走道好涼快，陪家人散步看馬兒 🌅": "Cool evening walkway — strolling with family to see the horses 🌅", "黃昏車燈亮起，行車小心喔～": "Headlights on at dusk, drive safe~", "黃昏野餐好浪漫，準備收東西回家囉 🌅": "A romantic sunset picnic — packing up to go home 🌅", "黑珍珠": "Black Pearl", "黑糖": "Brown Sugar", "黑黑的我，晚上請找我的眼睛 👀": "I'm all black — at night, look for my eyes 👀", "默默安靜守在門口～": "Momo quietly guards the gate~", "默默是門口守衛，看起來很酷 🐾": "Momo is the gate guard — looking cool 🐾", "點我切換模式": "Tap to switch mode", "點我開啟 ›": "Tap to open ›", "點點頭跟你打招呼 🐴": "Nodding hello 🐴", "（拖曳畫面可取消）": "(drag the screen to cancel)", "（搖尾巴搖尾巴）": "(wag wag)", "（站著打瞌睡）": "(dozing while standing)", "🌀 脫水機": "🌀 Spin dryer", "🌅 黃昏": "🌅 Sunset", "🌙 夜間": "🌙 Night", "🌤️ 陰影：開": "🌤️ Shadows: on", "🌤️ 陰影：關": "🌤️ Shadows: off", "🌾 精料區": "🌾 Feed area", "🌾 餵食時間！工作人員推著乾草車巡馬房": "🌾 Feeding time! Staff are pushing the hay cart around the stables", "🎉 找到彩蛋 ": "🎉 Found a surprise ", "🎉 表演賽開場！觀眾席歡呼": "🎉 Show time! The crowd is cheering", "🎒 鞍具室門口": "🎒 Tack room door", "🎧 SUPER 教練": "🎧 Coach SUPER", "🎧 戴耳機": "🎧 Headset", "🎧 本田教練": "🎧 Coach Honda", "🏇 室外障礙場邊": "🏇 Outdoor arena side", "🏡 客服中心門口": "🏡 Service Center door", "🏷️ 標籤：開": "🏷️ Labels: on", "🏷️ 標籤：關": "🏷️ Labels: off", "🐕 藍莓和珍珠開始追逐玩耍！": "🐕 Blueberry and Pearl are chasing each other!", "🐕 默默": "🐕 Momo", "🐴 上馬變一個人": "🐴 Different person on horseback", "🐴 本田教練・上馬中": "🐴 Coach Honda · Riding", "🐴 馬兒": "🐴 Horse", "🐾 毛孩": "🐾 Dog", "👓 戴眼鏡": "👓 Glasses", "👕 灰色尼普頓上衣": "👕 Gray Neptune shirt", "💗 最愛粉紅色": "💗 Loves pink", "💬 LINE 預約": "💬 Book on LINE", "🔍 彩蛋 ": "🔍 Surprises ", "🔗 吊馬樁與馬廄走道": "🔗 Grooming rail & stable walkway", "🔭 玻璃屋看室外場": "🔭 Outdoor arena from the judge house", "🕒 自動：": "🕒 Auto: ", "🕒 自動：日間": "🕒 Auto: Day", "🖐️ 手動：": "🖐️ Manual: ", "🚗 導航": "🚗 Directions", "🚩 大門迎賓視角": "🚩 Main gate view", "🚫 沒戴眼鏡": "🚫 No glasses", "🚲 6666 教練": "🚲 Coach 6666", "🚲 守護平衡車": "🚲 Scooter guardian", "🚶 初體驗導覽": "🚶 First-visit tour", "🚶 第一人稱導覽（": "🚶 First-person tour (", "🚻 洗手間": "🚻 Restrooms", "🚿 西側洗馬樁小徑": "🚿 West wash bay path", "🦅 切回鳥瞰": "🦅 Bird's-eye view", "🦆 呱呱": "🦆 Quack", "🧢 黃色帽子": "🧢 Yellow cap", "🧺 洗衣機": "🧺 Washer", "🪑 觀眾席看室內場": "🪑 Indoor arena from the stand", "一": "Mon", "二": "Tue", "三": "Wed", "四": "Thu", "五": "Fri", "六": "Sat", "我叫大饅頭你好❤️": "I'm Big Bun, nice to meet you ❤️", "我叫PlayBoy👋": "I'm PlayBoy 👋", "閃電 ": "Lightning", "3D 元件載入失敗，請確認網路後重新整理。": "3D failed to load. Please check your connection and refresh.", "📍 園區資訊與 LINE 客服": "📍 Park Info & LINE Chat", "💬 LINE 線上客服與聯絡方式": "💬 LINE Chat & Contact", "園區名稱：": "Name: ", "尼普頓馬術創藝園區 Neptune Equestrian": "Neptune Equestrian Park", "LINE 客服帳號：": "LINE ID: ", "聯絡電話：": "Phone: ", "園區地址：": "Address: ", "302 新竹縣竹北市東海里東興路一段 769 巷 66-1 號": "No. 66-1, Ln. 769, Sec. 1, Dongxing Rd., Zhubei City, Hsinchu County 302, Taiwan", "💬 加入 LINE 客服 (@neptune6676)": "💬 Add us on LINE (@neptune6676)", "📋 複製 LINE ID": "📋 Copy LINE ID", "🔗 複製 LINE 連結": "🔗 Copy LINE link", "📞 撥打 0983-666-676": "📞 Call 0983-666-676", "📋 複製電話": "📋 Copy phone", "🗺️ 開啟地圖指引": "🗺️ Open map", "📋 複製地址": "📋 Copy address", "🧭 關鍵設施快速定位（點擊立即前往）": "🧭 Key spots (tap to go)", "🚩 園區大門入口": "🚩 Main gate", "🚗 停車場位置": "🚗 Parking", "🏡 報到與穿防護裝備": "🏡 Check-in & safety gear", "🚻 洗手間（男女廁）": "🚻 Restrooms", "🪑 家長休息觀眾席": "🪑 Family spectator stand", "🎒 鞍具室（馬匹裝備）": "🎒 Tack room (horse gear)", "🔗 吊馬樁（上鞍準備）": "🔗 Grooming rail (saddling)", "🏛️ 室內場（上課場地）": "🏛️ Indoor arena (lessons)", "🎈 園區明星與互動彩蛋（點點看）": "🎈 Park stars & surprises (tap them!)", "全區馬廄小馬 &amp; 廁所旁迷你馬": "Stable ponies & mini horses", "全區馬廄小馬 & 廁所旁迷你馬": "Stable ponies & mini horses", "：每格馬廄的小馬都有不同互動反應，西南角靠近廁所還有超可愛迷你馬！": ": every pony reacts differently, and there are adorable mini horses by the restrooms!", "藍莓": "Blueberry", "（紅項圈）叼著網球；🤍": " (red collar) carries a tennis ball; 🤍", "珍珠": "Pearl", "（綠項圈）走過會留下腳印。連續多點幾下會自我介紹！": " (green collar) leaves paw prints. Tap a few times and they'll introduce themselves!", "現實時間同步": "Real-time sync", "：06:00–16:29 為日間、16:30–18:29 為黃昏、18:30–05:59 為夜間，夜間室內外燈光會自動點亮。": ": 06:00–16:29 day, 16:30–18:29 sunset, 18:30–05:59 night. Lights turn on automatically at night.", "💡 新手入園小提醒": "💡 Tips for first-time visitors", "入園停車與報到：": "Parking & check-in: ", "從東南側大門進入後，車輛可停放於右側停車場，接著步行前往": "Enter through the southeast gate, park on the right, then walk to the ", "報到並穿戴防護背心與安全頭盔。": " to check in and put on a safety vest and helmet.", "飲水與洗手間：": "Water & restrooms: ", "動物安全守則：": "Animal safety: ", "現場有三隻大狗跟我們可愛的馬兒，您跟狗狗不熟請勿摸狗。場內馬匹需有教練指導，才能安全的接觸。": "We have three big dogs and our lovely horses on site. Please don't pet the dogs if you don't know them, and only approach the horses with a coach's guidance.", "經過吊馬樁、洗馬樁與馬廄走道時請放慢腳步、勿從馬匹正後方突然靠近或大聲喧嘩，避免驚嚇到馬匹。": "Walk slowly near the grooming rail, wash bay and stables, and never approach a horse suddenly from behind or make loud noises — it can startle them.", "客服中心東側門口設有飲水機與飲料販賣機；洗手間位於園區西南角（西側長條馬廄南端）。": "There's a water fountain and vending machine by the Service Center; restrooms are in the southwest corner.", "馬匹安全禮儀：": "Horse safety: ", "經過吊馬樁、洗馬樁與馬廄走道時請放慢腳步、勿從馬匹正後方突然靠近或大聲喧嘩。": "Walk slowly near the grooming rail, wash bay and stables. Never approach a horse suddenly from behind or make loud noises.", "我是園區的黑狗": "I'm the park's black dog, ", "第一次來嗎？跟著我的小腳印逛一圈吧！": "First time here? Follow my paw prints!", "🐾 跟珍珠出發（約 2 分鐘）": "🐾 Go with Pearl (about 2 min)", "我自己逛逛": "I'll explore on my own", "園區尋寶 ": "Treasure Hunt ", "園區裡藏著 5 個彩蛋，點點看找出牠們！": "5 surprises are hidden in the park — tap around to find them!", "全部找到就送你優惠碼 🎁": "Find them all for a coupon code 🎁", "繼續找": "Keep looking", "恭喜找到全部彩蛋！": "You found all the surprises!", "出示這組優惠碼給 LINE 客服，預約課程享專屬優惠 🐴": "Show this code to us on LINE for a special lesson discount 🐴", "💬 用 LINE 預約": "💬 Book on LINE", "📋 複製優惠碼": "📋 Copy code", "關閉": "Close", "📸 拍照存圖": "📸 Save photo", "✕ 離開": "✕ Exit", "營業時間": "Hours"};
           var keys = Object.keys(D).sort(function (a, b) { return b.length - a.length; });
           var CJK = /[\u3400-\u9fff]/;
           /* 文字翻譯：先整句對照，找不到再逐段替換（例如「我叫」+名字） */
@@ -8205,6 +8472,28 @@
 
       var v = new THREE.Vector3();
       var prevLoopMs = null;
+      /* ===== v68：玻璃屋不再當成介紹區（建築保留，不顯示標籤、點了不跳介紹）；新增文字的英文翻譯 ===== */
+      try {
+        (function () {
+          var gi = zones.indexOf(glass); if (gi >= 0) zones.splice(gi, 1);
+          if (glass.lab && glass.lab.parentNode) glass.lab.parentNode.removeChild(glass.lab);
+          for (var i = pickable.length - 1; i >= 0; i--) { if (pickable[i].userData && pickable[i].userData.z === glass) pickable.splice(i, 1); }
+          var D = window.__EN_ALL; if (!D) return;
+          var add = {
+            '跟著馬兒跑一圈！🐾': 'Follow the horses for a lap! 🐾', '看我也來跳障礙！🐾': 'Watch me jump too! 🐾', '等馬兒先跑過去～': 'Waiting for the horses to pass~', '嘿咻～飛越障礙！': 'Hup! Over the jump!',
+            '跑完一圈！汪汪～轉個圈給你看 ✨': 'Lap done! Woof~ here\'s a spin ✨', '全部飛過去了！我也是跳障礙高手 🏆': 'Cleared them all! I\'m a show jumper too 🏆',
+            '西南角是洗手間，男女各一間，另外還附設一間淋浴間。': 'The restrooms are in the southwest corner — one for men, one for women, plus a shower room.',
+            '有屋頂的室內場，鋪著進口白沙，還有兩座大型直升機風扇幫忙降溫。': 'The covered indoor arena, with imported white sand and two big helicopter fans to keep it cool.',
+            '室外場比室內場大 2.5 倍，辦賽事、練跳障礙，晚上也能騎乘。': 'The outdoor arena is 2.5 times bigger than the indoor one — for shows, jumping practice and night riding.',
+            '🎵 背景音樂與音效已開啟': '🎵 Music & sound on', '🔇 背景音樂與音效已關閉': '🔇 Music & sound off', '🎵 背景音樂已開啟，可在「選單 → 音效」關閉': '🎵 Music on — turn it off under Menu → Sound', '🎵 背景音樂已開啟，右側「音效」按鈕可關閉': '🎵 Music on — use the Sound button on the right to turn it off',
+            '男女各一間': 'Men & women', '🚿 淋浴間': '🚿 Shower room', '🛋️ 沙發區': '🛋️ Sofa seating', '進口白沙': 'Imported white sand', '直升機風扇': 'HVLS fans',
+            '馬用洗衣機': 'Rug washing machine', '稻田景觀': 'Rice field view', '賽事場地': 'Competition venue', '夜間騎乘': 'Night riding', '專屬電風扇': 'Fan in every stall', '水霧降溫': 'Misting system', '馬術用品': 'Equestrian shop',
+            '導覽小島上的裝飾風景：一片片花圃、草叢與櫻花、楓樹、白樺等樹木，很適合拍照！': 'Decorative scenery on the island: flower beds, grass and cherry, maple and birch trees — a great photo spot!'
+          };
+          Object.keys(add).forEach(function (k) { if (!D[k]) D[k] = add[k]; });
+        })();
+      } catch (e) { console.warn('v68', e); }
+
       var simT = 0;
       function loop(t) {
         try { __loopBody(t); } catch (e) { if (!window.__loopErr) { window.__loopErr = 1; console.warn('loop', e); } try { renderer.render(scene, cam); } catch (e2) { } }
@@ -8305,7 +8594,7 @@
           u2.legs[1].rotation.x = Math.max(0, Math.cos(s * 2.8)) * 0.3;
           hearts.forEach(function (ht, hi) {
             var prog = (s * 0.65 + hi * 0.25) % 1;
-            ht.position.set(-1.65 + Math.sin(s * 3.5 + hi) * 0.08, Y + 0.68 + prog * 0.45, 3.2 + Math.cos(s * 2.5 + hi) * 0.06);
+            ht.position.set(-1.623 + Math.sin(s * 3.5 + hi) * 0.06, Y + 0.62 + prog * 0.17, 3.2 + Math.cos(s * 2.5 + hi) * 0.06); /* v68：愛心飄到屋頂下就消失，不穿過屋頂 */
             var scH = Math.sin(prog * Math.PI) * 1.1;
             ht.scale.set(scH, scH, scH);
           });
