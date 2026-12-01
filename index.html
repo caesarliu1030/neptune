@@ -1305,7 +1305,7 @@
       <div class="w-full max-w-7xl mx-auto px-4 text-center space-y-1">
         <div>尼普頓馬術創藝園區 Neptune Equestrian | 新竹縣竹北市東海里東興路一段769巷66-1號</div>
         <div>預約專線：0983 666 676</div>
-        <div class="text-stone-500">版本：v6（編輯課程可刪除）</div>
+        <div class="text-stone-500">版本：v8（教練大課表備註下方加顯示上課時段）</div>
       </div>
     </footer>
   </div>
@@ -4408,6 +4408,7 @@
                   ${bookingMultiLine(b)}
                   <div class="text-[9px] text-stone-500 truncate">${esc(phoneFor(b.memberPhone))}</div>
                   ${bookingNoteHtml(b)}
+                  <div class="text-[10px] text-stone-500 font-bold mt-0.5">⏰ ${esc(s.time)} 的課</div>
                 </td>
               `;
             } else {
