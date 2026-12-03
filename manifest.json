@@ -1,0 +1,13 @@
+{
+  "name": "\u5c3c\u666e\u9813\u99ac\u8853\u5275\u85dd\u5712\u5340",
+  "short_name": "\u5c3c\u666e\u9813\u99ac\u8853",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#1e3a2f",
+  "theme_color": "#1e3a2f",
+  "icons": [
+    { "src": "/pwa_icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/pwa_icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

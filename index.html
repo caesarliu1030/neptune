@@ -515,6 +515,13 @@
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>尼普頓馬術創藝園區 Neptune Equestrian</title>
+  <!-- 網頁推播通知／加入主畫面：manifest.json、sw.js、icons 需放在網站根目錄 -->
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#1e3a2f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="尼普頓馬術">
+  <link rel="apple-touch-icon" href="/pwa_icons/icon-192.png">
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- FontAwesome 圖示庫 -->
@@ -591,7 +598,7 @@
   <!-- ========================================== -->
   <div id="app-authenticated-screen" class="hidden flex-1 w-full flex flex-col">
     <!-- 頂部導覽列 -->
-    <header class="bg-stone-900 text-white shadow-md sticky top-0 z-40 w-full">
+    <header class="bg-stone-900 text-white shadow-md sticky top-0 z-40 w-full" style="padding-top: env(safe-area-inset-top);">
       <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center space-x-2.5">
           <div class="w-9 h-9 rounded-full bg-amber-600 text-white flex items-center justify-center font-bold text-lg shadow">N</div>
@@ -611,6 +618,14 @@
             <button onclick="switchView('service')" id="nav-btn-service" class="px-1.5 sm:px-2 py-1 rounded font-bold text-stone-300">客服</button>
           </div>
 
+          <button id="btn-push-toggle" onclick="togglePushNotifications()" class="hidden text-[10px] sm:text-xs bg-stone-700 hover:bg-stone-600 px-2 sm:px-2.5 py-1 rounded border border-stone-600 transition flex items-center space-x-1" title="開啟此裝置的推播通知">
+            <i class="fa-solid fa-bell"></i>
+            <span class="hidden sm:inline" id="btn-push-toggle-label">開啟通知</span>
+          </button>
+          <button id="btn-push-test" onclick="sendTestPush()" class="hidden text-[10px] sm:text-xs bg-amber-700 hover:bg-amber-600 px-2 sm:px-2.5 py-1 rounded border border-amber-600 transition flex items-center space-x-1" title="發送一則測試通知給自己">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span class="hidden sm:inline">測試通知</span>
+          </button>
           <span id="role-badge" class="px-2 py-1 rounded text-[10px] sm:text-xs font-semibold bg-emerald-800 text-emerald-100 truncate max-w-[110px] sm:max-w-none">會員視角</span>
           <button onclick="handleUserLogout()" class="text-[10px] sm:text-xs bg-red-800/80 hover:bg-red-700 px-2 sm:px-2.5 py-1 rounded border border-red-600 transition flex items-center space-x-1">
             <i class="fa-solid fa-right-from-bracket"></i>
@@ -844,6 +859,9 @@
           <button onclick="switchCoachTab('tasks')" id="coach-tab-tasks" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-stone-600 border hover:bg-stone-50 flex items-center gap-1.5">
             <i class="fa-solid fa-list-check"></i> 📋 日常營運工作
           </button>
+          <button onclick="switchCoachTab('cashflow')" id="coach-tab-cashflow" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-stone-600 border hover:bg-stone-50 flex items-center gap-1.5">
+            💵 課堂現金流
+          </button>
         </div>
 
         <!-- 教練子視圖 C: 本週大課表 (日期 > 教練 > 會員/馬匹；縱軸為時間) -->
@@ -875,11 +893,7 @@
             <button type="button" onclick="setAdminStatsRange('month')" id="admin-stats-range-month" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-stone-900 text-white">本月</button>
             <button type="button" onclick="setAdminStatsRange('today')" id="admin-stats-range-today" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-stone-600 border hover:bg-stone-50">本日</button>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-4 bg-stone-50 p-3 sm:p-4 rounded-xl border border-stone-200">
-            <div class="bg-white p-3 rounded-lg shadow-sm border border-stone-200">
-              <span class="text-[11px] text-stone-500 font-bold block" id="stat-title-lessons">本月結課堂數</span>
-              <div class="text-xl sm:text-2xl font-black text-stone-800 mt-0.5" id="coach-stat-lessons">0 場</div>
-            </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-4 bg-stone-50 p-3 sm:p-4 rounded-xl border border-stone-200">
             <div class="bg-white p-3 rounded-lg shadow-sm border border-stone-200">
               <span class="text-[11px] text-stone-500 font-bold block" id="stat-title-deductions">本月實扣點數</span>
               <div class="text-xl sm:text-2xl font-black text-amber-600 mt-0.5" id="coach-stat-deductions">0.0 堂點</div>
@@ -930,6 +944,9 @@
           </div>
         </div>
 
+        <!-- 教練子視圖 D: 課堂現金流 -->
+        <div id="coach-sub-cashflow" class="hidden space-y-3"><div id="cf-host-C"></div></div>
+
       </div>
 
       <!-- ========================================== -->
@@ -953,6 +970,7 @@
           <button onclick="switchAdminTab('consents')" id="admin-tab-consents" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-stone-600 border">📄 同意書</button>
           <button onclick="switchAdminTab('leaves')" id="admin-tab-leaves" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-stone-600 border">🗓️ 教練請假</button>
           <button onclick="switchAdminTab('logs')" id="admin-tab-logs" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-stone-600 border">🔐 登入紀錄</button>
+          <button onclick="switchAdminTab('devices')" id="admin-tab-devices" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-stone-600 border">🔔 裝置通知綁定</button>
         </div>
 
         <div id="admin-sec-pending" class="hidden space-y-3">
@@ -1218,6 +1236,37 @@
           <div id="logs-pager"></div>
         </div>
 
+        <div id="admin-sec-devices" class="hidden space-y-3">
+          <div class="bg-white border border-stone-200 rounded-xl p-3 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-stone-800">🔔 裝置通知綁定明細</h4>
+                <p class="text-[11px] text-stone-500 mt-0.5">哪個帳號、在哪個裝置上已開啟網頁推播通知。教練/客服各自登入並按「開啟通知」後會自動出現在這裡。</p>
+              </div>
+              <button type="button" onclick="loadDeviceBindings()" class="text-xs border rounded-lg px-2.5 py-1.5 font-bold text-stone-600 hover:bg-stone-50">重新載入</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <input type="text" id="devices-q" placeholder="搜尋姓名 / 帳號" oninput="renderDeviceBindings()" class="border rounded-lg px-3 py-1.5 text-xs w-full sm:w-52">
+              <select id="devices-role" onchange="renderDeviceBindings()" class="border rounded-lg px-2 py-1.5 text-xs bg-stone-50">
+                <option value="">全部身分</option><option value="admin">最高管理員</option><option value="coach">教練</option><option value="service">客服</option>
+              </select>
+              <label class="flex items-center gap-1 text-[11px] text-stone-600 font-bold ml-auto">
+                <input type="checkbox" id="devices-stale-only" onchange="renderDeviceBindings()"> 只看超過 30 天未重新綁定
+              </label>
+            </div>
+            <div id="devices-summary" class="text-[11px] text-stone-500"></div>
+          </div>
+          <div id="devices-warn" class="hidden bg-red-50 border border-red-200 rounded-lg p-3 text-xs text-red-700 font-bold">尚未啟用：請先在 Supabase 執行 migration_push_subscriptions.sql。</div>
+          <div class="bg-white rounded-xl shadow-sm border border-stone-200 overflow-hidden">
+            <div class="w-full overflow-x-auto touch-scroll">
+              <table class="w-full text-left text-xs min-w-[680px]">
+                <thead class="bg-stone-50 text-stone-600 border-b"><tr><th class="p-2.5">身分</th><th class="p-2.5">姓名/帳號</th><th class="p-2.5">裝置（瀏覽器資訊）</th><th class="p-2.5">綁定時間</th><th class="p-2.5 text-right">操作</th></tr></thead>
+                <tbody id="admin-devices-tbody" class="divide-y divide-stone-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
         <div id="admin-sec-leaves" class="hidden space-y-3">
           <div class="flex flex-wrap justify-between items-center gap-2">
             <div>
@@ -1305,7 +1354,7 @@
       <div class="w-full max-w-7xl mx-auto px-4 text-center space-y-1">
         <div>尼普頓馬術創藝園區 Neptune Equestrian | 新竹縣竹北市東海里東興路一段769巷66-1號</div>
         <div>預約專線：0983 666 676</div>
-        <div class="text-stone-500">版本：v8（教練大課表備註下方加顯示上課時段）</div>
+        <div class="text-stone-500">版本：v20（修正頂部導覽列被部分機型瀏海/動態島遮住無法點擊的問題）</div>
       </div>
     </footer>
   </div>
@@ -1333,6 +1382,22 @@
       <div class="flex justify-end gap-2 pt-1">
         <button onclick="closeModal('modal-delete-member')" class="px-3 py-1.5 border rounded text-xs">取消</button>
         <button id="delete-member-btn" onclick="submitDeleteMember()" class="px-4 py-1.5 bg-red-600 text-white rounded text-xs font-bold disabled:opacity-50">確定</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-cell-note" class="fixed inset-0 bg-black/60 z-[65] flex items-center justify-center p-3 hidden">
+    <div class="bg-white rounded-2xl w-full max-w-sm p-5 space-y-3 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b pb-2"><h3 class="font-bold text-base text-stone-900">📌 格內備忘（不是課程）</h3><button onclick="closeModal('modal-cell-note')" class="text-stone-400"><i class="fa-solid fa-xmark"></i></button></div>
+      <div id="cn-info" class="bg-stone-50 border rounded-lg p-2.5 text-xs text-stone-700 leading-relaxed font-bold"></div>
+      <div><label class="block text-xs font-bold text-stone-700 mb-1">備忘內容</label><textarea id="cn-text" maxlength="200" rows="3" class="w-full border rounded-lg p-2 text-sm" placeholder="例如：保留給貴賓、馬匹整理中…（只有最高權限看得到可以編輯，其他人看得到內容）"></textarea></div>
+      <div id="cn-meta" class="text-[10px] text-stone-400"></div>
+      <div id="cn-err" class="hidden text-xs text-red-600 font-bold"></div>
+      <div class="flex justify-between gap-2 pt-1">
+        <button id="cn-del" onclick="deleteCellNote()" class="hidden px-3 py-1.5 border border-red-300 text-red-700 rounded text-xs font-bold">刪除備忘</button>
+        <span class="flex-1"></span>
+        <button onclick="closeModal('modal-cell-note')" class="px-3 py-1.5 border rounded text-xs">取消</button>
+        <button id="cn-save" onclick="saveCellNote()" class="px-4 py-1.5 bg-stone-900 text-white rounded text-xs font-bold disabled:opacity-50">儲存</button>
       </div>
     </div>
   </div>
@@ -1623,7 +1688,7 @@
         </div>
       </div>
       <div class="flex justify-between items-center gap-2 pt-2 border-t">
-        <button type="button" onclick="deleteLessonFromEdit()" class="px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded text-xs font-bold"><i class="fa-solid fa-trash-can mr-1"></i>刪除課程</button>
+        <button type="button" id="admin-edit-book-delete-btn" onclick="deleteLessonFromEdit()" class="px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded text-xs font-bold"><i class="fa-solid fa-trash-can mr-1"></i>刪除課程</button>
         <div class="flex space-x-2">
         <button onclick="closeModal('modal-admin-edit-booking')" class="px-3 py-1.5 border rounded text-xs">取消</button>
         <button onclick="saveAdminEditBooking()" class="px-4 py-1.5 bg-stone-900 text-white rounded text-xs font-bold">儲存修改</button>
@@ -2420,7 +2485,8 @@
     }
     ['click', 'keydown', 'touchstart'].forEach(ev => document.addEventListener(ev, touchActivity, { passive: true }));
     setInterval(() => {
-      if (currentUser && currentUser.role !== 'checkin' && Date.now() - lastActivity > SESSION_IDLE_MS) doLogout('閒置過久，已自動登出，請重新登入。');
+      // 已綁定通知（已訂閱推播）的裝置不受閒置逾時自動登出影響
+      if (currentUser && currentUser.role !== 'checkin' && !pushDeviceBound && Date.now() - lastActivity > SESSION_IDLE_MS) doLogout('閒置過久，已自動登出，請重新登入。');
     }, 15000);
 
     // 報到頁：保持登入並每 60 秒自動更新今日課程
@@ -2465,6 +2531,7 @@
         switcher.classList.add('hidden');
         switchView(user.role);
       }
+      refreshPushButtonUI();
     }
 
     let loginBusy = false;
@@ -3791,7 +3858,7 @@
     function switchAdminTab(tabName) {
       currentAdminTab = tabName;
       renderCoachHorseToday('admin-horse-today');
-      ['pending', 'owner-log', 'schedule', 'members', 'horses-coaches', 'payroll', 'stats', 'export', 'incidents', 'cashflow', 'consents', 'leaves', 'logs'].forEach(t => {
+      ['pending', 'owner-log', 'schedule', 'members', 'horses-coaches', 'payroll', 'stats', 'export', 'incidents', 'cashflow', 'consents', 'leaves', 'logs', 'devices'].forEach(t => {
         const sec = document.getElementById(`admin-sec-${t}`);
         const tabBtn = document.getElementById(`admin-tab-${t}`);
         if (sec) sec.classList.add('hidden');
@@ -3817,6 +3884,7 @@
       if (tabName === 'incidents') renderIncidents('A');
       if (tabName === 'cashflow') renderCashflow('A');
       if (tabName === 'export') renderExportPage();
+      if (tabName === 'devices') loadDeviceBindings();
     }
 
     // 今日各馬匹預計上課堂數（教練／客服／報到／最高權限頁面最上方共用；可依馬匹分類篩選）
@@ -3922,13 +3990,14 @@
       renderCoachHorseToday();
       const ON = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-stone-900 text-white flex items-center gap-1.5';
       const OFF = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-stone-600 border hover:bg-stone-50 flex items-center gap-1.5';
-      ['schedule', 'week', 'incidents', 'tasks'].forEach(t => {
+      ['schedule', 'week', 'incidents', 'tasks', 'cashflow'].forEach(t => {
         document.getElementById(`coach-sub-${t}`).classList.toggle('hidden', t !== tab);
         document.getElementById(`coach-tab-${t}`).className = t === tab ? ON : OFF;
       });
       if (tab === 'schedule') renderTimetableMatrix();
       else if (tab === 'week') renderWeekMatrix();
       else if (tab === 'incidents') renderIncidents('C');
+      else if (tab === 'cashflow') renderCashflow('C');
       else renderDailyTasks();
     }
 
@@ -4285,16 +4354,13 @@
       const coachObj = coaches.find(c => c.id === coachId) || coaches[0];
       const finished = bookings.filter(b => b.coachId === coachObj.id && b.status === '已結課' && b.date.startsWith(currentMonth));
       
-      const lessonCount = finished.length;
       let totalDeductions = 0;
       finished.forEach(b => { totalDeductions += (b.actualCost || 0); });
       const totalSalary = Math.round(totalDeductions * coachObj.payPerLesson);
 
-      document.getElementById('stat-title-lessons').textContent = '本月個人結課';
       document.getElementById('stat-title-deductions').textContent = '本月個人實扣';
       document.getElementById('stat-title-salary').textContent = '預估拆帳薪資';
 
-      document.getElementById('coach-stat-lessons').innerHTML = `${lessonCount} <span class="text-xs font-normal text-stone-500">場</span>`;
       document.getElementById('coach-stat-deductions').innerHTML = `${totalDeductions.toFixed(1)} <span class="text-xs font-normal text-stone-500">堂點</span>`;
       document.getElementById('coach-stat-salary').textContent = `NT$ ${totalSalary.toLocaleString()}`;
     }
@@ -4315,11 +4381,9 @@
       const currentMonth = today.slice(0, 7);
       const finished = bookings.filter(b => b.status === '已結課' && (isToday ? b.date === today : b.date.startsWith(currentMonth)));
       
-      const lessonCount = finished.length;
       let totalDeductions = 0;
       finished.forEach(b => { totalDeductions += (b.actualCost || 0); });
 
-      document.getElementById('stat-title-lessons').textContent = isToday ? '全場今日結課' : '全場總結課';
       document.getElementById('stat-title-deductions').textContent = isToday ? '全場今日實扣點數' : '全場實扣點數';
       document.getElementById('stat-title-salary').textContent = isToday ? '全場今日薪資總額' : '全場薪資總額';
 
@@ -4329,7 +4393,6 @@
         totalOverallSalary += Math.round((b.actualCost || 0) * (c ? c.payPerLesson : 800));
       });
 
-      document.getElementById('coach-stat-lessons').innerHTML = `${lessonCount} <span class="text-xs font-normal text-stone-500">場</span>`;
       document.getElementById('coach-stat-deductions').innerHTML = `${totalDeductions.toFixed(1)} <span class="text-xs font-normal text-stone-500">堂點</span>`;
       document.getElementById('coach-stat-salary').textContent = `NT$ ${totalOverallSalary.toLocaleString()}`;
     }
@@ -4413,9 +4476,18 @@
               `;
             } else {
               // 最高權限：點空白時段，直接開啟該時段的手動新增課程視窗
-              rowHtml += (!pfx && currentUser && currentUser.role === 'admin' && curDate >= todayStr())
-                ? `<td class="p-2 border border-stone-200 text-center text-stone-300 timetable-cell cursor-pointer hover:bg-amber-50 hover:text-amber-600 group" title="點一下新增課程" onclick="openAdminCreateBookingFromCell('${sid(curDate)}', '${String(s.time).replace(/[^0-9:]/g,'')}', '${sid(c.id)}')"><span class="group-hover:hidden">空</span><span class="hidden group-hover:inline font-bold">＋ 新增</span></td>`
-                : `<td class="p-2 border border-stone-200 text-center text-stone-300 timetable-cell">空</td>`;
+              {
+                const canBook = !pfx && currentUser && (currentUser.role === 'admin' || currentUser.role === 'coach') && curDate >= todayStr();
+                const cn = cellNoteOf(curDate, s.time, c.id);
+                if (canBook) {
+                  const noteHtml = cn && cn.note ? `<div class="mt-1 text-sm sm:text-base font-black text-red-600 leading-snug break-words whitespace-normal group-hover:hidden">📌 ${esc(cn.note)}</div>` : '';
+                  const pencilBtn = currentUser.role === 'admin' ? `<button type="button" onclick="event.stopPropagation(); openCellNoteModal('${sid(curDate)}','${String(s.time).replace(/[^0-9:]/g,'')}','${sid(c.id)}')" class="absolute top-0.5 right-0.5 text-[10px] text-stone-400 hover:text-amber-600" title="新增/編輯備忘（不會建立課程）">📝</button>` : '';
+                  rowHtml += `<td class="p-2 border border-stone-200 text-center text-stone-300 timetable-cell cursor-pointer hover:bg-amber-50 hover:text-amber-600 group relative" title="點一下新增課程" onclick="openAdminCreateBookingFromCell('${sid(curDate)}', '${String(s.time).replace(/[^0-9:]/g,'')}', '${sid(c.id)}')"><span class="group-hover:hidden">${cn && cn.note ? '' : '空'}</span>${noteHtml}<span class="hidden group-hover:inline font-bold">＋ 新增</span>${pencilBtn}</td>`;
+                } else {
+                  const noteHtml = cn && cn.note ? `<div class="mt-1 text-sm sm:text-base font-black text-red-600 leading-snug break-words whitespace-normal">📌 ${esc(cn.note)}</div>` : '';
+                  rowHtml += `<td class="p-2 border border-stone-200 text-center text-stone-300 timetable-cell">${cn && cn.note ? noteHtml : '空'}</td>`;
+                }
+              }
             }
           }
         });
@@ -4427,9 +4499,12 @@
 
     function handleTimetableCellClick(bookingId, lessonCoachId) {
       if (!currentUser) return;
-      // 教練可互相核銷彼此的課堂
       const bk = bookings.find(x => x.id === bookingId);
-      if (currentUser.role === 'coach') { if (bk && pendingPick(bk) && bk.horsePick === '自選') openCoachPickHorse(bookingId); return; } // 教練端只看課表；唯「自選馬」課堂可由教練指定馬匹
+      if (currentUser.role === 'coach') {
+        if (bk && pendingPick(bk) && bk.horsePick === '自選') { openCoachPickHorse(bookingId); return; }   // 自選馬課堂：教練指定馬匹
+        openAdminEditBookingModal(bookingId);   // 其餘課堂：教練可修改課程資訊（馬匹、時間等），但不能改學員
+        return;
+      }
       if (currentUser.role === 'admin') { openAdminEditBookingModal(bookingId); return; }
     }
 
@@ -4463,14 +4538,22 @@
 
     let activeAdminEditBookingId = null;
     function openAdminEditBookingModal(bookingId) {
-      if (!requireRole('admin')) return;
+      if (!requireRole('admin', 'coach')) return;
       const b = bookings.find(item => item.id === bookingId);
       if (!b) return;
       activeAdminEditBookingId = bookingId;
 
       document.getElementById('admin-edit-book-id').textContent = b.id;
       const memSel = document.getElementById('admin-edit-book-member');
-      memSel.innerHTML = members.map(m => `<option value="${esc(m.id)}" ${m.id === b.memberId ? 'selected' : ''}>${esc(m.name)}</option>`).join('');
+      if (currentUser.role === 'coach') {
+        // 教練可修改課程資訊（馬匹、時間等），但不能改學員、不能刪除課程：只顯示目前學員、鎖定下拉選單，並隱藏刪除按鈕
+        memSel.innerHTML = `<option value="${esc(b.memberId)}" selected>${esc(b.memberName)}</option>`;
+        memSel.disabled = true;
+      } else {
+        memSel.innerHTML = members.map(m => `<option value="${esc(m.id)}" ${m.id === b.memberId ? 'selected' : ''}>${esc(m.name)}</option>`).join('');
+        memSel.disabled = false;
+      }
+      { const delBtn = document.getElementById('admin-edit-book-delete-btn'); if (delBtn) delBtn.classList.toggle('hidden', currentUser.role !== 'admin'); }
       document.getElementById('admin-edit-book-date').value = b.date;
       const slotSel = document.getElementById('admin-edit-book-slot');
       slotSel.innerHTML = TIME_SLOTS.map(s => `<option value="${esc(s.time)}" ${s.time === b.slot ? 'selected' : ''}>${esc(s.time)}</option>`).join('');
@@ -4492,12 +4575,18 @@
     }
 
     async function saveAdminEditBooking() {
-      if (!requireRole('admin')) return;
+      if (!requireRole('admin', 'coach')) return;
       const { error } = await sb.rpc('edit_lesson', { p_booking: activeAdminEditBookingId, p_member: document.getElementById('admin-edit-book-member').value, p_date: document.getElementById('admin-edit-book-date').value,
         p_slot: document.getElementById('admin-edit-book-slot').value, p_course: document.getElementById('admin-edit-book-course').value, p_coach: document.getElementById('admin-edit-book-coach').value, p_horse: horseIdOf(document.getElementById('admin-edit-book-horse').value), p_level: document.getElementById('admin-edit-book-level').value, p_flex: Number(document.getElementById('admin-edit-book-flex').value || 0), p_slots: document.getElementById('admin-edit-book-course').value === '特殊活動' ? Array.from(document.getElementById('admin-edit-book-slot').selectedOptions).map(o=>o.value).filter(v=>v[0]!=='_') : null, p_coaches: document.getElementById('admin-edit-book-course').value === '特殊活動' ? Array.from(document.getElementById('admin-edit-book-coach').selectedOptions).map(o=>o.value).filter(v=>v[0]!=='_') : null, p_horses: document.getElementById('admin-edit-book-course').value === '特殊活動' ? Array.from(document.getElementById('admin-edit-book-horse').selectedOptions).map(o=>o.value).filter(v=>v[0]!=='_') : null, p_note: document.getElementById('admin-edit-book-note').value.trim().slice(0, 500) });
       if (error) { alert(error.message); return; }
       { const hv = document.getElementById('admin-edit-book-horse').value, isSp = document.getElementById('admin-edit-book-course').value === '特殊活動';
         const e2 = await saveHorsePick(activeAdminEditBookingId, isSp ? null : horsePickOf(hv)); if (e2 && (horsePickOf(hv))) alert('⚠ 內容已更新，但「' + horsePickOf(hv) + '」標記失敗：' + e2); }
+      // 規則②：課程修改通知（無日期限制，通知教練/客服/最高權限，排除操作者本人）
+      { const mName = (members.find(m => m.id === document.getElementById('admin-edit-book-member').value) || {}).name || '';
+        const isSp = document.getElementById('admin-edit-book-course').value === '特殊活動';
+        const slotTxt = isSp ? Array.from(document.getElementById('admin-edit-book-slot').selectedOptions).map(o => o.value).join('、') : document.getElementById('admin-edit-book-slot').value;
+        notifyCourseEvent(selectedCoachIds('admin-edit-book-course', 'admin-edit-book-coach'), '✏️ 課程內容已更新',
+          `您 ${document.getElementById('admin-edit-book-date').value} ${slotTxt} ${mName}的課程內容已更新`, '/'); }
       await loadAll();
       alert('預約內容已更新！');
       closeModal('modal-admin-edit-booking');
@@ -4530,7 +4619,7 @@
 
     // 從大課表點空白時段開啟：日期、時段、教練都先帶入，只要再選學員
     function openAdminCreateBookingFromCell(date, slot, coachId) {
-      if (!requireRole('admin')) return;
+      if (!requireRole('admin', 'coach')) return;
       openAdminCreateBookingModal();
       document.getElementById('admin-book-date').value = date;
       document.getElementById('admin-book-slot').value = slot;
@@ -4542,20 +4631,29 @@
       const si = document.getElementById('admin-book-member-search'); if (si) si.focus();
     }
     // 學員下拉選單：可用姓名或電話搜尋（電話可輸入部分數字）
+    // 教練搜尋學員：必須完整輸入姓名或完整電話才會顯示結果（避免瀏覽整份會員清單），且顯示時姓名/電話中間遮罩
     function filterAdminBookMembers(reset) {
       const sel = document.getElementById('admin-book-member'), hint = document.getElementById('admin-book-member-hint');
+      const isCoach = currentUser && currentUser.role === 'coach';
       const q = document.getElementById('admin-book-member-search').value.trim().toLowerCase(), qd = q.replace(/\D/g, '');
       const prev = reset ? '' : sel.value;
-      const list = members.filter(m => !q || m.name.toLowerCase().includes(q) || (qd.length >= 2 && String(m.phone).replace(/\D/g, '').includes(qd)) || String(m.username).toLowerCase().includes(q));
-      sel.innerHTML = '<option value="">— 請搜尋或選擇學員 —</option>' + list.map(m => `<option value="${esc(m.id)}">${esc(m.name)}${m.phone ? '｜' + esc(m.phone) : ''} (${esc(m.balance)}堂)</option>`).join('');
+      let list;
+      if (isCoach) {
+        list = !q ? [] : members.filter(m => m.name.trim().toLowerCase() === q || (qd.length >= 8 && String(m.phone).replace(/\D/g, '') === qd));
+      } else {
+        list = members.filter(m => !q || m.name.toLowerCase().includes(q) || (qd.length >= 2 && String(m.phone).replace(/\D/g, '').includes(qd)) || String(m.username).toLowerCase().includes(q));
+      }
+      sel.innerHTML = '<option value="">— 請搜尋或選擇學員 —</option>' + list.map(m => `<option value="${esc(m.id)}">${esc(isCoach ? maskName(m.name) : m.name)}${m.phone ? '｜' + esc(isCoach ? maskPhone(m.phone) : m.phone) : ''} (${esc(m.balance)}堂)</option>`).join('');
       if (prev && list.some(m => m.id === prev)) sel.value = prev;
       else if (q && list.length === 1) sel.value = list[0].id;       // 只剩一位就直接選好
-      hint.textContent = q ? (list.length ? `找到 ${list.length} 位` : '找不到符合的學員') : `共 ${members.length} 位學員，可輸入姓名或電話搜尋`;
+      hint.textContent = isCoach
+        ? (q ? (list.length ? `找到 ${list.length} 位` : '請輸入完整姓名或完整電話才能搜尋到會員') : '請輸入完整姓名或完整電話搜尋學員')
+        : (q ? (list.length ? `找到 ${list.length} 位` : '找不到符合的學員') : `共 ${members.length} 位學員，可輸入姓名或電話搜尋`);
       applyMemberDefaultCoach();
     }
     let adminBookCoachLocked = false;
     function openAdminCreateBookingModal() {
-      if (!requireRole('admin')) return;
+      if (!requireRole('admin', 'coach')) return;
       adminBookCoachLocked = false;
       document.getElementById('admin-book-member-search').value = '';
       filterAdminBookMembers(true);
@@ -4572,7 +4670,7 @@
     }
 
     async function submitAdminCreateBooking() {
-      if (!requireRole('admin')) return;
+      if (!requireRole('admin', 'coach')) return;
       if (!document.getElementById('admin-book-member').value) { alert('請先搜尋並選擇學員！'); return; }
       if (document.getElementById('admin-book-recur').checked) return submitRecurringBooking();
       if(document.getElementById('admin-book-course').value==='特殊活動' && (!document.getElementById('admin-book-slot').selectedOptions.length || !document.getElementById('admin-book-coach').selectedOptions.length || !document.getElementById('admin-book-horse').selectedOptions.length)){alert('特殊活動請至少選擇一個時段、一位教練及一匹馬。');return;}
@@ -4580,6 +4678,14 @@
         p_course: document.getElementById('admin-book-course').value, p_coach: document.getElementById('admin-book-coach').value, p_horse: horseIdOf(document.getElementById('admin-book-horse').value), p_level: document.getElementById('admin-book-level').value, p_flex: Number(document.getElementById('admin-book-flex').value||0), p_slots: document.getElementById('admin-book-course').value==='特殊活動'?Array.from(document.getElementById('admin-book-slot').selectedOptions).map(o=>o.value).filter(v=>v[0]!=='_'):null, p_coaches: document.getElementById('admin-book-course').value==='特殊活動'?Array.from(document.getElementById('admin-book-coach').selectedOptions).map(o=>o.value).filter(v=>v[0]!=='_'):null, p_horses: document.getElementById('admin-book-course').value==='特殊活動'?Array.from(document.getElementById('admin-book-horse').selectedOptions).map(o=>o.value).filter(v=>v[0]!=='_'):null, p_note: document.getElementById('admin-book-note').value.trim().slice(0, 500) });
       if (error) { alert(error.message); return; }
       { const pk = document.getElementById('admin-book-course').value === '特殊活動' ? '' : horsePickOf(document.getElementById('admin-book-horse').value); if (pk) { const e2 = await saveHorsePick(newBkId, pk); if (e2) alert('⚠ 排課成功，但「' + pk + '」標記失敗：' + e2); } }
+      // 規則①：臨時加課通知（僅當上課日期＝新增當下的今天；固定每週排課不適用，見 submitRecurringBooking）
+      if (document.getElementById('admin-book-date').value === todayStr()) {
+        const mName = (members.find(m => m.id === document.getElementById('admin-book-member').value) || {}).name || '';
+        const isSp = document.getElementById('admin-book-course').value === '特殊活動';
+        const slotTxt = isSp ? Array.from(document.getElementById('admin-book-slot').selectedOptions).map(o => o.value).join('、') : document.getElementById('admin-book-slot').value;
+        notifyCourseEvent(selectedCoachIds('admin-book-course', 'admin-book-coach'), '🐴 新增一堂課',
+          `您 ${document.getElementById('admin-book-date').value} ${slotTxt} 新增一堂課：${mName}／${document.getElementById('admin-book-course').value}`, '/');
+      }
       await loadAll();
       document.getElementById('admin-book-note').value = '';
       alert('排課成功！' + lowBalanceNote(document.getElementById('admin-book-member').value));
@@ -4620,12 +4726,14 @@
       if (!confirm(`確定永久刪除這堂課？\n\n${b.date} ${b.slot}｜${b.memberName}｜${b.course}\n狀態：${b.status}${settled ? '\n\n⚠ 這堂課已報到／已結課，刪除後會依資料庫規則退還實扣堂數。' : ''}\n\n刪除後無法復原。`)) return;
       const { error } = await sb.rpc('delete_lesson', { p_booking: id });
       if (error) { alert('刪除失敗：' + error.message); return; }
+      // 規則③：課程刪除通知該教練
+      notifyCourseCancelled(b.coachIds && b.coachIds.length ? b.coachIds : [b.coachId], '🚫 課程已刪除', `${b.date} ${b.slot} ${b.memberName}的課已取消`, '/');
       closeModal('modal-admin-edit-booking');
       await loadAll();
       renderAdminView(); renderTimetableMatrix();
       alert('課程已刪除。');
     }
-    async function deleteLessonAdmin(id){if(!requireRole('admin'))return;const b=bookings.find(x=>x.id===id);if(!b)return;if(!confirm(`確定永久刪除課堂？\n${b.date} ${b.slot}｜${b.memberName}｜${b.course}\n已報到課堂會依資料庫規則退還實扣堂數。`))return;const {error}=await sb.rpc('delete_lesson',{p_booking:id});if(error){alert(error.message);return;}await loadAll();renderAdminView();renderTimetableMatrix();alert('課堂已刪除。');}
+    async function deleteLessonAdmin(id){if(!requireRole('admin'))return;const b=bookings.find(x=>x.id===id);if(!b)return;if(!confirm(`確定永久刪除課堂？\n${b.date} ${b.slot}｜${b.memberName}｜${b.course}\n已報到課堂會依資料庫規則退還實扣堂數。`))return;const {error}=await sb.rpc('delete_lesson',{p_booking:id});if(error){alert(error.message);return;}notifyCourseCancelled(b.coachIds&&b.coachIds.length?b.coachIds:[b.coachId],'🚫 課程已刪除',`${b.date} ${b.slot} ${b.memberName}的課已取消`,'/');await loadAll();renderAdminView();renderTimetableMatrix();alert('課堂已刪除。');}
 
     function openAdminCancelModal(bookingId) {
       if (!requireRole('admin')) return;
@@ -4641,8 +4749,11 @@
       if (!requireRole('admin')) return;
       const penalty = num(document.querySelector('input[name="cancel-penalty"]:checked').value);
       const reasonEl = document.getElementById('cancel-reason-input');
+      const b = bookings.find(x => x.id === activeAdminCancelBookingId);   // 取消前先留一份資料給通知用
       const { error } = await sb.rpc('cancel_lesson', { p_booking: activeAdminCancelBookingId, p_penalty: penalty, p_reason: reasonEl ? reasonEl.value.trim() : '' });
       if (error) { alert(error.message); return; }
+      // 規則③：課程取消通知該教練
+      if (b) notifyCourseCancelled(b.coachIds && b.coachIds.length ? b.coachIds : [b.coachId], '🚫 課程已取消', `${b.date} ${b.slot} ${b.memberName}的課已取消`, '/');
       await loadAll();
       alert(`已核准取消！扣除手續點數：${penalty} 堂。`);
       closeModal('modal-admin-cancel');
@@ -5105,10 +5216,13 @@
         equipment: v('inc-equipment').trim().slice(0, 100) || null, other_people: v('inc-others').trim().slice(0, 200) || null,
         description: desc.slice(0, 2000), action_taken: v('inc-action').trim().slice(0, 2000) || null
       };
+      const isNewIncident = !editingIncidentId;
       const { error } = editingIncidentId
         ? await sb.from('incident_reports').update(row).eq('id', editingIncidentId)
         : await sb.from('incident_reports').insert(row);
       if (error) { fail(error.message); return; }
+      // 規則⑦：事件回報通知最高權限（僅新建的事件才通知，編輯既有事件不重複通知；操作者若就是最高權限本人則不通知）
+      if (isNewIncident) notifyAdminUnlessSelf('⚠️ 事件回報', `回報一筆事件：${row.category}／${row.severity}`, '/');
       closeModal('modal-incident');
       await loadIncidents();
       ['A', 'C', 'S'].forEach(x => { if (document.getElementById('inc-list-' + x) && !document.getElementById('inc-list-' + x).closest('.hidden')) renderIncidents(x); });
@@ -5628,6 +5742,8 @@
         ? await sb.rpc('add_leave_hours', { p_coach: coachId, p_date: date, p_start: st, p_end: en, p_reason: reason })
         : await sb.rpc('add_leave', { p_coach: coachId, p_date: date, p_reason: reason });
       if (error) { alert(/add_leave_hours|schema cache/i.test(error.message) ? '請先在 Supabase 執行 migration_coach_leave_hours.sql' : error.message); return; }
+      // 規則⑥：教練請假通知最高權限（操作者若就是最高權限本人則不通知）
+      { const cName = (coaches.find(c => c.id === coachId) || {}).name || ''; notifyAdminUnlessSelf('🏖️ 教練請假', `${cName}教練申請 ${date}${hoursMode ? ` ${st}–${en}` : ''} 請假`, '/'); }
       await loadAll();
       alert(hoursMode ? `已登記 ${date} ${st}–${en} 休假！` : `已登記 ${date} 休假！`);
       closeModal('modal-coach-leave');
@@ -5769,6 +5885,65 @@
 
     // ============ 員工騎馬（客服＋最高權限；內部人員，不用會員、不扣堂） ============
     let staffRides = [], staffRidesOk = false, srEditing = null, ownerMode = 'owner';
+    // ---- 大課表空白格備忘（最高權限專用，不是課程，只是給自己/教練看的小提醒）----
+    let cellNotes = [], cellNotesOk = false, activeCellNoteKey = null;
+    function cellNoteOf(date, slot, coachId) {
+      return cellNotes.find(x => x.date === date && x.time === slot && String(x.coachId) === String(coachId));
+    }
+    async function loadCellNotes() {
+      cellNotes = []; cellNotesOk = false;
+      if (!currentUser || !['admin', 'coach', 'service'].includes(currentUser.role)) return;   // 內容本身可讓內部角色都看到，只有最高權限能新增/編輯/刪除
+      try {
+        const r = await fetchAll(() => sb.from('cell_notes').select('*'));
+        if (!r.error && Array.isArray(r.data)) {
+          cellNotes = r.data.map(x => ({ id: x.id, date: x.note_date, time: x.slot_time, coachId: x.coach_id ? String(x.coach_id) : '', note: x.note || '',
+            createdBy: x.created_by_name || '', createdAt: x.created_at, updatedBy: x.updated_by_name || '', updatedAt: x.updated_at }));
+          cellNotesOk = true;
+        }
+      } catch (e) { /* 資料表不存在：略過 */ }
+    }
+    function openCellNoteModal(date, slot, coachId) {
+      if (!requireRole('admin')) return;
+      if (!cellNotesOk) { alert('尚未啟用大課表備忘：請先在 Supabase 執行 migration_cell_notes.sql。'); return; }
+      activeCellNoteKey = { date, slot, coachId };
+      const cn = cellNoteOf(date, slot, coachId);
+      const c = coaches.find(x => x.id === coachId);
+      document.getElementById('cn-info').textContent = `${date}｜${slot}｜${c ? c.name : ''}`;
+      document.getElementById('cn-text').value = cn ? cn.note : '';
+      document.getElementById('cn-meta').textContent = cn ? `登記：${cn.createdBy} ${fmtTW(cn.createdAt)}${cn.updatedAt ? `｜最後修改：${cn.updatedBy} ${fmtTW(cn.updatedAt)}` : ''}` : '';
+      document.getElementById('cn-del').classList.toggle('hidden', !cn);
+      document.getElementById('cn-err').classList.add('hidden');
+      document.getElementById('modal-cell-note').classList.remove('hidden');
+    }
+    async function saveCellNote() {
+      if (!requireRole('admin')) return;
+      const err = document.getElementById('cn-err'), btn = document.getElementById('cn-save');
+      const text = document.getElementById('cn-text').value.trim();
+      if (!text) { err.textContent = '請輸入備忘內容。'; err.classList.remove('hidden'); return; }
+      if (text.length > 200) { err.textContent = '備忘最多 200 字。'; err.classList.remove('hidden'); return; }
+      btn.disabled = true;
+      try {
+        const { date, slot, coachId } = activeCellNoteKey;
+        const cn = cellNoteOf(date, slot, coachId);
+        const row = { note_date: date, slot_time: slot, coach_id: coachId, note: text };
+        const q = cn ? await sb.from('cell_notes').update(row).eq('id', cn.id) : await sb.from('cell_notes').insert(row);
+        if (q.error) { err.textContent = q.error.message; err.classList.remove('hidden'); return; }
+        await loadCellNotes();
+        closeModal('modal-cell-note');
+        renderTimetableMatrix();
+      } finally { btn.disabled = false; }
+    }
+    async function deleteCellNote() {
+      if (!requireRole('admin') || !activeCellNoteKey) return;
+      const { date, slot, coachId } = activeCellNoteKey;
+      const cn = cellNoteOf(date, slot, coachId); if (!cn) return;
+      if (!confirm('確定刪除這則備忘？')) return;
+      const { error } = await sb.from('cell_notes').delete().eq('id', cn.id);
+      if (error) { alert(error.message); return; }
+      await loadCellNotes();
+      closeModal('modal-cell-note');
+      renderTimetableMatrix();
+    }
     async function loadStaffRides() {
       staffRides = []; staffRidesOk = false;
       if (!currentUser || !['admin', 'service', 'coach'].includes(currentUser.role)) return;
@@ -5845,9 +6020,12 @@
       if (warn.length && !confirm('⚠️ 注意：\n・' + warn.join('\n・') + '\n\n仍要登記嗎？')) return;
       btn.disabled = true;
       try {
+        const isNew = !srEditing;
         const row = { ride_date: date, ride_time: time, rider_name: name, rider_type: type, horse_id: h.id, note: note || null };
         const q = srEditing ? await sb.from('staff_rides').update(row).eq('id', srEditing.id) : await sb.from('staff_rides').insert(row);
         if (q.error) { fail(q.error.message); return; }
+        // 規則⑤：員工騎馬登記完成，只通知最高權限（操作者若就是最高權限本人則不通知）
+        if (isNew) notifyAdminUnlessSelf('🏇 員工騎馬登記', `${ROLE_LABEL[currentUser.role] || ''}登記了 ${date} ${time} 員工騎馬（${h.name}）`, '/');
         closeModal('modal-staff-ride');
         await loadStaffRides(); renderStaffRideCard();
         if (currentUser.role === 'admin' && document.getElementById('owner-log-tbody')) renderOwnerLog();
@@ -5917,7 +6095,7 @@
     const money = n => '$' + Number(n || 0).toLocaleString('en-US');
     async function loadPayments() {
       payments = []; paymentsOk = false;
-      if (!currentUser || !['admin', 'service'].includes(currentUser.role)) return;
+      if (!currentUser || !['admin', 'service', 'coach'].includes(currentUser.role)) return;
       try {
         const r = await fetchAll(() => sb.from('lesson_payments').select('*').order('created_at', { ascending: false }).order('id'));
         if (!r.error && Array.isArray(r.data)) {
@@ -5970,7 +6148,7 @@
       renderCashflowMatrix(X);
     }
     function renderCashflow(X) {
-      if (!currentUser || !['admin', 'service'].includes(currentUser.role)) return;
+      if (!currentUser || !['admin', 'service', 'coach'].includes(currentUser.role)) return;
       if (!ensureCashflowHost(X)) return;
       document.getElementById('cf-warn-' + X).classList.toggle('hidden', paymentsOk);
       renderCashflowMatrix(X);
@@ -6030,7 +6208,7 @@
     }
     document.addEventListener('change', e => { if (e.target && e.target.name === 'cf-method') cfPickMethod(e.target.value); });
     function openCashflowModal(bookingId) {
-      if (!requireRole('admin', 'service')) return;
+      if (!requireRole('admin', 'service', 'coach')) return;
       const b = bookings.find(x => x.id === bookingId); if (!b) return;
       if (!paymentsOk) { alert('尚未啟用現金流：請先執行 migration_v9_checkin_cashflow.sql。'); return; }
       cfActiveBooking = b; cfActivePayment = paymentOf(b.id) || null;
@@ -6045,10 +6223,10 @@
     }
     async function cfRefresh() {
       await loadPayments();
-      ['A', 'S'].forEach(X => { if (document.getElementById('cf-host-' + X) && document.getElementById('cf-host-' + X).dataset.ready && document.getElementById('cf-matrix-' + X)) renderCashflow(X); });
+      ['A', 'S', 'C'].forEach(X => { if (document.getElementById('cf-host-' + X) && document.getElementById('cf-host-' + X).dataset.ready && document.getElementById('cf-matrix-' + X)) renderCashflow(X); });
     }
     async function saveCashflow() {
-      if (!requireRole('admin', 'service')) return;
+      if (!requireRole('admin', 'service', 'coach')) return;
       const err = document.getElementById('cf-m-err'), btn = document.getElementById('cf-m-save');
       const fail = m => { err.textContent = m; err.classList.remove('hidden'); };
       const raw = document.getElementById('cf-m-amount').value.trim(), amount = Number(raw);
@@ -6059,10 +6237,13 @@
       if (note.length > 200) { fail('備註最多 200 字。'); return; }
       btn.disabled = true;
       try {
+        const isNew = !cfActivePayment;
         const q = cfActivePayment
           ? await sb.from('lesson_payments').update({ amount, method, note: note || null }).eq('id', cfActivePayment.id)
           : await sb.from('lesson_payments').insert({ booking_id: cfActiveBooking.id, lesson_date: cfActiveBooking.date, amount, method, note: note || null });
         if (q.error) { fail(q.error.message.includes('duplicate') ? '這堂課已經有現金流紀錄，請重新整理後編輯。' : q.error.message); return; }
+        // 規則④：現金流登記完成，只通知最高權限（操作者若就是最高權限本人則不通知）
+        if (isNew) notifyAdminUnlessSelf('💵 現金流登記', `${ROLE_LABEL[currentUser.role] || ''}登記了${cfActiveBooking.memberName}${cfActiveBooking.date}的現金 $${amount}`, '/');
         closeModal('modal-cashflow');
         await cfRefresh();
       } finally { btn.disabled = false; }
@@ -6290,7 +6471,7 @@
       loginLogs = []; adminLoginLogs = []; loginLogsLoadedAt = 0; loginLogsFrom = null;
       sanitizeData();
       // 其餘資料表彼此獨立：同時載入（原本是一個接一個，每個都要等一次網路往返）
-      await Promise.all([loadLineLinks(), loadHorseRests(), loadConsents(), loadHorseHealth(), loadIncidents(), loadPayments(), loadStaffRides(), loadPackages()]);
+      await Promise.all([loadLineLinks(), loadHorseRests(), loadConsents(), loadHorseHealth(), loadIncidents(), loadPayments(), loadStaffRides(), loadPackages(), loadCellNotes()]);
       refreshBookingRangeNotes();
       if (currentUser?.role === 'checkin') renderCheckinToday();
       return true;
@@ -6633,8 +6814,261 @@
       sel.innerHTML = optHtml;
     }
 
+    // ---------- 網頁推播通知 (Web Push) ----------
+    // iOS 需求：16.4 以上，且網頁必須是「加入主畫面」後以全螢幕 App 模式開啟才能收到通知。
+    const VAPID_PUBLIC_KEY = 'BCbVS2nrqVzDbentMQihSGLGxxYALRJQsXs0IsnKjqSwWFXY9VSYzeUgN1J7c1-Git8IaxDCeVzDL4CJ1oi6aoM';
+    const pushSupported = typeof window !== 'undefined' && 'serviceWorker' in navigator && 'PushManager' in window;
+    let swRegistration = null;
+
+    function urlBase64ToUint8Array(base64String) {
+      const padding = '='.repeat((4 - base64String.length % 4) % 4);
+      const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+      const rawData = atob(base64);
+      const outputArray = new Uint8Array(rawData.length);
+      for (let i = 0; i < rawData.length; i++) outputArray[i] = rawData.charCodeAt(i);
+      return outputArray;
+    }
+
+    async function registerSW() {
+      if (!pushSupported) return null;
+      try {
+        swRegistration = await navigator.serviceWorker.register('/sw.js');
+        return swRegistration;
+      } catch (e) {
+        console.error('Service Worker 註冊失敗', e);
+        return null;
+      }
+    }
+
+    // 依目前訂閱狀態更新「開啟通知／通知已開啟」按鈕，並決定「測試通知」按鈕是否顯示（僅最高權限）
+    // 這台裝置是否已「綁定」通知（已訂閱推播且瀏覽器權限為允許）：
+    // 綁定後的裝置不受閒置逾時自動登出影響，也不會在重新打開 App 後被強制要求重新登入。
+    let pushDeviceBound = false;
+    async function checkPushSubscribed() {
+      if (!pushSupported) return false;
+      try {
+        if (!swRegistration) swRegistration = (await navigator.serviceWorker.getRegistration('/sw.js')) || (await registerSW());
+        const sub = swRegistration ? await swRegistration.pushManager.getSubscription() : null;
+        return !!sub && typeof Notification !== 'undefined' && Notification.permission === 'granted';
+      } catch (e) { return false; }
+    }
+    async function refreshPushButtonUI() {
+      const btn = document.getElementById('btn-push-toggle');
+      const testBtn = document.getElementById('btn-push-test');
+      const label = document.getElementById('btn-push-toggle-label');
+      if (!btn || !currentUser) return;
+      if (!pushSupported) { btn.classList.add('hidden'); if (testBtn) testBtn.classList.add('hidden'); return; }
+      btn.classList.remove('hidden');
+      const subscribed = await checkPushSubscribed();
+      pushDeviceBound = subscribed;
+      if (label) label.textContent = subscribed ? '通知已開啟' : '開啟通知';
+      btn.classList.toggle('bg-emerald-800', subscribed);
+      btn.classList.toggle('border-emerald-600', subscribed);
+      btn.classList.toggle('bg-stone-700', !subscribed);
+      btn.classList.toggle('border-stone-600', !subscribed);
+      if (testBtn) testBtn.classList.toggle('hidden', !(subscribed && currentUser.role === 'admin'));
+    }
+
+    // 按鈕點擊：第一次點＝申請權限＋訂閱；已訂閱時再點＝取消訂閱（關閉這台裝置的通知）
+    async function togglePushNotifications() {
+      if (!pushSupported) { alert('這個瀏覽器不支援通知功能，或網頁不是用「加入主畫面」方式開啟。'); return; }
+      if (!window.isSecureContext) { alert('通知功能需要 https 連線才能使用。'); return; }
+      try {
+        if (!swRegistration) swRegistration = await registerSW();
+        if (!swRegistration) { alert('Service Worker 註冊失敗，請確認 /sw.js 已放在網站根目錄（跟 index.html 同一層）。'); return; }
+
+        const existing = await swRegistration.pushManager.getSubscription();
+        if (existing && Notification.permission === 'granted') {
+          await existing.unsubscribe();
+          await sb.from('push_subscriptions').delete().eq('endpoint', existing.endpoint);
+          await refreshPushButtonUI();
+          alert('已關閉這個裝置的通知。');
+          return;
+        }
+
+        const perm = await Notification.requestPermission();
+        if (perm !== 'granted') { alert('未允許通知權限，無法開啟。'); return; }
+
+        const sub = await swRegistration.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY),
+        });
+        const key = sub.toJSON();
+        const { data: authData } = await sb.auth.getUser();
+        const { error } = await sb.from('push_subscriptions').upsert({
+          user_id: authData?.user?.id,
+          member_id: currentUser.memberId || null,
+          coach_id: currentUser.coachId || null,
+          role: currentUser.role,
+          endpoint: sub.endpoint,
+          p256dh: key.keys.p256dh,
+          auth: key.keys.auth,
+          user_agent: navigator.userAgent.slice(0, 300),
+        }, { onConflict: 'endpoint' });
+        if (error) {
+          alert((/schema cache|relation .* does not exist/i.test(error.message) ? '尚未啟用通知功能：請先在 Supabase 執行 migration_push_subscriptions.sql。\n\n詳細原因：' : '訂閱已取得，但儲存失敗：') + error.message);
+          return;
+        }
+        await refreshPushButtonUI();
+        alert('這個裝置已開啟通知！可以按「測試通知」按鈕確認收得到。');
+      } catch (e) {
+        console.error(e);
+        alert('開啟通知失敗：' + (e && e.message ? e.message : e));
+      }
+    }
+
+    // 最高權限專用：發一則測試通知給自己目前已訂閱的裝置
+    async function sendTestPush() {
+      if (!requireRole('admin')) return;
+      try {
+        const { data, error } = await sb.functions.invoke('send-push', { body: { target_role: 'admin', title: '🐴 測試通知', body: '如果你看到這則通知，代表網頁推播已經設定成功！', url: '/' } });
+        if (error) {
+          let msg = error.message;
+          try { const j = await error.context.json(); msg = j.error || j.message || msg; if (error.context.status === 404) msg = '找不到 Edge Function「send-push」，請確認已部署且名稱完全相同。'; } catch (e) {}
+          alert('測試通知發送失敗：' + msg); return;
+        }
+        alert(`已送出：成功 ${data.sent || 0} 筆${data.failed ? `，失敗 ${data.failed} 筆` : ''}${data.matched === 0 ? '（沒有符合的訂閱，請確認已按過「開啟通知」）' : ''}`);
+      } catch (e) {
+        alert('測試通知發送失敗：' + (e && e.message ? e.message : e));
+      }
+    }
+
+    // ---------- 最高權限專用：裝置通知綁定明細 ----------
+    let deviceBindingsCache = null;   // 原始資料快取，篩選/搜尋時重複使用，不用每次都重新打 API
+    const DEVICE_STALE_DAYS = 30;     // 超過這麼多天沒重新綁定（沒有「最後使用時間」，用綁定時間 created_at 當代理指標）就標示為過舊
+    const uaLabel = ua => {
+      if (!ua) return '-';
+      if (/iPhone/i.test(ua)) return '📱 iPhone';
+      if (/iPad/i.test(ua)) return '📱 iPad';
+      if (/Android/i.test(ua)) return '📱 Android';
+      if (/Macintosh/i.test(ua)) return '💻 Mac';
+      if (/Windows/i.test(ua)) return '💻 Windows';
+      return '🖥️ ' + ua.slice(0, 40);
+    };
+    async function loadDeviceBindings() {
+      if (!requireRole('admin')) return;
+      const body = document.getElementById('admin-devices-tbody'), warn = document.getElementById('devices-warn');
+      if (!body) return;
+      body.innerHTML = '<tr><td class="p-3 text-stone-400" colspan="5">載入中…</td></tr>';
+      try {
+        const { data: subs, error } = await sb.from('push_subscriptions').select('*').order('created_at', { ascending: false });
+        if (error) {
+          if (warn) warn.classList.remove('hidden');
+          deviceBindingsCache = [];
+          body.innerHTML = '';
+          return;
+        }
+        if (warn) warn.classList.add('hidden');
+
+        // 把 user_id 轉成好讀的姓名/帳號：角色是 coach 就查教練名字，否則用 profiles 的 display_name/username
+        const userIds = [...new Set((subs || []).map(s => s.user_id).filter(Boolean))];
+        let profileMap = new Map();
+        if (userIds.length) {
+          const { data: profs } = await sb.from('profiles').select('id, username, display_name').in('id', userIds);
+          (profs || []).forEach(p => profileMap.set(p.id, p));
+        }
+        deviceBindingsCache = (subs || []).map(s => {
+          const prof = profileMap.get(s.user_id);
+          const coachObj = s.coach_id ? coaches.find(c => c.id === s.coach_id) : null;
+          const name = coachObj ? coachObj.name : (prof ? (prof.display_name || prof.username) : '（找不到帳號資料）');
+          return { ...s, displayName: name };
+        });
+        renderDeviceBindings();
+      } catch (e) {
+        deviceBindingsCache = [];
+        body.innerHTML = '<tr><td class="p-3 text-red-600" colspan="5">載入失敗：' + esc(e && e.message ? e.message : String(e)) + '</td></tr>';
+      }
+    }
+    // 依目前的篩選條件（身分／搜尋／只看過舊）重新畫出表格與統計，不重新打 API
+    function renderDeviceBindings() {
+      const body = document.getElementById('admin-devices-tbody'), summary = document.getElementById('devices-summary');
+      if (!body || !deviceBindingsCache) return;
+      const q = (document.getElementById('devices-q')?.value || '').trim().toLowerCase();
+      const roleF = document.getElementById('devices-role')?.value || '';
+      const staleOnly = document.getElementById('devices-stale-only')?.checked || false;
+      const now = Date.now(), staleMs = DEVICE_STALE_DAYS * 24 * 60 * 60 * 1000;
+      const isStale = s => s.created_at && (now - new Date(s.created_at).getTime()) > staleMs;
+
+      const list = deviceBindingsCache.filter(s => {
+        if (roleF && s.role !== roleF) return false;
+        if (q && !s.displayName.toLowerCase().includes(q)) return false;
+        if (staleOnly && !isStale(s)) return false;
+        return true;
+      });
+
+      if (summary) {
+        const accountCount = new Set(deviceBindingsCache.map(s => s.user_id)).size;
+        const staleCount = deviceBindingsCache.filter(isStale).length;
+        summary.textContent = `共 ${accountCount} 個帳號、${deviceBindingsCache.length} 台裝置已開啟通知`
+          + (staleCount ? `（其中 ${staleCount} 台已超過 ${DEVICE_STALE_DAYS} 天未重新綁定）` : '')
+          + (list.length !== deviceBindingsCache.length ? `｜目前顯示 ${list.length} 筆` : '');
+      }
+
+      if (!deviceBindingsCache.length) { body.innerHTML = '<tr><td class="p-3 text-stone-400" colspan="5">目前沒有任何裝置已開啟通知</td></tr>'; return; }
+      if (!list.length) { body.innerHTML = '<tr><td class="p-3 text-stone-400" colspan="5">沒有符合篩選條件的裝置</td></tr>'; return; }
+
+      body.innerHTML = list.map(s => {
+        const stale = isStale(s);
+        return `<tr class="${stale ? 'bg-amber-50' : ''}">
+          <td class="p-2.5">${esc(ROLE_LABEL[s.role] || s.role)}</td>
+          <td class="p-2.5 font-bold">${esc(s.displayName)}</td>
+          <td class="p-2.5 text-stone-600">${esc(uaLabel(s.user_agent))}</td>
+          <td class="p-2.5 ${stale ? 'text-amber-700 font-bold' : 'text-stone-500'}">${esc(fmtTW(s.created_at))}${stale ? ' ⚠️ 已逾30天' : ''}</td>
+          <td class="p-2.5 text-right"><button onclick="unbindDevice('${sid(s.id)}')" class="px-2 py-1 border border-red-300 text-red-700 rounded text-[11px] font-bold">解除綁定</button></td>
+        </tr>`;
+      }).join('');
+    }
+    // 最高權限手動解除某個裝置的通知綁定（該裝置之後就不會再收到推播，使用者要重新按「開啟通知」才會恢復）
+    async function unbindDevice(id) {
+      if (!requireRole('admin')) return;
+      if (!confirm('確定解除這個裝置的通知綁定？\n（該裝置之後需要重新按「開啟通知」才會恢復）')) return;
+      const { error } = await sb.from('push_subscriptions').delete().eq('id', id);
+      if (error) { alert(error.message); return; }
+      await loadDeviceBindings();
+    }
+
+    // ---------- 依規則表自動發送的推播通知 ----------
+    // 單筆發送：任何失敗（尚未訂閱、函式未部署等）都靜默忽略，絕不阻擋主流程或彈出錯誤訊息給使用者
+    async function pushNotifySilent(target, title, body, url) {
+      try { await sb.functions.invoke('send-push', { body: { ...target, title, body: body || '', url: url || '/' } }); }
+      catch (e) { console.warn('push notify (silent)', e); }
+    }
+    // 注意：ROLE_LABEL 已在上方（登入紀錄區塊）宣告過，這裡不再重複宣告，直接沿用即可
+
+    // 課程新增／修改：通知「所有相關教練 + 客服 + 最高權限」，但排除操作者本人（只有 admin 或 coach 可能是操作者）
+    async function notifyCourseEvent(coachIds, title, body, url) {
+      const opIsCoach = currentUser.role === 'coach';
+      const opCoachId = opIsCoach ? String(currentUser.coachId) : null;
+      const jobs = [];
+      (coachIds || []).filter(Boolean).forEach(id => {
+        if (opIsCoach && String(id) === opCoachId) return;   // 排除操作者本人
+        jobs.push(pushNotifySilent({ target_coach_id: id }, title, body, url));
+      });
+      if (currentUser.role !== 'service') jobs.push(pushNotifySilent({ target_role: 'service' }, title, body, url));
+      if (currentUser.role !== 'admin') jobs.push(pushNotifySilent({ target_role: 'admin' }, title, body, url));
+      await Promise.all(jobs);
+    }
+    // 課程取消／刪除：只通知該教練（admin 是唯一操作者，不需要排除自己）
+    async function notifyCourseCancelled(coachIds, title, body, url) {
+      await Promise.all((coachIds || []).filter(Boolean).map(id => pushNotifySilent({ target_coach_id: id }, title, body, url)));
+    }
+    // 只通知最高權限，若操作者本人就是最高權限則不通知自己
+    async function notifyAdminUnlessSelf(title, body, url) {
+      if (currentUser.role === 'admin') return;
+      await pushNotifySilent({ target_role: 'admin' }, title, body, url);
+    }
+    // 依課程表單目前選取的內容，整理出涉及的教練 ID 清單（特殊活動可能多位教練）
+    function selectedCoachIds(courseSelId, coachSelId) {
+      const isSpecial = document.getElementById(courseSelId).value === '特殊活動';
+      const coachSel = document.getElementById(coachSelId);
+      return isSpecial
+        ? Array.from(coachSel.selectedOptions).map(o => o.value).filter(v => v && v[0] !== '_')
+        : [coachSel.value].filter(v => v && v[0] !== '_');
+    }
+
     // 啟動：登入前不繪製任何後台資料（避免未登入時資料就存在 DOM 內）
     window.addEventListener('DOMContentLoaded', function() {
+      registerSW();   // Service Worker 不需要等登入，先註冊好
       try { localStorage.removeItem('neptune_auth_session'); } catch (e) {}   // 清掉舊版可被偽造的 session
 
       const today = todayStr();
