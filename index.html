@@ -1373,7 +1373,7 @@
       <div class="w-full max-w-7xl mx-auto px-4 text-center space-y-1">
         <div>尼普頓馬術創藝園區 Neptune Equestrian | 新竹縣竹北市東海里東興路一段769巷66-1號</div>
         <div>預約專線：0983 666 676</div>
-        <div class="text-stone-500">版本：v28（頂部導覽列加上左右安全區域留白，修正部分機型瀏海仍擋住右上角鈴鐺按鈕無法點擊的問題）</div>
+        <div class="text-stone-500">版本：v30（教練編輯課程時新增「上課歷史」按鈕，只顯示該學員已結課的日期與馬匹）</div>
       </div>
     </footer>
   </div>
@@ -1681,7 +1681,11 @@
         <button onclick="closeModal('modal-admin-edit-booking')" class="text-stone-400"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="text-xs space-y-2.5">
-        <div><span class="text-stone-400">單號：</span><b id="admin-edit-book-id" class="text-stone-700 font-mono"></b></div>
+        <div class="flex items-center justify-between">
+          <div><span class="text-stone-400">單號：</span><b id="admin-edit-book-id" class="text-stone-700 font-mono"></b></div>
+          <button type="button" onclick="showAdminEditMemberHistory()" class="text-[11px] bg-stone-100 border border-stone-300 text-stone-700 px-2 py-1 rounded-lg font-bold hover:bg-stone-200">上課歷史</button>
+        </div>
+        <div id="admin-edit-book-history" class="hidden"></div>
         <div>
           <label class="block font-bold text-stone-700 mb-1">上課學員</label>
           <select id="admin-edit-book-member" class="w-full border rounded p-2"></select>
@@ -4608,6 +4612,7 @@
       activeAdminEditBookingId = bookingId;
 
       document.getElementById('admin-edit-book-id').textContent = b.id;
+      { const h = document.getElementById('admin-edit-book-history'); h.classList.add('hidden'); h.innerHTML = ''; }
       const memSel = document.getElementById('admin-edit-book-member');
       if (currentUser.role === 'coach') {
         // 教練可修改課程資訊（馬匹、時間等），但不能改學員、不能刪除課程：只顯示目前學員、鎖定下拉選單，並隱藏刪除按鈕
@@ -6918,6 +6923,31 @@
       }
     }
 
+    // 教練/最高權限在「編輯課程預約內容」裡查看這位學員的上課歷史（只顯示日期與馬匹，不含課程、教練、單號）
+    async function showAdminEditMemberHistory() {
+      if (!requireRole('admin', 'coach')) return;
+      const b = bookings.find(x => x.id === activeAdminEditBookingId);
+      if (!b) return;
+      const hist = document.getElementById('admin-edit-book-history');
+      hist.classList.remove('hidden');
+      hist.innerHTML = '<div class="text-[11px] text-stone-400 pt-1">查詢上課歷史中...</div>';
+      try {
+        const { data, error } = await sb.from('bookings').select('lesson_date, horse_id, horse_ids')
+          .eq('member_id', b.memberId).eq('status', '已結課').order('lesson_date', { ascending: false }).limit(30);
+        if (error) { hist.innerHTML = `<div class="text-[11px] text-red-600 pt-1">查詢失敗：${esc(error.message)}</div>`; return; }
+        if (!data || !data.length) { hist.innerHTML = '<div class="text-[11px] text-stone-400 pt-1">目前沒有已結課的上課紀錄。</div>'; return; }
+        const rows = data.map(x => {
+          const hids = (x.horse_ids && x.horse_ids.length) ? x.horse_ids : [x.horse_id];
+          const hNames = hids.filter(Boolean).map(id => (horses.find(h => h.id === id) || {}).name || '-').join('、') || '-';
+          return `<tr class="border-t"><td class="py-1 pr-2 whitespace-nowrap">${esc(x.lesson_date)}</td><td class="py-1">${esc(hNames)}</td></tr>`;
+        }).join('');
+        hist.innerHTML = `<div class="text-[11px] font-bold text-stone-500 pt-1 pb-0.5">上課歷史（最近 ${data.length} 筆）</div>
+          <div class="max-h-36 overflow-y-auto border rounded-lg"><table class="w-full text-[11px] text-left"><thead class="bg-stone-50 text-stone-400"><tr><th class="py-1 pl-2 pr-2">日期</th><th class="py-1 pr-2">馬匹</th></tr></thead><tbody class="pl-2">${rows}</tbody></table></div>`;
+      } catch (e) {
+        hist.innerHTML = `<div class="text-[11px] text-red-600 pt-1">查詢失敗：${esc(e.message || e)}</div>`;
+      }
+    }
+
     function populatePayrollMonths() {
       const sel = document.getElementById('payroll-month-select');
       if (!sel) return;
@@ -6936,6 +6966,7 @@
     const VAPID_PUBLIC_KEY = 'BCbVS2nrqVzDbentMQihSGLGxxYALRJQsXs0IsnKjqSwWFXY9VSYzeUgN1J7c1-Git8IaxDCeVzDL4CJ1oi6aoM';
     const pushSupported = typeof window !== 'undefined' && 'serviceWorker' in navigator && 'PushManager' in window;
     let swRegistration = null;
+    let swRegisterError = null;
 
     function urlBase64ToUint8Array(base64String) {
       const padding = '='.repeat((4 - base64String.length % 4) % 4);
@@ -6950,9 +6981,11 @@
       if (!pushSupported) return null;
       try {
         swRegistration = await navigator.serviceWorker.register('/sw.js');
+        swRegisterError = null;
         return swRegistration;
       } catch (e) {
-        console.error('Service Worker 註冊失敗', e);
+        swRegisterError = e;
+        console.error('Service Worker 註冊失敗', e && e.name, e && e.message, e);
         return null;
       }
     }
@@ -6992,7 +7025,21 @@
       if (!window.isSecureContext) { alert('通知功能需要 https 連線才能使用。'); return; }
       try {
         if (!swRegistration) swRegistration = await registerSW();
-        if (!swRegistration) { alert('Service Worker 註冊失敗，請確認 /sw.js 已放在網站根目錄（跟 index.html 同一層）。'); return; }
+        if (!swRegistration) {
+          // 第一次註冊失敗時，先清掉這台裝置上舊的/壞掉的 Service Worker 註冊，再重試一次
+          // （常見於換過網域、或先前版本的 sw.js 卡在裝置快取裡，導致新版註冊不進去）
+          try {
+            const regs = await navigator.serviceWorker.getRegistrations();
+            for (const r of regs) await r.unregister();
+            swRegistration = await registerSW();
+          } catch (e2) { /* 清除/重試過程失敗也無妨，下面統一用最新的 swRegisterError 顯示訊息 */ }
+        }
+        if (!swRegistration) {
+          const name = swRegisterError && swRegisterError.name ? swRegisterError.name : '未知錯誤';
+          const msg = swRegisterError && swRegisterError.message ? swRegisterError.message : '（瀏覽器未提供詳細訊息）';
+          alert(`Service Worker 註冊失敗（${name}）：${msg}\n\n請把這整段文字截圖給管理者，不同手機失敗的原因可能不同。`);
+          return;
+        }
 
         const existing = await swRegistration.pushManager.getSubscription();
         if (existing && Notification.permission === 'granted') {
