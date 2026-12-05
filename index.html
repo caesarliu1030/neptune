@@ -32,7 +32,7 @@
   --visualization-foreground-color: #FFFFFF !important;
   --global-navbar-foreground-color: #5A5A5B !important;
   --chat-column-base: 720px !important;
-  --chat-column-max: clamp(888px, 50vw, 1200px) !important;
+  --chat-column-max: 720px !important;
   --color-bg: #faf9fc !important;
   --color-navbar-bg: #f9f9fb !important;
   --color-navbar-fg: #131920 !important;
@@ -719,10 +719,14 @@
             <!-- 1. 選擇課程項目 -->
             <div>
               <label class="block text-xs font-bold text-stone-600 mb-1.5">1. 選擇課程項目</label>
-              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
                 <label class="cursor-pointer border rounded-lg p-2 text-center text-xs font-semibold hover:border-amber-500 transition border-amber-500 bg-amber-50/50" onclick="selectCourse(this, '馬主騎馬')">
                   <i class="fa-solid fa-crown block text-amber-600 mb-0.5"></i>
                   馬主騎馬
+                </label>
+                <label class="cursor-pointer border rounded-lg p-2 text-center text-xs font-semibold hover:border-amber-500 transition border-stone-200" onclick="selectCourse(this, '馬主騎公司馬')">
+                  <i class="fa-solid fa-horse block text-stone-500 mb-0.5"></i>
+                  馬主騎公司馬
                 </label>
                 <label class="cursor-pointer border rounded-lg p-2 text-center text-xs font-semibold hover:border-amber-500 transition border-stone-200" onclick="selectCourse(this, '一對一馬術課程')">
                   <i class="fa-solid fa-person-military-pointing block text-stone-500 mb-0.5"></i>
@@ -873,7 +877,10 @@
                 <span id="week-range-label" class="text-[10px] text-stone-500 font-normal"></span>
                 <span class="text-[10px] text-stone-400 font-normal sm:hidden">(左右滑動查看)</span>
               </h4>
-              <div id="week-range-bar"></div>
+              <div class="flex items-center gap-1.5">
+                <button id="refresh-btn-coach-week" onclick="manualRefresh('refresh-btn-coach-week')" class="px-2 py-0.5 text-xs border rounded bg-stone-50 font-bold text-stone-600"><i class="fa-solid fa-rotate"></i> 更新</button>
+                <div id="week-range-bar"></div>
+              </div>
             </div>
             <div class="text-[10px] text-stone-500 flex flex-wrap gap-x-3 gap-y-1">
               <span><span class="inline-block w-2.5 h-2.5 rounded-sm bg-amber-100 border border-amber-300 align-middle"></span> 已預約</span>
@@ -910,6 +917,7 @@
                 <i class="fa-solid fa-table-cells text-amber-600"></i> 本日大課表 <span class="text-[10px] text-stone-400 font-normal sm:hidden">(左右滑動查看)</span>
               </h4>
               <div class="flex items-center space-x-1.5 self-end sm:self-auto">
+                <button id="refresh-btn-coach-today" onclick="manualRefresh('refresh-btn-coach-today')" class="px-2 py-0.5 text-xs border rounded bg-stone-50 font-bold text-stone-600"><i class="fa-solid fa-rotate"></i> 更新</button>
                 <button onclick="changeTimetableDate(-1)" class="px-2 py-0.5 text-xs border rounded bg-stone-50">前一天</button>
                 <input type="date" id="timetable-date" class="border rounded px-2 py-0.5 text-xs font-bold" onchange="renderTimetableMatrix()">
                 <button onclick="changeTimetableDate(1)" class="px-2 py-0.5 text-xs border rounded bg-stone-50">後一天</button>
@@ -1000,9 +1008,12 @@
         <div id="admin-sec-schedule" class="space-y-3">
           <div class="flex justify-between items-center">
             <h4 class="font-bold text-xs sm:text-sm text-stone-800">全園區預約調度</h4>
-            <button onclick="openAdminCreateBookingModal()" class="text-xs bg-stone-900 hover:bg-stone-800 text-white px-2.5 py-1.5 rounded-lg font-bold shadow">
-              <i class="fa-solid fa-plus mr-1"></i>手動新增
-            </button>
+            <div class="flex items-center gap-1.5">
+              <button id="refresh-btn-admin-schedule" onclick="manualRefresh('refresh-btn-admin-schedule')" class="text-xs border rounded-lg px-2.5 py-1.5 font-bold text-stone-600 bg-white hover:bg-stone-50"><i class="fa-solid fa-rotate"></i> 更新</button>
+              <button onclick="openAdminCreateBookingModal()" class="text-xs bg-stone-900 hover:bg-stone-800 text-white px-2.5 py-1.5 rounded-lg font-bold shadow">
+                <i class="fa-solid fa-plus mr-1"></i>手動新增
+              </button>
+            </div>
           </div>
           <div class="bg-white border border-stone-200 rounded-xl p-3 space-y-2">
             <div class="flex flex-wrap items-center gap-2">
@@ -1309,6 +1320,7 @@
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b pb-2.5">
               <h4 class="font-bold text-xs sm:text-sm text-stone-800"><i class="fa-solid fa-table-cells text-amber-600"></i> 本日課表 <span class="text-[10px] text-stone-400 font-normal sm:hidden">(左右滑動查看)</span></h4>
               <div class="flex items-center space-x-1.5 self-end sm:self-auto">
+                <button id="refresh-btn-svc-today" onclick="manualRefresh('refresh-btn-svc-today')" class="px-2 py-0.5 text-xs border rounded bg-stone-50 font-bold text-stone-600"><i class="fa-solid fa-rotate"></i> 更新</button>
                 <button onclick="changeTimetableDate(-1,'svc-')" class="px-2 py-0.5 text-xs border rounded bg-stone-50">前一天</button>
                 <button onclick="changeTimetableDate(0,'svc-')" class="px-2 py-0.5 text-xs border rounded bg-stone-50">今天</button>
                 <input type="date" id="svc-timetable-date" class="border rounded px-2 py-0.5 text-xs font-bold" onchange="renderTimetableMatrix('svc-')">
@@ -1322,7 +1334,10 @@
           <div class="bg-white rounded-xl shadow-sm border border-stone-200 p-3.5 sm:p-5 space-y-3">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b pb-2.5">
               <h4 class="font-bold text-xs sm:text-sm text-stone-800"><i class="fa-solid fa-calendar-week text-amber-600"></i> 區間課表 <span id="svc-week-range-label" class="text-[10px] text-stone-500 font-normal"></span> <span class="text-[10px] text-stone-400 font-normal sm:hidden">(左右滑動查看)</span></h4>
-              <div id="svc-week-range-bar"></div>
+              <div class="flex items-center gap-1.5">
+                <button id="refresh-btn-svc-week" onclick="manualRefresh('refresh-btn-svc-week')" class="px-2 py-0.5 text-xs border rounded bg-stone-50 font-bold text-stone-600"><i class="fa-solid fa-rotate"></i> 更新</button>
+                <div id="svc-week-range-bar"></div>
+              </div>
             </div>
             <div class="w-full overflow-x-auto touch-scroll"><table class="border-collapse text-xs text-left" id="svc-matrix-week"></table></div>
           </div>
@@ -1344,7 +1359,11 @@
 
       <!-- 報到（純報到頁面） -->
       <div id="view-checkin" class="hidden space-y-4 sm:space-y-6">
-        <div id="checkin-horse-today" class="bg-white p-3.5 sm:p-4 rounded-xl shadow-sm border border-amber-200"></div>
+        <div class="flex justify-end">
+          <button onclick="openCheckinBalanceQuery()" class="text-xs bg-white border border-amber-300 text-amber-800 px-3 py-1.5 rounded-lg font-bold shadow-sm hover:bg-amber-50">
+            <i class="fa-solid fa-magnifying-glass mr-1"></i>查詢餘課數
+          </button>
+        </div>
         <section class="space-y-3"><h3 class="font-bold">今日課程（點選課堂後請會員簽名報到）</h3><div id="checkin-today-list" class="w-full overflow-x-auto"></div></section>
       </div>
     </main>
@@ -1354,7 +1373,7 @@
       <div class="w-full max-w-7xl mx-auto px-4 text-center space-y-1">
         <div>尼普頓馬術創藝園區 Neptune Equestrian | 新竹縣竹北市東海里東興路一段769巷66-1號</div>
         <div>預約專線：0983 666 676</div>
-        <div class="text-stone-500">版本：v20（修正頂部導覽列被部分機型瀏海/動態島遮住無法點擊的問題）</div>
+        <div class="text-stone-500">版本：v26（新增「馬主騎公司馬」課程項目，扣課比照一對一馬術課程，大課表顯示淡橘色）</div>
       </div>
     </footer>
   </div>
@@ -1450,6 +1469,23 @@
 
   <div id="modal-checkin-signature" class="fixed inset-0 bg-black/60 z-[60] flex items-center justify-center p-2 sm:p-4 hidden">
     <div class="bg-white rounded-2xl w-full max-w-4xl p-4 sm:p-6 space-y-4 shadow-2xl max-h-[96vh] overflow-y-auto"><h3 class="font-bold text-xl sm:text-2xl">會員報到簽名</h3><div id="checkin-lesson-info" class="bg-stone-50 rounded-lg border p-3 text-base sm:text-lg"></div><div class="text-red-700 bg-red-50 border border-red-200 rounded-lg p-3 text-base sm:text-xl font-bold">提醒：請會員簽名確認，並簽上本日日期：<span id="checkin-today-date"></span></div><canvas id="checkin-sign-canvas" width="1400" height="640" class="w-full border-2 border-dashed rounded-xl bg-white" style="touch-action: none; height: min(52vh, 420px);"></canvas><div class="flex justify-between items-center text-base"><button onclick="clearCheckinSignature()" class="underline px-3 py-3">清除重簽</button><div class="flex gap-3"><button onclick="closeModal('modal-checkin-signature')" class="border rounded-lg px-6 py-3">取消</button><button onclick="submitCheckinSignature()" class="bg-stone-900 text-white rounded-lg px-8 py-3 font-bold">簽名並報到</button></div></div></div>
+  </div>
+
+  <!-- 報到頁：輸入完整電話號碼查詢剩餘堂數 -->
+  <div id="modal-checkin-balance" class="fixed inset-0 bg-black/60 z-[60] flex items-center justify-center p-3 hidden">
+    <div class="bg-white rounded-2xl w-full max-w-sm p-5 space-y-3.5 shadow-2xl">
+      <div class="flex justify-between items-center border-b pb-2">
+        <h3 class="font-bold text-sm sm:text-base text-stone-900">查詢剩餘堂數</h3>
+        <button onclick="closeModal('modal-checkin-balance')" class="text-stone-400"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="text-xs text-stone-500">請輸入會員註冊時填寫的完整電話號碼，確認無誤後查詢。</div>
+      <input type="tel" id="checkin-balance-phone" placeholder="請輸入完整電話號碼" class="w-full border rounded-lg p-2.5 text-sm font-bold" onkeydown="if(event.key==='Enter')submitCheckinBalanceQuery()">
+      <div id="checkin-balance-result" class="hidden rounded-lg border p-3 text-sm"></div>
+      <div class="flex justify-end space-x-2 pt-1">
+        <button onclick="closeModal('modal-checkin-balance')" class="px-3 py-1.5 border rounded text-xs">關閉</button>
+        <button onclick="submitCheckinBalanceQuery()" class="px-4 py-1.5 bg-amber-700 text-white rounded text-xs font-bold">確認查詢</button>
+      </div>
+    </div>
   </div>
 
   <div id="modal-coach-pick-horse" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3 hidden">
@@ -1607,6 +1643,7 @@
           <label class="block font-bold text-stone-700 mb-1">課程項目</label>
           <select id="admin-book-course" onchange="updateAdminCreateSpecialMode()" class="w-full border rounded p-2">
             <option value="馬主騎馬">馬主騎馬</option>
+            <option value="馬主騎公司馬">馬主騎公司馬</option>
             <option value="一對一馬術課程">一對一馬術課程</option>
             <option value="晨練班">晨練班</option>
             <option value="特殊活動">特殊活動</option>
@@ -1662,6 +1699,7 @@
           <label class="block font-bold text-stone-700 mb-1">課程項目</label>
           <select id="admin-edit-book-course" onchange="updateAdminEditSpecialMode()" class="w-full border rounded p-2">
             <option value="馬主騎馬">馬主騎馬</option>
+            <option value="馬主騎公司馬">馬主騎公司馬</option>
             <option value="一對一馬術課程">一對一馬術課程</option>
             <option value="晨練班">晨練班</option>
             <option value="特殊活動">特殊活動</option>
@@ -2268,7 +2306,7 @@
     const MAX_FAILS = 5;                      // 連續輸錯幾次後鎖定
     const LOCK_MS = 5 * 60 * 1000;            // 鎖定時間
     const DUMMY_SALT = '00000000000000000000000000000000';
-    const COURSES = ['馬主騎馬', '一對一馬術課程', '晨練班', '特殊活動', '體驗課程'];
+    const COURSES = ['馬主騎馬', '馬主騎公司馬', '一對一馬術課程', '晨練班', '特殊活動', '體驗課程'];
     const HORSE_STATUSES = ['待命出勤', '修護暫停', '今日休息'];
     const HORSE_CATEGORIES = ['馬主馬', '大馬', '小馬', 'Pony', '已除役'];
     const HORSE_CAT_STYLE = { '馬主馬': 'bg-violet-100 text-violet-800 border-violet-300', '大馬': 'bg-sky-100 text-sky-800 border-sky-300', '小馬': 'bg-teal-100 text-teal-800 border-teal-300', 'Pony': 'bg-pink-100 text-pink-800 border-pink-300', '已除役': 'bg-stone-200 text-stone-600 border-stone-300' };
@@ -2283,8 +2321,12 @@
 
     // 依課程類型決定大課表色塊：馬主騎馬＝淡綠、特殊活動＝淡藍、其餘（一對一馬術課程等）維持淡黃
     function courseCellClass(course) {
-      if (course === '馬主騎馬') return { bg: 'bg-green-50', border: 'border-green-200', text: 'text-green-900' };
-      if (course === '特殊活動') return { bg: 'bg-blue-50', border: 'border-blue-200', text: 'text-blue-900' };
+      const b = (course && typeof course === 'object') ? course : null;
+      const name = b ? b.course : course;
+      if (b && b.courseLevel === '進階課程') return { bg: 'bg-purple-50', border: 'border-purple-200', text: 'text-purple-900' };
+      if (name === '馬主騎馬') return { bg: 'bg-green-50', border: 'border-green-200', text: 'text-green-900' };
+      if (name === '馬主騎公司馬') return { bg: 'bg-orange-50', border: 'border-orange-200', text: 'text-orange-900' };
+      if (name === '特殊活動') return { bg: 'bg-blue-50', border: 'border-blue-200', text: 'text-blue-900' };
       return { bg: 'bg-amber-50', border: 'border-amber-200', text: 'text-stone-800' };
     }
     // 僅保留 id 允許字元（用在 onclick="fn('...')" 之類的屬性內）
@@ -2488,6 +2530,27 @@
       // 已綁定通知（已訂閱推播）的裝置不受閒置逾時自動登出影響
       if (currentUser && currentUser.role !== 'checkin' && !pushDeviceBound && Date.now() - lastActivity > SESSION_IDLE_MS) doLogout('閒置過久，已自動登出，請重新登入。');
     }, 15000);
+
+    // 手動「更新」按鈕：重新抓取最新資料並重繪目前畫面（所有課表旁都可點）
+    let manualRefreshBusy = false;
+    async function manualRefresh(btnId) {
+      if (manualRefreshBusy || !currentUser) return;
+      manualRefreshBusy = true;
+      const btn = btnId ? document.getElementById(btnId) : null;
+      const oldHtml = btn ? btn.innerHTML : '';
+      if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-rotate fa-spin"></i> 更新中...'; }
+      try {
+        const ok = await loadAll();
+        if (ok && activeView) switchView(activeView);
+      } finally {
+        manualRefreshBusy = false;
+        if (btn) { btn.disabled = false; btn.innerHTML = oldHtml; }
+      }
+    }
+    // App／分頁從背景切回前景時，自動刷新一次（避免「關掉或切到其他裝置看不到最新課程」要手動重整才會跳出來）
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && currentUser) manualRefresh();
+    });
 
     // 報到頁：保持登入並每 60 秒自動更新今日課程
     setInterval(async () => {
@@ -3035,7 +3098,7 @@
     }
 
     // ---------- 課程種類統計 ----------
-    const COURSE_SHORT = { '馬主騎馬': '馬主', '體驗課程': '體驗', '一對一馬術課程': '一對一', '特殊活動': '特殊活動', '晨練班': '晨練' };
+    const COURSE_SHORT = { '馬主騎馬': '馬主', '馬主騎公司馬': '馬主公司馬', '體驗課程': '體驗', '一對一馬術課程': '一對一', '特殊活動': '特殊活動', '晨練班': '晨練' };
     function renderAdminStats() {
       const root = document.getElementById('admin-stats-body');
       const statusSel = document.getElementById('stats-status');
@@ -3889,7 +3952,7 @@
 
     // 今日各馬匹預計上課堂數（教練／客服／報到／最高權限頁面最上方共用；可依馬匹分類篩選）
     let horseTodayFilter = 'all';
-    const HORSE_TODAY_BOXES = ['coach-horse-today', 'admin-horse-today', 'service-horse-today', 'checkin-horse-today'];
+    const HORSE_TODAY_BOXES = ['coach-horse-today', 'admin-horse-today', 'service-horse-today'];
     function setHorseTodayFilter(f) { horseTodayFilter = f; HORSE_TODAY_BOXES.forEach(id => renderCoachHorseToday(id)); }
     let horseDayDate = '';   // 最高權限可選日期；'' = 今天
     function setHorseDayDate(d) {
@@ -3901,7 +3964,7 @@
     // ---- 自選／未選馬 顯眼提醒（最高權限、教練頁最上方）----
     function renderHorsePickAlert() {
       const today = todayStr();
-      const list = bookings.filter(b => pendingPick(b) && b.date >= addDays(today, -60)).sort((a, b) => (a.date + a.slot).localeCompare(b.date + b.slot));
+      const list = bookings.filter(b => pendingPick(b) && b.date === today).sort((a, b) => (a.date + a.slot).localeCompare(b.date + b.slot));
       const isCoach = currentUser && currentUser.role === 'coach';
       const mine = isCoach ? list.filter(b => b.horsePick === '自選') : list;
       const nSelf = list.filter(b => b.horsePick === '自選').length, nNone = list.filter(b => b.horsePick === '未選').length;
@@ -4156,7 +4219,7 @@
               return;
             }
             const h = horses.find(x => x.id === b.horseId);
-            const cc = courseCellClass(b.course);
+            const cc = courseCellClass(b);
             const isSettled = b.status === '已結課';
             const canOpen = currentUser && (currentUser.role === 'admin' || currentUser.role === 'coach');
             body += `<td class="p-1 border ${cc.bg} ${cc.border} ${cc.text} ${canOpen ? 'cursor-pointer hover:brightness-95' : ''}"
@@ -4459,7 +4522,7 @@
             if (b) {
               const h = horses.find(horse => horse.id === b.horseId);
               const isSettled = b.status === '已結課';
-              const cc = courseCellClass(b.course);
+              const cc = courseCellClass(b);
               rowHtml += `
                 <td class="p-1.5 sm:p-2 border border-stone-200 timetable-cell cursor-pointer ${cc.bg} ${cc.text}" onclick="handleTimetableCellClick('${sid(b.id)}', '${sid(c.id)}')">
                   <div class="font-bold flex items-center justify-between">
@@ -6799,6 +6862,35 @@
     function closeModal(modalId) {
       const el = document.getElementById(modalId);
       if (el) el.classList.add('hidden');
+    }
+
+    // 報到頁：輸入完整電話號碼查詢剩餘堂數（僅完全比對，不做模糊搜尋，避免查到其他會員）
+    function openCheckinBalanceQuery() {
+      const input = document.getElementById('checkin-balance-phone');
+      const result = document.getElementById('checkin-balance-result');
+      input.value = '';
+      result.classList.add('hidden'); result.innerHTML = '';
+      document.getElementById('modal-checkin-balance').classList.remove('hidden');
+      setTimeout(() => input.focus(), 50);
+    }
+    function submitCheckinBalanceQuery() {
+      const raw = document.getElementById('checkin-balance-phone').value.trim();
+      const result = document.getElementById('checkin-balance-result');
+      const digits = raw.replace(/\D/g, '');
+      result.classList.remove('hidden');
+      if (!digits || digits.length < 8) {
+        result.className = 'rounded-lg border p-3 text-sm bg-red-50 border-red-200 text-red-700 font-bold';
+        result.textContent = '請輸入完整電話號碼。';
+        return;
+      }
+      const m = members.find(x => String(x.phone || '').replace(/\D/g, '') === digits);
+      if (!m) {
+        result.className = 'rounded-lg border p-3 text-sm bg-red-50 border-red-200 text-red-700 font-bold';
+        result.textContent = '查無此電話號碼對應的會員，請確認輸入是否正確。';
+        return;
+      }
+      result.className = 'rounded-lg border p-3 text-sm bg-emerald-50 border-emerald-200 text-emerald-900';
+      result.innerHTML = `<div class="font-bold">${esc(m.name)}</div><div class="mt-1">目前剩餘堂數：<span class="text-xl font-black ${num(m.balance) < 0 ? 'text-red-600' : 'text-emerald-700'}">${Number(m.balance).toFixed(1)}</span> 堂</div>`;
     }
 
     function populatePayrollMonths() {
