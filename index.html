@@ -598,7 +598,7 @@
   <!-- ========================================== -->
   <div id="app-authenticated-screen" class="hidden flex-1 w-full flex flex-col">
     <!-- 頂部導覽列 -->
-    <header class="bg-stone-900 text-white shadow-md sticky top-0 z-40 w-full" style="padding-top: env(safe-area-inset-top);">
+    <header class="bg-stone-900 text-white shadow-md sticky top-0 z-40 w-full" style="padding-top: env(safe-area-inset-top); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right);">
       <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center space-x-2.5">
           <div class="w-9 h-9 rounded-full bg-amber-600 text-white flex items-center justify-center font-bold text-lg shadow">N</div>
@@ -1373,7 +1373,7 @@
       <div class="w-full max-w-7xl mx-auto px-4 text-center space-y-1">
         <div>尼普頓馬術創藝園區 Neptune Equestrian | 新竹縣竹北市東海里東興路一段769巷66-1號</div>
         <div>預約專線：0983 666 676</div>
-        <div class="text-stone-500">版本：v26（新增「馬主騎公司馬」課程項目，扣課比照一對一馬術課程，大課表顯示淡橘色）</div>
+        <div class="text-stone-500">版本：v28（頂部導覽列加上左右安全區域留白，修正部分機型瀏海仍擋住右上角鈴鐺按鈕無法點擊的問題）</div>
       </div>
     </footer>
   </div>
@@ -1481,6 +1481,7 @@
       <div class="text-xs text-stone-500">請輸入會員註冊時填寫的完整電話號碼，確認無誤後查詢。</div>
       <input type="tel" id="checkin-balance-phone" placeholder="請輸入完整電話號碼" class="w-full border rounded-lg p-2.5 text-sm font-bold" onkeydown="if(event.key==='Enter')submitCheckinBalanceQuery()">
       <div id="checkin-balance-result" class="hidden rounded-lg border p-3 text-sm"></div>
+      <div id="checkin-balance-history" class="hidden"></div>
       <div class="flex justify-end space-x-2 pt-1">
         <button onclick="closeModal('modal-checkin-balance')" class="px-3 py-1.5 border rounded text-xs">關閉</button>
         <button onclick="submitCheckinBalanceQuery()" class="px-4 py-1.5 bg-amber-700 text-white rounded text-xs font-bold">確認查詢</button>
@@ -6870,14 +6871,17 @@
       const result = document.getElementById('checkin-balance-result');
       input.value = '';
       result.classList.add('hidden'); result.innerHTML = '';
+      const hist = document.getElementById('checkin-balance-history'); hist.classList.add('hidden'); hist.innerHTML = '';
       document.getElementById('modal-checkin-balance').classList.remove('hidden');
       setTimeout(() => input.focus(), 50);
     }
-    function submitCheckinBalanceQuery() {
+    async function submitCheckinBalanceQuery() {
       const raw = document.getElementById('checkin-balance-phone').value.trim();
       const result = document.getElementById('checkin-balance-result');
+      const hist = document.getElementById('checkin-balance-history');
       const digits = raw.replace(/\D/g, '');
       result.classList.remove('hidden');
+      hist.classList.add('hidden'); hist.innerHTML = '';
       if (!digits || digits.length < 8) {
         result.className = 'rounded-lg border p-3 text-sm bg-red-50 border-red-200 text-red-700 font-bold';
         result.textContent = '請輸入完整電話號碼。';
@@ -6891,6 +6895,27 @@
       }
       result.className = 'rounded-lg border p-3 text-sm bg-emerald-50 border-emerald-200 text-emerald-900';
       result.innerHTML = `<div class="font-bold">${esc(m.name)}</div><div class="mt-1">目前剩餘堂數：<span class="text-xl font-black ${num(m.balance) < 0 ? 'text-red-600' : 'text-emerald-700'}">${Number(m.balance).toFixed(1)}</span> 堂</div>`;
+
+      // 報到頁平時只載入「今天」的課程，這裡額外查一次這位會員的歷史已結課紀錄（不含單號、不含課程名稱，僅日期／馬匹／教練）
+      hist.classList.remove('hidden');
+      hist.innerHTML = '<div class="text-xs text-stone-400 pt-2">查詢上課紀錄中...</div>';
+      try {
+        const { data, error } = await sb.from('bookings').select('lesson_date, slot_time, coach_id, horse_id, coach_ids, horse_ids')
+          .eq('member_id', m.id).eq('status', '已結課').order('lesson_date', { ascending: false }).limit(30);
+        if (error) { hist.innerHTML = `<div class="text-xs text-red-600 pt-2">上課紀錄查詢失敗：${esc(error.message)}</div>`; return; }
+        if (!data || !data.length) { hist.innerHTML = '<div class="text-xs text-stone-400 pt-2">目前沒有已結課的上課紀錄。</div>'; return; }
+        const rows = data.map(x => {
+          const cids = (x.coach_ids && x.coach_ids.length) ? x.coach_ids : [x.coach_id];
+          const hids = (x.horse_ids && x.horse_ids.length) ? x.horse_ids : [x.horse_id];
+          const cNames = cids.filter(Boolean).map(id => (coaches.find(c => c.id === id) || {}).name || '-').join('、') || '-';
+          const hNames = hids.filter(Boolean).map(id => (horses.find(h => h.id === id) || {}).name || '-').join('、') || '-';
+          return `<tr class="border-t"><td class="py-1.5 pr-2 whitespace-nowrap">${esc(x.lesson_date)} ${esc(x.slot_time || '')}</td><td class="py-1.5 pr-2">${esc(hNames)}</td><td class="py-1.5">${esc(cNames)}</td></tr>`;
+        }).join('');
+        hist.innerHTML = `<div class="text-xs font-bold text-stone-600 pt-2 pb-1">上課紀錄（已結課，最近 ${data.length} 筆）</div>
+          <div class="max-h-44 overflow-y-auto border rounded-lg"><table class="w-full text-xs text-left"><thead class="bg-stone-50 text-stone-500"><tr><th class="py-1.5 pl-2 pr-2">日期</th><th class="py-1.5 pr-2">馬匹</th><th class="py-1.5 pr-2">教練</th></tr></thead><tbody class="pl-2">${rows}</tbody></table></div>`;
+      } catch (e) {
+        hist.innerHTML = `<div class="text-xs text-red-600 pt-2">上課紀錄查詢失敗：${esc(e.message || e)}</div>`;
+      }
     }
 
     function populatePayrollMonths() {
