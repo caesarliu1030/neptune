@@ -876,6 +876,7 @@
 
         <!-- 教練子視圖 C: 本週大課表 (日期 > 教練 > 會員/馬匹；縱軸為時間) -->
         <div id="coach-sub-week" class="hidden space-y-4">
+          <div id="coach-week-rest-week" class="horse-rest-week-box bg-white p-3.5 sm:p-4 rounded-xl shadow-sm border border-amber-200"></div>
           <div class="bg-white rounded-xl shadow-sm border border-stone-200 p-3.5 sm:p-5 space-y-3">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b pb-2.5">
               <h4 class="font-bold text-xs sm:text-sm text-stone-800 flex items-center gap-1.5">
@@ -902,6 +903,7 @@
 
         <!-- 教練子視圖 A: 課表與統計 -->
         <div id="coach-sub-schedule" class="space-y-4">
+          <div id="coach-today-rest-week" class="horse-rest-week-box bg-white p-3.5 sm:p-4 rounded-xl shadow-sm border border-amber-200"></div>
           <div id="admin-stats-range-toggle" class="hidden flex items-center justify-end gap-1.5">
             <button type="button" onclick="setAdminStatsRange('month')" id="admin-stats-range-month" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-stone-900 text-white">本月</button>
             <button type="button" onclick="setAdminStatsRange('today')" id="admin-stats-range-today" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-stone-600 border hover:bg-stone-50">本日</button>
@@ -1021,6 +1023,7 @@
               </button>
             </div>
           </div>
+          <div id="admin-schedule-rest-week" class="horse-rest-week-box bg-white p-3.5 sm:p-4 rounded-xl shadow-sm border border-amber-200"></div>
           <div class="bg-white border border-stone-200 rounded-xl p-3 space-y-2">
             <div class="flex flex-wrap items-center gap-2">
               <div class="relative w-full sm:w-60">
@@ -1114,7 +1117,7 @@
         <!-- 馬匹與教練設定 -->
         <div id="admin-sec-horses-coaches" class="hidden space-y-4">
           <div id="admin-health-list" class="bg-white p-3.5 sm:p-4 rounded-xl shadow-sm border border-red-200"></div>
-          <div id="admin-horse-rest-week" class="bg-white p-3.5 sm:p-4 rounded-xl shadow-sm border border-amber-200"></div>
+          <div id="admin-horse-rest-week" class="horse-rest-week-box bg-white p-3.5 sm:p-4 rounded-xl shadow-sm border border-amber-200"></div>
           <div class="bg-white p-4 rounded-xl shadow-sm border border-stone-200 space-y-3">
             <div class="flex justify-between items-center border-b pb-2">
               <h4 class="font-bold text-xs sm:text-sm text-stone-800">馬匹名冊與出勤狀態</h4>
@@ -1323,6 +1326,7 @@
         <div id="service-horse-today" class="bg-white p-3.5 sm:p-4 rounded-xl shadow-sm border border-amber-200"></div>
         <div class="flex flex-wrap gap-2 border-b pb-2"><button onclick="switchServiceTab('today')" id="service-tab-today" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-900 text-white">本日課表</button><button onclick="switchServiceTab('week')" id="service-tab-week" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-stone-600 border">七日課表</button><button onclick="switchServiceTab('members')" id="service-tab-members" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-stone-600 border">會員資料</button><button onclick="switchServiceTab('cashflow')" id="service-tab-cashflow" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-stone-600 border">課堂現金流</button><button onclick="switchServiceTab('incidents')" id="service-tab-incidents" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-stone-600 border">🚨 事件紀錄</button></div>
         <section id="service-sec-today" class="space-y-3">
+          <div id="svc-today-rest-week" class="horse-rest-week-box bg-white p-3.5 sm:p-4 rounded-xl shadow-sm border border-amber-200"></div>
           <div class="bg-white rounded-xl shadow-sm border border-stone-200 p-3.5 sm:p-5 space-y-3">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b pb-2.5">
               <h4 class="font-bold text-xs sm:text-sm text-stone-800"><i class="fa-solid fa-table-cells text-amber-600"></i> 本日課表 <span class="text-[10px] text-stone-400 font-normal sm:hidden">(左右滑動查看)</span></h4>
@@ -1338,6 +1342,7 @@
           </div>
         </section>
         <section id="service-sec-week" class="hidden space-y-3">
+          <div id="svc-week-rest-week" class="horse-rest-week-box bg-white p-3.5 sm:p-4 rounded-xl shadow-sm border border-amber-200"></div>
           <div class="bg-white rounded-xl shadow-sm border border-stone-200 p-3.5 sm:p-5 space-y-3">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b pb-2.5">
               <h4 class="font-bold text-xs sm:text-sm text-stone-800"><i class="fa-solid fa-calendar-week text-amber-600"></i> 區間課表 <span id="svc-week-range-label" class="text-[10px] text-stone-500 font-normal"></span> <span class="text-[10px] text-stone-400 font-normal sm:hidden">(左右滑動查看)</span></h4>
@@ -1380,7 +1385,7 @@
       <div class="w-full max-w-7xl mx-auto px-4 text-center space-y-1">
         <div>尼普頓馬術創藝園區 Neptune Equestrian | 新竹縣竹北市東海里東興路一段769巷66-1號</div>
         <div>預約專線：0983 666 676</div>
-        <div class="text-stone-500">版本：v37（教練幫自選馬課程指定馬匹時，通知該堂教練、客服與最高權限）</div>
+        <div class="text-stone-500">版本：v38（七天馬匹排休表也顯示在教練、客服、最高權限的課表頁；教練與客服只能查看）</div>
       </div>
     </footer>
   </div>
@@ -4012,6 +4017,7 @@
       if (currentSec) currentSec.classList.remove('hidden');
       if (currentTabBtn) currentTabBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-900 text-white';
 
+      if (tabName === 'schedule') renderHorseRestWeek();
       // 切換時立即繪製目標表格
       if (tabName === 'pending') renderPendingLessons();
       if (tabName === 'owner-log') renderOwnerLog();
@@ -4139,6 +4145,7 @@
         document.getElementById(`coach-sub-${t}`).classList.toggle('hidden', t !== tab);
         document.getElementById(`coach-tab-${t}`).className = t === tab ? ON : OFF;
       });
+      if (tab === 'schedule' || tab === 'week') renderHorseRestWeek();
       if (tab === 'schedule') renderTimetableMatrix();
       else if (tab === 'week') renderWeekMatrix();
       else if (tab === 'incidents') renderIncidents('C');
@@ -5598,8 +5605,10 @@
       renderHorseRestWeek();
     }
     function renderHorseRestWeek() {
-      const box = document.getElementById('admin-horse-rest-week'); if (!box) return;
-      if (!currentUser || currentUser.role !== 'admin') { box.innerHTML = ''; return; }
+      const boxes = [...document.querySelectorAll('.horse-rest-week-box')];
+      if (!boxes.length) return;
+      if (!currentUser || !['admin', 'coach', 'service'].includes(currentUser.role)) { boxes.forEach(b => b.innerHTML = ''); return; }
+      const canEdit = currentUser.role === 'admin';   // 教練、客服只能看；調整排休仍由最高權限操作
       const today = todayStr(), start = horseRestWeekStart || today;
       const days = Array.from({ length: 7 }, (_, i) => addDays(start, i));
       const WD = ['日', '一', '二', '三', '四', '五', '六'];
@@ -5613,13 +5622,19 @@
           else if (h.rawStatus === '修護暫停' || h.status === '修護暫停') list.push({ h, tag: '修護暫停', cls: 'bg-red-100 text-red-800 border-red-300' });
           else if (d === today && (h.rawStatus === '今日休息' || h.status === '今日休息')) list.push({ h, tag: '今日休息', cls: 'bg-stone-100 text-stone-700 border-stone-300' });
         });
-        const chips = list.length ? list.map(x => `<button type="button" onclick="openHorseRestModal('${sid(x.h.id)}','${esc(d)}')" title="${esc(x.tag)}" class="w-full text-left text-[11px] px-1.5 py-1 rounded border font-bold ${x.cls} hover:brightness-95"><div class="truncate">${esc(x.h.name.split(' ')[0])}</div><div class="text-[9px] font-normal truncate opacity-80">${esc(x.tag)}</div></button>`).join('')
+        const chips = list.length ? list.map(x => {
+            const inner = `<div class="truncate">${esc(x.h.name.split(' ')[0])}</div><div class="text-[9px] font-normal truncate opacity-80">${esc(x.tag)}</div>`;
+            return canEdit
+              ? `<button type="button" onclick="openHorseRestModal('${sid(x.h.id)}','${esc(d)}')" title="${esc(x.tag)}" class="w-full text-left text-[11px] px-1.5 py-1 rounded border font-bold ${x.cls} hover:brightness-95">${inner}</button>`
+              : `<div title="${esc(x.tag)}" class="w-full text-left text-[11px] px-1.5 py-1 rounded border font-bold ${x.cls}">${inner}</div>`;
+          }).join('')
           : '<div class="text-[10px] text-stone-300 text-center py-2">全部出勤</div>';
         return `<div class="border rounded-lg ${d === today ? 'border-amber-400 bg-amber-50/40' : 'border-stone-200'} flex flex-col">
           <div class="text-center text-[11px] font-bold py-1 border-b ${d === today ? 'text-amber-800' : 'text-stone-600'}">${esc(d.slice(5))}（${wd}）${d === today ? '<span class="text-[9px] ml-0.5">今天</span>' : ''}<div class="text-[9px] font-normal text-stone-400">休息 ${list.length} 匹</div></div>
           <div class="p-1 space-y-1 max-h-56 overflow-y-auto">${chips}</div></div>`;
       }).join('');
-      box.innerHTML = `<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+      const hint = canEdit ? '點馬名可以調整或取消那天的排休；要幫其他馬排休，請到「馬匹教練」頁的馬匹卡片按「排休」。' : '排休由最高權限設定，這裡只能查看。';
+      const html = `<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
           <h4 class="font-bold text-sm text-stone-800">🗓️ 七天馬匹排休表 <span class="text-[11px] font-normal text-stone-400">${esc(days[0])} ～ ${esc(days[6])}</span></h4>
           <div class="flex items-center gap-1.5">
             <button type="button" onclick="setHorseRestWeek(-7)" class="px-2 py-0.5 text-xs border rounded bg-stone-50">前 7 天</button>
@@ -5627,8 +5642,9 @@
             <input type="date" value="${esc(start)}" onchange="setHorseRestWeek(this.value)" class="border rounded px-2 py-0.5 text-xs font-bold">
             <button type="button" onclick="setHorseRestWeek(7)" class="px-2 py-0.5 text-xs border rounded bg-stone-50">後 7 天</button>
           </div></div>
-        <div class="text-[10px] text-stone-500 mb-2">點馬名可以調整或取消那天的排休；要幫其他馬排休，請到下方馬匹卡片按「排休」。</div>
+        <div class="text-[10px] text-stone-500 mb-2">${hint}</div>
         <div class="overflow-x-auto touch-scroll"><div class="grid grid-cols-7 gap-1.5 min-w-[720px]">${cols}</div></div>`;
+      boxes.forEach(b => { b.innerHTML = html; });
     }
     async function afterHorseRestChange() {
       await loadHorseRests();
@@ -6461,6 +6477,7 @@
       currentServiceTab = tab;
       renderCoachHorseToday('service-horse-today');
       ['today','week','members','cashflow','incidents'].forEach(t => { document.getElementById(`service-sec-${t}`).classList.toggle('hidden', t !== tab); const b=document.getElementById(`service-tab-${t}`); b.className=t===tab?'px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-900 text-white':'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-stone-600 border'; });
+      if(tab==='today'||tab==='week') renderHorseRestWeek();
       if(tab==='today') renderTimetableMatrix('svc-'); else if(tab==='week') renderWeekMatrix('svc-'); else if(tab==='members') renderServiceMembers(); else if(tab==='incidents') renderIncidents('S'); else renderCashflow('S');
     }
     function renderCheckinToday() {
