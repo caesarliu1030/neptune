@@ -32,7 +32,7 @@
   --visualization-foreground-color: #FFFFFF !important;
   --global-navbar-foreground-color: #5A5A5B !important;
   --chat-column-base: 720px !important;
-  --chat-column-max: 720px !important;
+  --chat-column-max: clamp(888px, 50vw, 1200px) !important;
   --color-bg: #faf9fc !important;
   --color-navbar-bg: #f9f9fb !important;
   --color-navbar-fg: #131920 !important;
@@ -527,6 +527,12 @@
   <!-- FontAwesome 圖示庫 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style nonce="LTbw03MihzEJPGhhv7vk/A==">
+    /* 簽名板：簽名時鎖住整頁捲動、不能選字、不跳長按選單 */
+    canvas.sign-pad { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; display: block; }
+    body.signing { overflow: hidden; touch-action: none; overscroll-behavior: none; }
+    /* 同意書內文框：在框內捲到底時，不會把捲動帶到外層視窗（iPad 常見「怎麼滑都是整個視窗在動、框裡捲不下去」） */
+    .cs-body { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
+
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
     .gold-grad { background: linear-gradient(135deg, #1e3a2f 0%, #11241c 100%); }
     .timetable-cell { min-width: 120px; height: 75px; }
@@ -1108,6 +1114,7 @@
         <!-- 馬匹與教練設定 -->
         <div id="admin-sec-horses-coaches" class="hidden space-y-4">
           <div id="admin-health-list" class="bg-white p-3.5 sm:p-4 rounded-xl shadow-sm border border-red-200"></div>
+          <div id="admin-horse-rest-week" class="bg-white p-3.5 sm:p-4 rounded-xl shadow-sm border border-amber-200"></div>
           <div class="bg-white p-4 rounded-xl shadow-sm border border-stone-200 space-y-3">
             <div class="flex justify-between items-center border-b pb-2">
               <h4 class="font-bold text-xs sm:text-sm text-stone-800">馬匹名冊與出勤狀態</h4>
@@ -1373,7 +1380,7 @@
       <div class="w-full max-w-7xl mx-auto px-4 text-center space-y-1">
         <div>尼普頓馬術創藝園區 Neptune Equestrian | 新竹縣竹北市東海里東興路一段769巷66-1號</div>
         <div>預約專線：0983 666 676</div>
-        <div class="text-stone-500">版本：v30（教練編輯課程時新增「上課歷史」按鈕，只顯示該學員已結課的日期與馬匹）</div>
+        <div class="text-stone-500">版本：v37（教練幫自選馬課程指定馬匹時，通知該堂教練、客服與最高權限）</div>
       </div>
     </footer>
   </div>
@@ -1468,7 +1475,7 @@
   </div>
 
   <div id="modal-checkin-signature" class="fixed inset-0 bg-black/60 z-[60] flex items-center justify-center p-2 sm:p-4 hidden">
-    <div class="bg-white rounded-2xl w-full max-w-4xl p-4 sm:p-6 space-y-4 shadow-2xl max-h-[96vh] overflow-y-auto"><h3 class="font-bold text-xl sm:text-2xl">會員報到簽名</h3><div id="checkin-lesson-info" class="bg-stone-50 rounded-lg border p-3 text-base sm:text-lg"></div><div class="text-red-700 bg-red-50 border border-red-200 rounded-lg p-3 text-base sm:text-xl font-bold">提醒：請會員簽名確認，並簽上本日日期：<span id="checkin-today-date"></span></div><canvas id="checkin-sign-canvas" width="1400" height="640" class="w-full border-2 border-dashed rounded-xl bg-white" style="touch-action: none; height: min(52vh, 420px);"></canvas><div class="flex justify-between items-center text-base"><button onclick="clearCheckinSignature()" class="underline px-3 py-3">清除重簽</button><div class="flex gap-3"><button onclick="closeModal('modal-checkin-signature')" class="border rounded-lg px-6 py-3">取消</button><button onclick="submitCheckinSignature()" class="bg-stone-900 text-white rounded-lg px-8 py-3 font-bold">簽名並報到</button></div></div></div>
+    <div class="bg-white rounded-2xl w-full max-w-4xl p-4 sm:p-6 space-y-4 shadow-2xl max-h-[96vh] overflow-y-auto"><h3 class="font-bold text-xl sm:text-2xl">會員報到簽名</h3><div id="checkin-lesson-info" class="bg-stone-50 rounded-lg border p-3 text-base sm:text-lg"></div><div class="text-red-700 bg-red-50 border border-red-200 rounded-lg p-3 text-base sm:text-xl font-bold">提醒：請會員簽名確認，並簽上本日日期：<span id="checkin-today-date"></span></div><canvas id="checkin-sign-canvas" width="1400" height="640" class="w-full border-2 border-dashed rounded-xl bg-white" style="touch-action: none; height: 360px;"></canvas><div class="text-sm text-stone-500 -mt-2">請用<b>一根手指</b>在框內簽完整姓名，簽名時畫面不會捲動。</div><div class="flex justify-between items-center text-base"><button onclick="clearCheckinSignature()" class="underline px-3 py-3">清除重簽</button><div class="flex gap-3"><button onclick="closeModal('modal-checkin-signature')" class="border rounded-lg px-6 py-3">取消</button><button onclick="submitCheckinSignature()" class="bg-stone-900 text-white rounded-lg px-8 py-3 font-bold">簽名並報到</button></div></div></div>
   </div>
 
   <!-- 報到頁：輸入完整電話號碼查詢剩餘堂數 -->
@@ -3326,6 +3333,48 @@
         : '<tr><td colspan="5" class="p-3 text-center text-stone-400">查無會員資料</td></tr>';
     }
 
+    // --- 共用簽名板行為（報到簽名、同意書簽名、課後核銷簽名共用）---
+    // 只認第一根手指（第二根手指、手掌碰到都不理，線不會亂跳）；簽名時鎖住整頁捲動與縮放；
+    // 手指一次跳太遠視為誤觸、不畫直線；回報筆畫總長度，讓呼叫端判斷是不是真的有簽
+    const SIGN_MIN_INK = 0.25;   // 筆畫總長度至少要有畫布寬度的 25% 才算有簽名
+    function bindSafeSignPad(cv, onInk) {
+      cv.classList.add('sign-pad');
+      const st = { ink: 0 };
+      let activeId = null, last = null;
+      const ctx = cv.getContext('2d');
+      const pos = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * cv.width / r.width, y: (e.clientY - r.top) * cv.height / r.height }; };
+      const end = e => { if (activeId === null || (e && e.pointerId !== activeId)) return; activeId = null; last = null; document.body.classList.remove('signing'); };
+      cv.addEventListener('pointerdown', e => {
+        e.preventDefault();
+        if (activeId !== null) return;
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        activeId = e.pointerId;
+        try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+        document.body.classList.add('signing');
+        last = pos(e);
+        ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(last.x + 0.1, last.y); ctx.stroke();
+      });
+      cv.addEventListener('pointermove', e => {
+        if (e.pointerId !== activeId) return;
+        e.preventDefault();
+        const evs = (e.getCoalescedEvents && e.getCoalescedEvents().length) ? e.getCoalescedEvents() : [e];
+        const jump = cv.width * 0.2;
+        evs.forEach(ev => {
+          const p = pos(ev), d = Math.hypot(p.x - last.x, p.y - last.y);
+          if (d > jump) { last = p; return; }
+          ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+          st.ink += d; last = p;
+        });
+        if (onInk) onInk(st.ink);
+      });
+      ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => cv.addEventListener(ev, end));
+      ['touchstart', 'touchmove', 'touchend'].forEach(ev => cv.addEventListener(ev, e => e.preventDefault(), { passive: false }));
+      cv.addEventListener('contextmenu', e => e.preventDefault());
+      return st;
+    }
+    // iOS 雙指縮放：只在簽名中或手指在簽名框上時擋掉，其他頁面照常可以縮放
+    document.addEventListener('gesturestart', e => { if (document.body.classList.contains('signing') || (e.target && e.target.closest && e.target.closest('canvas.sign-pad'))) e.preventDefault(); }, { passive: false });
+
     // --- 簽名板（每份同意書一塊）---
     const csPads = {};
     function csInitPad(cv, key, caption) {
@@ -3338,12 +3387,8 @@
           ctx.fillStyle = '#44403c'; ctx.font = 'bold 36px "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif'; ctx.textBaseline = 'middle'; ctx.fillText(caption, 24, 40, cv.width - 48);
           ctx.strokeStyle = '#a8a29e'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, 77); ctx.lineTo(cv.width, 77); ctx.stroke();
         }
-        ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#111'; csPads[key].dirty = false; };
-      let drawing = false;
-      const pos = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * cv.width / r.width, y: (e.clientY - r.top) * cv.height / r.height }; };
-      cv.addEventListener('pointerdown', e => { drawing = true; cv.setPointerCapture(e.pointerId); const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + .1, p.y); ctx.stroke(); csPads[key].dirty = true; e.preventDefault(); });
-      cv.addEventListener('pointermove', e => { if (!drawing) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); });
-      ['pointerup', 'pointercancel'].forEach(ev => cv.addEventListener(ev, () => { drawing = false; }));
+        ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#111'; csPads[key].dirty = false; if (padSt) padSt.ink = 0; };
+      const padSt = bindSafeSignPad(cv, ink => { csPads[key].dirty = ink >= cv.width * SIGN_MIN_INK; });
       cv.clearPad = reset; reset();
     }
     let csMemberId = '', csDocsToSign = [];
@@ -3379,8 +3424,11 @@
       const root = document.getElementById('cs-docs');
       root.innerHTML = todo.map(d => `<div class="border rounded-xl p-3 space-y-2">
         <div class="font-bold text-sm text-stone-900">${esc(d.doc_no)}. ${esc(d.title)} <span class="text-[10px] text-stone-400 font-normal">版本 ${esc(d.version)}・指紋 ${esc(String(d.body_sha256).slice(0, 12))}</span></div>
-        <div id="cs-body-${d.doc_no}" onscroll="csCheckRead(${d.doc_no})" class="max-h-[40vh] overflow-y-auto border rounded-lg bg-stone-50 p-2.5 text-sm leading-relaxed whitespace-pre-wrap break-words">${esc(d.body)}</div>
-        <div id="cs-readstate-${d.doc_no}" class="text-xs font-bold text-red-600">請先將上方內容捲動閱讀至最底，才能簽名。</div>
+        <div id="cs-body-${d.doc_no}" onscroll="csCheckRead(${d.doc_no})" class="cs-body max-h-[40vh] overflow-y-auto border rounded-lg bg-stone-50 p-2.5 text-sm leading-relaxed whitespace-pre-wrap break-words"><div>${esc(d.body)}</div><div id="cs-end-${d.doc_no}" class="cs-end text-center text-[11px] text-stone-400 pt-3 pb-1">── 同意書內容到此結束 ──</div></div>
+        <div class="flex items-center justify-between gap-2">
+          <div id="cs-readstate-${d.doc_no}" class="text-xs font-bold text-red-600">請先將上方內容捲動閱讀至最底，才能簽名。</div>
+          <button type="button" id="cs-expand-${d.doc_no}" onclick="csExpandBody(${d.doc_no})" class="shrink-0 text-[11px] border border-stone-300 rounded-lg px-2 py-1 font-bold text-stone-600 bg-white">捲不動？展開全文</button>
+        </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
           <div><label class="block font-bold mb-0.5">簽署人身分</label><select id="cs-type-${d.doc_no}" onchange="csTypeChange(${d.doc_no})" class="w-full border rounded p-2"><option value="本人">本人</option><option value="法定代理人">法定代理人（未成年等）</option></select></div>
           <div><label class="block font-bold mb-0.5">簽署人姓名</label><input id="cs-name-${d.doc_no}" maxlength="50" class="w-full border rounded p-2" value="${esc(m.name)}"></div>
@@ -3394,12 +3442,37 @@
       csRead = {}; document.getElementById('cs-agree').disabled = true;
       document.getElementById('modal-consent-sign').classList.remove('hidden');
       todo.forEach(d => csCheckRead(d.doc_no));
+      csWatchEnd(todo);
       document.getElementById('modal-consent-sign').classList.remove('hidden');
     }
     let csRead = {};
+    // 同意書「讀到最底」判斷：
+    //  1. 捲動到距離底部 24px 內就算（原本只容許 6px，平板縮放、小數點像素時常常差一點點永遠到不了）
+    //  2. 另外用「結尾那一行有沒有出現在畫面上」來判斷，不管是在框內捲、還是整個視窗捲到底都算
+    //  3. 內容比框短、根本不用捲的時候，直接算讀完
+    let csObserver = null;
+    function csWatchEnd(docs) {
+      if (csObserver) { csObserver.disconnect(); csObserver = null; }
+      if (!('IntersectionObserver' in window)) return;
+      csObserver = new IntersectionObserver(entries => entries.forEach(en => {
+        if (en.isIntersecting) { const n = Number(en.target.id.replace('cs-end-', '')); csMarkRead(n); }
+      }), { threshold: 0.5 });
+      docs.forEach(d => { const el = document.getElementById(`cs-end-${d.doc_no}`); if (el) csObserver.observe(el); });
+    }
+    function csExpandBody(n) {
+      const el = document.getElementById(`cs-body-${n}`); if (!el) return;
+      el.classList.remove('max-h-[40vh]', 'overflow-y-auto');   // 拿掉框內捲動，改成整個視窗往下捲就能看完全文
+      const b = document.getElementById(`cs-expand-${n}`); if (b) b.classList.add('hidden');
+      setTimeout(() => csCheckRead(n), 50);
+    }
     function csCheckRead(n) {
       const el = document.getElementById(`cs-body-${n}`); if (!el || csRead[n]) return;
-      if (el.scrollTop + el.clientHeight < el.scrollHeight - 6) return;
+      const scrollable = el.scrollHeight - el.clientHeight > 2;
+      if (scrollable && Math.ceil(el.scrollTop + el.clientHeight) < el.scrollHeight - 24) return;
+      csMarkRead(n);
+    }
+    function csMarkRead(n) {
+      if (csRead[n]) return;
       csRead[n] = true;
       const st = document.getElementById(`cs-readstate-${n}`); st.textContent = '✓ 已閱讀至最底'; st.className = 'text-xs font-bold text-emerald-700';
       document.getElementById(`cs-lock-${n}`).classList.add('hidden');
@@ -3428,7 +3501,7 @@
         if (!name) { fail(`第 ${n} 份：請填寫簽署人姓名。`); return; }
         if (type === '法定代理人' && !rel) { fail(`第 ${n} 份：法定代理人請填寫與學員的關係。`); return; }
         if (!csRead[n]) { fail(`第 ${n} 份：請先將同意書閱讀至最底。`); return; }
-        if (!csPads[n] || !csPads[n].dirty) { fail(`第 ${n} 份：請先簽名。`); return; }
+        if (!csPads[n] || !csPads[n].dirty) { fail(`第 ${n} 份：還沒簽名或簽名太短，請用一根手指在框內簽完整姓名。`); return; }
         items.push({ document_id: d.id, read_to_end: true, signer_type: type, signer_name: name, signer_relation: type === '法定代理人' ? rel : '', signature: composeConsentCanvas(document.getElementById(`cs-canvas-${n}`), stamp, memberLabel, d.title, name, type).toDataURL('image/png') });
       }
       if (!document.getElementById('cs-agree').checked) { fail('請勾選「同意以電子方式簽署」。'); return; }
@@ -3670,6 +3743,7 @@
     function renderAdminHorsesAndCoaches() {
       renderCoachHorseToday('admin-horse-today');
       renderHealthAlerts();
+      renderHorseRestWeek();
       const hContainer = document.getElementById('admin-horse-cards-container');
       const fBar = document.getElementById('admin-horse-filter');
       if (fBar) {
@@ -4016,6 +4090,9 @@
       if (bookings.some(x => x.id !== b.id && x.status !== '已取消' && x.date === b.date && x.slot === b.slot && (x.horseIds && x.horseIds.length ? x.horseIds : [x.horseId]).includes(h.id))) { alert(`${h.name} 在 ${b.slot} 已有其他課程！`); return; }
       const { error } = await sb.rpc('set_booking_horse', { p_booking: String(b.id), p_horse: String(h.id) });
       if (error) { alert(/function|schema cache/i.test(error.message) ? '請先在 Supabase 執行 migration_horse_pick.sql' : error.message); return; }
+      // 自選馬已指定馬匹：比照規則②課程修改，通知這堂課的教練／客服／最高權限（排除操作者本人）
+      { const cids = ((b.coachIds && b.coachIds.length) ? b.coachIds : [b.coachId]).filter(Boolean).map(String);
+        notifyCourseEvent(cids, '🐴 自選馬已指定', `${b.date} ${b.slot} ${b.memberName}的課已指定馬匹：${h.name.split(' ')[0]}`, '/'); }
       closeModal('modal-coach-pick-horse');
       await loadAll();
       alert(`已指定馬匹：${h.name}`);
@@ -4645,6 +4722,8 @@
 
     async function saveAdminEditBooking() {
       if (!requireRole('admin', 'coach')) return;
+      const before = bookings.find(x => x.id === activeAdminEditBookingId);   // 修改前的內容，用來找出「被換掉的教練」
+      const oldCoachIds = before ? ((before.coachIds && before.coachIds.length) ? before.coachIds : [before.coachId]).filter(Boolean).map(String) : [];
       const { error } = await sb.rpc('edit_lesson', { p_booking: activeAdminEditBookingId, p_member: document.getElementById('admin-edit-book-member').value, p_date: document.getElementById('admin-edit-book-date').value,
         p_slot: document.getElementById('admin-edit-book-slot').value, p_course: document.getElementById('admin-edit-book-course').value, p_coach: document.getElementById('admin-edit-book-coach').value, p_horse: horseIdOf(document.getElementById('admin-edit-book-horse').value), p_level: document.getElementById('admin-edit-book-level').value, p_flex: Number(document.getElementById('admin-edit-book-flex').value || 0), p_slots: document.getElementById('admin-edit-book-course').value === '特殊活動' ? Array.from(document.getElementById('admin-edit-book-slot').selectedOptions).map(o=>o.value).filter(v=>v[0]!=='_') : null, p_coaches: document.getElementById('admin-edit-book-course').value === '特殊活動' ? Array.from(document.getElementById('admin-edit-book-coach').selectedOptions).map(o=>o.value).filter(v=>v[0]!=='_') : null, p_horses: document.getElementById('admin-edit-book-course').value === '特殊活動' ? Array.from(document.getElementById('admin-edit-book-horse').selectedOptions).map(o=>o.value).filter(v=>v[0]!=='_') : null, p_note: document.getElementById('admin-edit-book-note').value.trim().slice(0, 500) });
       if (error) { alert(error.message); return; }
@@ -4654,8 +4733,13 @@
       { const mName = (members.find(m => m.id === document.getElementById('admin-edit-book-member').value) || {}).name || '';
         const isSp = document.getElementById('admin-edit-book-course').value === '特殊活動';
         const slotTxt = isSp ? Array.from(document.getElementById('admin-edit-book-slot').selectedOptions).map(o => o.value).join('、') : document.getElementById('admin-edit-book-slot').value;
-        notifyCourseEvent(selectedCoachIds('admin-edit-book-course', 'admin-edit-book-coach'), '✏️ 課程內容已更新',
-          `您 ${document.getElementById('admin-edit-book-date').value} ${slotTxt} ${mName}的課程內容已更新`, '/'); }
+        const newCoachIds = selectedCoachIds('admin-edit-book-course', 'admin-edit-book-coach').map(String);
+        notifyCourseEvent(newCoachIds, '✏️ 課程內容已更新',
+          `您 ${document.getElementById('admin-edit-book-date').value} ${slotTxt} ${mName}的課程內容已更新`, '/');
+        // 原本負責、這次被換掉的教練：通知他這堂課已不是他的（排除操作者本人）
+        const opCoach = currentUser.role === 'coach' ? String(currentUser.coachId) : null;
+        oldCoachIds.filter(id => !newCoachIds.includes(id) && id !== opCoach).forEach(id =>
+          pushNotifySilent({ target_coach_id: id }, '🔁 課程已改由其他教練', `${before.date} ${before.slot} ${before.memberName}的課已改由其他教練負責`, '/')); }
       await loadAll();
       alert('預約內容已更新！');
       closeModal('modal-admin-edit-booking');
@@ -5488,19 +5572,63 @@
           <button type="button" onclick="clearHorseRestRange(${i})" class="shrink-0 text-red-700 border border-red-200 bg-white px-2 py-0.5 rounded text-[10px] font-bold">取消</button>
         </div>`).join('') : '<div class="text-stone-400">目前沒有排休</div>';
     }
-    function openHorseRestModal(horseId) {
+    function openHorseRestModal(horseId, dateStr) {
       if (!requireRole('admin')) return;
       const h = horses.find(x => x.id === horseId);
       if (!h) return;
       activeRestHorseId = h.id;
       document.getElementById('rest-horse-name').textContent = h.name.split(' ')[0];
-      const today = todayStr();
+      const fromDay = isValidDate(dateStr) ? dateStr : todayStr();   // 從七天排休表點進來時，預設帶入那一天
+      const today = fromDay;
       document.getElementById('rest-from').value = today;
-      document.getElementById('rest-to').value = addDays(today, 6);   // 預設一週
+      document.getElementById('rest-to').value = isValidDate(dateStr) ? dateStr : addDays(today, 6);   // 預設一週；從排休表點進來則預設只排那一天
       document.getElementById('rest-reason').value = '';
       updateRestHint();
       renderHorseRestExisting();
       document.getElementById('modal-horse-rest').classList.remove('hidden');
+    }
+
+    // ---- 七天馬匹排休表（最高權限：馬匹健康提醒與馬匹名冊之間）----
+    let horseRestWeekStart = '';   // '' = 從今天開始
+    function setHorseRestWeek(v) {
+      const base = horseRestWeekStart || todayStr();
+      if (v === 'today') horseRestWeekStart = '';
+      else if (typeof v === 'number') horseRestWeekStart = addDays(base, v);
+      else if (isValidDate(v)) horseRestWeekStart = v;
+      renderHorseRestWeek();
+    }
+    function renderHorseRestWeek() {
+      const box = document.getElementById('admin-horse-rest-week'); if (!box) return;
+      if (!currentUser || currentUser.role !== 'admin') { box.innerHTML = ''; return; }
+      const today = todayStr(), start = horseRestWeekStart || today;
+      const days = Array.from({ length: 7 }, (_, i) => addDays(start, i));
+      const WD = ['日', '一', '二', '三', '四', '五', '六'];
+      const active = horses.filter(h => h.category !== '已除役' && h.status !== '已除役');
+      const cols = days.map(d => {
+        const [y, m, dd] = d.split('-').map(Number), wd = WD[new Date(y, m - 1, dd).getDay()];
+        const list = [];
+        active.forEach(h => {
+          const r = horseRestOn(h.id, d);
+          if (r) list.push({ h, tag: r.reason || '排休', cls: 'bg-amber-100 text-amber-900 border-amber-300' });
+          else if (h.rawStatus === '修護暫停' || h.status === '修護暫停') list.push({ h, tag: '修護暫停', cls: 'bg-red-100 text-red-800 border-red-300' });
+          else if (d === today && (h.rawStatus === '今日休息' || h.status === '今日休息')) list.push({ h, tag: '今日休息', cls: 'bg-stone-100 text-stone-700 border-stone-300' });
+        });
+        const chips = list.length ? list.map(x => `<button type="button" onclick="openHorseRestModal('${sid(x.h.id)}','${esc(d)}')" title="${esc(x.tag)}" class="w-full text-left text-[11px] px-1.5 py-1 rounded border font-bold ${x.cls} hover:brightness-95"><div class="truncate">${esc(x.h.name.split(' ')[0])}</div><div class="text-[9px] font-normal truncate opacity-80">${esc(x.tag)}</div></button>`).join('')
+          : '<div class="text-[10px] text-stone-300 text-center py-2">全部出勤</div>';
+        return `<div class="border rounded-lg ${d === today ? 'border-amber-400 bg-amber-50/40' : 'border-stone-200'} flex flex-col">
+          <div class="text-center text-[11px] font-bold py-1 border-b ${d === today ? 'text-amber-800' : 'text-stone-600'}">${esc(d.slice(5))}（${wd}）${d === today ? '<span class="text-[9px] ml-0.5">今天</span>' : ''}<div class="text-[9px] font-normal text-stone-400">休息 ${list.length} 匹</div></div>
+          <div class="p-1 space-y-1 max-h-56 overflow-y-auto">${chips}</div></div>`;
+      }).join('');
+      box.innerHTML = `<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+          <h4 class="font-bold text-sm text-stone-800">🗓️ 七天馬匹排休表 <span class="text-[11px] font-normal text-stone-400">${esc(days[0])} ～ ${esc(days[6])}</span></h4>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="setHorseRestWeek(-7)" class="px-2 py-0.5 text-xs border rounded bg-stone-50">前 7 天</button>
+            <button type="button" onclick="setHorseRestWeek('today')" class="px-2 py-0.5 text-xs border rounded bg-stone-50">今天</button>
+            <input type="date" value="${esc(start)}" onchange="setHorseRestWeek(this.value)" class="border rounded px-2 py-0.5 text-xs font-bold">
+            <button type="button" onclick="setHorseRestWeek(7)" class="px-2 py-0.5 text-xs border rounded bg-stone-50">後 7 天</button>
+          </div></div>
+        <div class="text-[10px] text-stone-500 mb-2">點馬名可以調整或取消那天的排休；要幫其他馬排休，請到下方馬匹卡片按「排休」。</div>
+        <div class="overflow-x-auto touch-scroll"><div class="grid grid-cols-7 gap-1.5 min-w-[720px]">${cols}</div></div>`;
     }
     async function afterHorseRestChange() {
       await loadHorseRests();
@@ -6359,8 +6487,15 @@
       });
       root.innerHTML=html+'</tbody></table>';
     }
-    function initCheckinPad(){const cv=document.getElementById('checkin-sign-canvas'); if(!cv||cv.dataset.ready) return; cv.dataset.ready='1'; const ctx=cv.getContext('2d'); let drawing=false; const pos=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}}; cv.addEventListener('pointerdown',e=>{drawing=true;cv.setPointerCapture(e.pointerId);const p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+.1,p.y);ctx.stroke();checkinDirty=true;e.preventDefault()});cv.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke();checkinDirty=true;e.preventDefault()});['pointerup','pointercancel'].forEach(ev=>cv.addEventListener(ev,()=>drawing=false)); clearCheckinSignature();}
-    function clearCheckinSignature(){const cv=document.getElementById('checkin-sign-canvas');if(!cv)return;const c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);c.lineWidth=7;c.lineCap='round';c.lineJoin='round';c.strokeStyle='#111';checkinDirty=false;}
+    let checkinPadSt = null;
+    function initCheckinPad(){
+      const cv=document.getElementById('checkin-sign-canvas'); if(!cv) return;
+      cv.style.height = Math.max(240, Math.min(420, Math.round(window.innerHeight * 0.45))) + 'px';   // 打開時決定一次高度，之後不會因瀏覽器工具列收合而變形
+      if(cv.dataset.ready) return; cv.dataset.ready='1';
+      checkinPadSt = bindSafeSignPad(cv, ink => { checkinDirty = ink >= cv.width * SIGN_MIN_INK; });
+      clearCheckinSignature();
+    }
+    function clearCheckinSignature(){const cv=document.getElementById('checkin-sign-canvas');if(!cv)return;const c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);c.lineWidth=7;c.lineCap='round';c.lineJoin='round';c.strokeStyle='#111';checkinDirty=false;if(checkinPadSt)checkinPadSt.ink=0;}
     // ---- 報到簽名檔：燒入「報到時間（伺服器時間、台灣時區）＋會員＋課堂」的浮水印 ----
     let serverOffsetMs = 0, serverTimeOk = false;
     async function syncServerTime() {
@@ -6408,7 +6543,7 @@
       return composeStamped(cv, { wm: '尼普頓馬術 同意書 ', title: '簽署時間', stamp, sub: `會員：${memberName}｜《${docTitle}》｜簽署人：${signer}（${type}）` });
     }
     function openCheckinSignature(id,skipConsent){if(!requireRole('checkin','admin'))return;const b=bookings.find(x=>x.id===id);if(!b)return;if(b.status==='已結課'){alert('此課堂已完成報到。');return;}if(!skipConsent&&consentOk&&consentDocs.length>=CONSENT_NEED&&consentStatus(b.memberId).done<CONSENT_NEED){openConsentSign(b.memberId,()=>openCheckinSignature(id,true));return;} syncServerTime();activeCheckinBookingId=id;document.getElementById('checkin-lesson-info').textContent=`${b.date} ${b.slot}｜${b.memberName}｜${b.course}`;document.getElementById('checkin-today-date').textContent=todayStr();initCheckinPad();clearCheckinSignature();document.getElementById('modal-checkin-signature').classList.remove('hidden');}
-    async function submitCheckinSignature(){if(!requireRole('checkin','admin'))return;if(!checkinDirty){alert('請先請會員在簽名框內簽名。');return;}const b=bookings.find(x=>x.id===activeCheckinBookingId);if(!b)return;const cv=document.getElementById('checkin-sign-canvas');if(!serverTimeOk)await syncServerTime();const out=composeCheckinCanvas(cv,b,serverStamp());const blob=await new Promise(resolve=>out.toBlob(resolve,'image/png'));if(!blob){alert('簽名圖產生失敗');return;}const path=`${b.id}/${Date.now()}.png`;const up=await sb.storage.from('signatures').upload(path,blob,{contentType:'image/png'});if(up.error){alert('簽名上傳失敗：'+up.error.message);return;}const {error}=await sb.rpc('checkin_lesson',{p_booking:b.id,p_signature:path});if(error){await sb.storage.from('signatures').remove([path]);alert(error.message);return;}closeModal('modal-checkin-signature');await loadAll();renderCheckinToday();if(currentUser.role==='admin')renderPendingLessons();alert('報到完成，堂數依預約時試算結果扣除。');}
+    async function submitCheckinSignature(){if(!requireRole('checkin','admin'))return;if(!checkinDirty){alert('還沒簽名或簽名太短，請會員用一根手指在框內簽完整姓名。');return;}const b=bookings.find(x=>x.id===activeCheckinBookingId);if(!b)return;const cv=document.getElementById('checkin-sign-canvas');if(!serverTimeOk)await syncServerTime();const out=composeCheckinCanvas(cv,b,serverStamp());const blob=await new Promise(resolve=>out.toBlob(resolve,'image/png'));if(!blob){alert('簽名圖產生失敗');return;}const path=`${b.id}/${Date.now()}.png`;const up=await sb.storage.from('signatures').upload(path,blob,{contentType:'image/png'});if(up.error){alert('簽名上傳失敗：'+up.error.message);return;}const {error}=await sb.rpc('checkin_lesson',{p_booking:b.id,p_signature:path});if(error){await sb.storage.from('signatures').remove([path]);alert(error.message);return;}closeModal('modal-checkin-signature');await loadAll();renderCheckinToday();if(currentUser.role==='admin')renderPendingLessons();alert('報到完成，堂數依預約時試算結果扣除。');}
     function renderPendingLessons(){const body=document.getElementById('admin-pending-tbody');if(!body)return;const pending=bookings.filter(b=>b.status==='已預約' && b.date<=todayStr()).sort((a,b)=>(a.date+a.slot).localeCompare(b.date+b.slot));const count=document.getElementById('pending-before-today-count');if(count)count.textContent=pending.length;body.innerHTML=pending.length?pending.map(b=>`<tr class="border-t"><td class="p-2">${esc(b.date)} ${esc(b.slot)}</td><td class="p-2">${esc(b.memberName)}</td><td class="p-2">${esc(b.course)}／${esc(b.courseLevel||'一般課程')}</td><td class="p-2">${esc(horses.find(h=>h.id===b.horseId)?.name||'-')}</td><td class="p-2">${esc(b.estCost)}</td><td class="p-2 space-x-1"><button onclick="openAdminEditBookingModal('${sid(b.id)}')" class="px-2 py-1 bg-stone-800 text-white rounded">編輯</button><button onclick="openSignLinkModal('${sid(b.id)}')" class="px-2 py-1 bg-amber-600 text-white rounded">生成補簽網址</button></td></tr>`).join(''):'<tr><td colspan="6" class="p-4 text-center text-stone-400">沒有未報到課程</td></tr>'; }
     function renderOwnerLog(service=false){
       const key = service ? 'ownerService' : 'ownerAdmin';
@@ -6601,6 +6736,13 @@
         p_level: document.getElementById('booking-course-level')?.value || '一般課程', p_flex: Number(document.getElementById('booking-flex-extra')?.value || 0), p_slots: selectedCourse === '特殊活動' ? selectedSpecialSlots : null, p_coaches: selectedCourse === '特殊活動' ? Array.from(document.getElementById('booking-coach').selectedOptions).map(o=>o.value).filter(v=>v[0]!=='_') : null, p_horses: selectedCourse === '特殊活動' ? Array.from(document.getElementById('booking-horse').selectedOptions).map(o=>o.value).filter(v=>v[0]!=='_') : null, p_note: (document.getElementById('booking-note')?.value || '').trim().slice(0, 500) });
       if (error) { alert(error.message); return; }
       { const pk = selectedCourse === '特殊活動' ? '' : horsePickOf(document.getElementById('booking-horse').value); if (pk) { const e2 = await saveHorsePick(data, pk); if (e2) alert('⚠ 預約成功，但「' + pk + '」標記失敗：' + e2); } }
+      // 規則①：員工（客服／教練／最高權限）在預約端幫會員排「今天」的課，也要通知（會員自己預約不在規則內）
+      if (currentUser.role !== 'member' && document.getElementById('booking-date').value === todayStr()) {
+        const cs = document.getElementById('booking-coach');
+        const cids = selectedCourse === '特殊活動' ? Array.from(cs.selectedOptions).map(o => o.value).filter(v => v && v[0] !== '_') : [cs.value].filter(v => v && v[0] !== '_');
+        const slotTxt = selectedCourse === '特殊活動' ? selectedSpecialSlots.join('、') : selectedSlot;
+        notifyCourseEvent(cids, '🐴 新增一堂課', `您 ${todayStr()} ${slotTxt} 新增一堂課：${t.name}／${selectedCourse}`, '/');
+      }
       await loadAll();
       { const ne = document.getElementById('booking-note'); if (ne) ne.value = ''; }
       alert(`預約已送出！單號：${data}` + (currentUser.role === 'member' ? '' : lowBalanceNote(t.id)));
@@ -6675,7 +6817,7 @@
     }
 
     // ---------- 學員簽名板 ----------
-    let sigDirty = false;
+    let sigDirty = false, reviewPadSt = null;
     function clearSignature() {
       const cv = document.getElementById('sig-canvas');
       if (!cv) return;
@@ -6683,17 +6825,14 @@
       ctx.fillStyle = '#fff';
       ctx.fillRect(0, 0, cv.width, cv.height);
       sigDirty = false;
+      if (reviewPadSt) reviewPadSt.ink = 0;
     }
     function initSignaturePad() {
       const cv = document.getElementById('sig-canvas');
       if (!cv) return;
       const ctx = cv.getContext('2d');
       ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#111';
-      let drawing = false;
-      const pos = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * cv.width / r.width, y: (e.clientY - r.top) * cv.height / r.height }; };
-      cv.addEventListener('pointerdown', e => { drawing = true; cv.setPointerCapture(e.pointerId); const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + 0.1, p.y); ctx.stroke(); sigDirty = true; e.preventDefault(); });
-      cv.addEventListener('pointermove', e => { if (!drawing) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); });
-      ['pointerup', 'pointercancel'].forEach(ev => cv.addEventListener(ev, () => { drawing = false; }));
+      if (!cv.dataset.ready) { cv.dataset.ready = '1'; reviewPadSt = bindSafeSignPad(cv, ink => { sigDirty = ink >= cv.width * SIGN_MIN_INK; }); }
       clearSignature();
     }
 
@@ -6857,7 +6996,6 @@
       let total = 0;
       if (selectedCourse === '馬主騎馬') total = 0;
       else if (selectedCourse === '體驗課程') total = 1;
-      else if (selectedCourse === '晨練班') total = 2;
       else if (selectedCourse === '特殊活動') total = flex;
       else if (coach && horsePickOf(horseId)) { document.getElementById('estimated-cost-display').innerHTML = `教練 <span class="text-base sm:text-lg font-black">${(Number(coach.rate) + (level === '進階課程' ? 1 : 0) + flex).toFixed(1)}</span> 堂＋馬匹費率（選馬後計算）`; return; }
       else if (coach && horse) total = Number(coach.rate) + Number(horse.rate) + (level === '進階課程' ? 1 : 0) + flex;
@@ -7194,8 +7332,11 @@
     // ---------- 依規則表自動發送的推播通知 ----------
     // 單筆發送：任何失敗（尚未訂閱、函式未部署等）都靜默忽略，絕不阻擋主流程或彈出錯誤訊息給使用者
     async function pushNotifySilent(target, title, body, url) {
-      try { await sb.functions.invoke('send-push', { body: { ...target, title, body: body || '', url: url || '/' } }); }
-      catch (e) { console.warn('push notify (silent)', e); }
+      try {
+        const { data, error } = await sb.functions.invoke('send-push', { body: { ...target, title, body: body || '', url: url || '/' } });
+        if (error) { let msg = error.message; try { msg = (await error.context.json()).error || msg; } catch (_) {} console.warn('推播失敗', target, msg); }
+        else if (data && data.sent === 0) console.info('推播：對象還沒有開啟通知的裝置', target);
+      } catch (e) { console.warn('推播失敗（網路）', target, e); }
     }
     // 注意：ROLE_LABEL 已在上方（登入紀錄區塊）宣告過，這裡不再重複宣告，直接沿用即可
 
@@ -7257,6 +7398,10 @@
     });
   
     // ---- 馬匹下拉選單：打字快速搜尋（所有選馬的地方共用）----
+    // 改法說明：
+    //  舊版會把搜尋結果「塞回下拉選單」並記住一份馬匹清單快取，快取一旦跟實際選項對不上就會一直搜不到，只能關掉 App 重開；
+    //  而且 iPad 上的下拉選單（尤其特殊活動的多選）不會把結果展開，看起來就像沒搜到。
+    //  新版不再改動下拉選單本身，每次打字都直接讀取下拉選單「當下」的選項，結果用一排可以點的按鈕顯示在搜尋框下方。
     const HORSE_SEARCH_IDS = ['booking-horse', 'admin-book-horse', 'admin-edit-book-horse', 'cph-horse', 'review-actual-horse', 'sr-horse', 'inc-horse'];
     function setupHorseSearch() {
       HORSE_SEARCH_IDS.forEach(id => {
@@ -7265,54 +7410,48 @@
         sel.dataset.hs = '1';
         const inp = document.createElement('input');
         inp.type = 'search'; inp.autocomplete = 'off'; inp.id = id + '-search';
+        inp.setAttribute('autocorrect', 'off'); inp.setAttribute('autocapitalize', 'off'); inp.spellcheck = false;   // iPad 不要自動改字、自動大寫
         inp.placeholder = '🔍 打字快速搜尋馬匹（例：van、白）';
         inp.className = 'w-full border border-amber-300 bg-amber-50/40 rounded-lg px-3 py-1.5 text-xs mb-1 focus:outline-none focus:ring-1 focus:ring-amber-500';
+        const box = document.createElement('div');
+        box.className = 'hidden mb-1 max-h-48 overflow-y-auto border border-amber-300 rounded-lg bg-white shadow-sm divide-y divide-stone-100';
         sel.parentNode.insertBefore(inp, sel);
-        const st = { all: [], picked: new Set() };
-        let obs = null;
-        const snap = () => {
-          st.all = [...sel.options].map(o => ({ v: o.value, t: o.textContent.trim(), d: o.disabled }));
-          st.picked = new Set([...sel.selectedOptions].map(o => o.value));
+        sel.parentNode.insertBefore(box, sel);
+        const norm = t => String(t || '').toLowerCase().replace(/\s+/g, '').normalize('NFKC');
+        const close = () => { box.classList.add('hidden'); box.innerHTML = ''; };
+        const matches = () => {
+          const q = norm(inp.value);
+          if (!q) return null;
+          return [...sel.options].filter(o => o.value && !(sel.multiple && o.value.startsWith('__')) && norm(o.textContent).includes(q));
         };
-        const build = (fireChange) => {
-          const q = inp.value.trim().toLowerCase();
-          const keep = sel.value;
-          if (sel.multiple) [...sel.options].forEach(o => { if (o.selected) st.picked.add(o.value); else st.picked.delete(o.value); });
-          const picked = sel.multiple ? st.picked : new Set([keep]);
-          const match = q ? st.all.filter(o => o.t.toLowerCase().includes(q)) : st.all;
-          // 目前已選的馬一律保留在清單中，避免被搜尋清掉
-          const list = q ? st.all.filter(o => match.includes(o) || picked.has(o.v)) : st.all;
-          sel.innerHTML = '';
-          list.forEach(o => { const op = document.createElement('option'); op.value = o.v; op.textContent = o.t; op.disabled = o.d; if (picked.has(o.v)) op.selected = true; sel.appendChild(op); });
-          if (q && !match.length) { const op = document.createElement('option'); op.value = '__nomatch'; op.disabled = true; op.textContent = `（找不到「${inp.value.trim()}」）`; sel.appendChild(op); }
-          let changed = false;
-          if (!sel.multiple) {
-            const avail = match.filter(o => !o.d && o.v && o.v !== '__nomatch');
-            if (q && avail.length && !avail.some(o => o.v === keep)) { sel.value = avail[0].v; changed = true; }
-            else sel.value = keep;
-            sel.size = q ? Math.max(2, Math.min(6, sel.options.length)) : 1;
-          }
-          if (obs) obs.takeRecords();   // 自己改的不算「重新載入選項」
-          if (changed && fireChange !== false) { st.auto = true; sel.dispatchEvent(new Event('change')); st.auto = false; }
+        const render = () => {
+          const list = matches();
+          if (!list) { close(); return; }
+          box.classList.remove('hidden');
+          if (!list.length) { box.innerHTML = `<div class="px-3 py-2 text-xs text-stone-400">找不到「${esc(inp.value.trim())}」</div>`; return; }
+          box.innerHTML = list.slice(0, 30).map(o => {
+            const on = sel.multiple && o.selected;
+            return `<button type="button" data-v="${esc(o.value)}" ${o.disabled ? 'disabled' : ''} class="w-full text-left px-3 py-2 text-xs ${o.disabled ? 'text-stone-300' : on ? 'bg-amber-100 font-bold text-amber-900' : 'hover:bg-amber-50 text-stone-800'}">${on ? '✓ ' : ''}${esc(o.textContent.trim())}</button>`;
+          }).join('') + (list.length > 30 ? `<div class="px-3 py-1.5 text-[10px] text-stone-400">還有 ${list.length - 30} 筆，請再多打幾個字</div>` : '');
         };
-        obs = new MutationObserver(() => {   // 系統重新產生選項（換日期、開視窗）→ 重新記錄並清空搜尋
-          snap();
-          if (inp.value) { inp.value = ''; }
-          if (!sel.multiple) sel.size = 1;
-        });
-        obs.observe(sel, { childList: true });
-        snap();
-        inp.addEventListener('input', () => build());
+        const pick = v => {
+          const o = [...sel.options].find(x => x.value === v);
+          if (!o || o.disabled) return;
+          if (sel.multiple) { o.selected = !o.selected; sel.dispatchEvent(new Event('change')); render(); inp.focus(); return; }   // 多選：可以連續點好幾匹
+          sel.value = v; sel.dispatchEvent(new Event('change'));
+          inp.value = ''; close();
+        };
+        box.addEventListener('pointerdown', e => e.preventDefault());   // 點結果時不要讓搜尋框失去焦點、把清單收掉
+        box.addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) pick(b.dataset.v); });
+        inp.addEventListener('input', render);
+        inp.addEventListener('focus', render);
+        inp.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== inp) close(); }, 150));
         inp.addEventListener('keydown', e => {
-          if (e.key === 'Enter') { e.preventDefault(); if (!sel.multiple) { inp.value = ''; build(false); } }
-          else if (e.key === 'ArrowDown') { e.preventDefault(); sel.focus(); }
-          else if (e.key === 'Escape') { inp.value = ''; build(false); }
+          if (e.key === 'Enter') { e.preventDefault(); const first = (matches() || []).find(o => !o.disabled); if (first) pick(first.value); }
+          else if (e.key === 'Escape') { inp.value = ''; close(); }
         });
-        sel.addEventListener('change', () => {
-          if (sel.multiple) { [...sel.options].forEach(o => { if (o.selected) st.picked.add(o.value); else st.picked.delete(o.value); }); return; }
-          if (st.auto) return;   // 打字時自動帶入第一筆，不要收合
-          if (inp.value) { inp.value = ''; build(false); }   // 點選後收合清單
-        });
+        // 系統重新產生選項（開視窗、換日期、切換特殊活動）→ 清空搜尋，下次打字會直接讀到最新的馬匹
+        new MutationObserver(() => { inp.value = ''; close(); }).observe(sel, { childList: true });
       });
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupHorseSearch); else setupHorseSearch();
