@@ -1404,7 +1404,7 @@
       <div class="w-full max-w-7xl mx-auto px-4 text-center space-y-1">
         <div>尼普頓馬術創藝園區 Neptune Equestrian | 新竹縣竹北市東海里東興路一段769巷66-1號</div>
         <div>預約專線：0983 666 676</div>
-        <div class="text-stone-500">版本：v44（報到頁查詢餘課數：同一支電話有多位會員時全部列出，各自顯示剩餘堂數與上課紀錄）</div>
+        <div class="text-stone-500">版本：v46（修正即時同步：狀態燈誤判一直重連、打字中途被更新打斷、特殊活動已選的教練馬匹被清掉）</div>
       </div>
     </footer>
   </div>
@@ -2589,6 +2589,7 @@
       // 員工在「預約端」已經選好的會員、搜尋字：重畫畫面後要放回去，不能被清掉
       const keepMember = adminTargetMemberId;
       const si = document.getElementById('admin-member-search-input'), keepQ = si ? si.value : '';
+      const keepMulti = ['booking-coach', 'booking-horse'].map(id => { const el = document.getElementById(id); return el && el.multiple ? [id, [...el.selectedOptions].map(o => o.value)] : null; }).filter(Boolean);
       loadAllQuiet = !!auto;   // 自動刷新失敗（例如手機剛醒來網路還沒好）不跳警告，下次再試
       const winY = window.scrollY, scrollers = [...document.querySelectorAll('.overflow-x-auto, .overflow-y-auto')].map(el => [el.scrollLeft, el.scrollTop]);
       try {
@@ -2604,6 +2605,11 @@
             const si2 = document.getElementById('admin-member-search-input'); if (si2) si2.value = keepQ;
             renderMemberView();
           }
+          if (activeView === 'member') keepMulti.forEach(([id, vals]) => {
+            const el = document.getElementById(id); if (!el || !el.multiple) return;
+            [...el.options].forEach(o => { o.selected = vals.includes(o.value); });
+            if (typeof calcEstimatedDeduction === 'function') calcEstimatedDeduction();
+          });
         }
       } finally {
         loadAllQuiet = false;
@@ -6314,10 +6320,10 @@
         b.className = 'om-btn px-3 py-1.5 rounded-lg text-xs font-bold border ' + (b.dataset.m === ownerMode ? 'bg-stone-900 text-white border-stone-900' : 'bg-white text-stone-600 hover:bg-stone-50');
       });
       const staff = ownerMode !== 'owner';
-      const lb = document.getElementById('owner-horse-label'); if (lb) lb.textContent = staff ? '馬匹' : '選擇馬主馬匹';
+      const lb = document.getElementById('owner-horse-label'); if (lb) lb.textContent = staff ? '馬匹' : '馬主馬匹';
       ['owner-type-filter', 'owner-q'].forEach(id => { const e = document.getElementById(id); if (e) e.classList.toggle('hidden', !staff); });
     }
-    function setOwnerMode(m) { ownerMode = m; PAGE.ownerAdmin = 1; renderOwnerLog(); }
+    function setOwnerMode(m) { ownerMode = m; PAGE.ownerAdmin = 1; const sel = document.getElementById('owner-horse-filter'); if (sel) sel.value = ''; renderOwnerLog(); }
     function renderOwnerStaffMode() {
       const key = 'ownerAdmin', select = document.getElementById('owner-horse-filter'), body = document.getElementById('owner-log-tbody');
       const pager = document.getElementById('owner-pager-admin'), thead = document.getElementById('owner-log-thead');
@@ -6627,17 +6633,17 @@
       if (!service && ownerMode !== 'owner') return renderOwnerStaffMode();
       if (!service) { const th = document.getElementById('owner-log-thead'); if (th) th.innerHTML = '<tr><th class="p-2">日期時間</th><th class="p-2">馬匹</th><th class="p-2">會員／馬主</th><th class="p-2">課程項目</th><th class="p-2">狀態</th></tr>'; }
       const own = horses.filter(h => h.isOwner), old = select.value;
-      select.innerHTML = own.map(h => `<option value="${sid(h.id)}">${esc(h.name)}</option>`).join('');
-      if (own.some(h => h.id === old)) select.value = old;
+      select.innerHTML = '<option value="">全部馬主馬</option>' + own.map(h => `<option value="${sid(h.id)}">${esc(h.name)}</option>`).join('');
+      select.value = own.some(h => h.id === old) ? old : '';   // 預設全部馬匹，不再卡在第一匹
       const hid = select.value, { from, to } = getRange(key);
-      const rows = bookings.filter(b => b.course === '馬主騎馬' && (b.horseId === hid || (b.horseIds || []).includes(hid)) && inRange(b.date, from, to))
+      const rows = bookings.filter(b => b.course === '馬主騎馬' && (!hid || b.horseId === hid || (b.horseIds || []).includes(hid)) && inRange(b.date, from, to))
         .sort((a, b) => (b.date + b.slot).localeCompare(a.date + a.slot));
       const pg = paginate(key, rows);
       const cnt = st => rows.filter(b => b.status === st).length;
       if (pager) pager.innerHTML = pagerHTML(key, pg, `（已結課 ${cnt('已結課')}／已預約 ${cnt('已預約')}／已取消 ${cnt('已取消')}）`);
-      const hname = horses.find(h => h.id === hid)?.name || '-';
-      body.innerHTML = pg.total ? pg.slice.map(b => `<tr class="border-t"><td class="p-2">${esc(b.date)} ${esc(b.slot)}</td><td class="p-2">${esc(hname)}</td><td class="p-2">${esc(b.memberName)}</td><td class="p-2">${esc(b.course)}</td><td class="p-2">${esc(b.status)}</td></tr>`).join('')
-        : `<tr><td colspan="5" class="p-4 text-center text-stone-400">${(from || to) ? '此區間沒有馬主騎乘紀錄' : '此馬匹目前沒有馬主騎乘紀錄'}</td></tr>`;
+      const hname = b => ((b.horseIds && b.horseIds.length) ? b.horseIds : [b.horseId]).map(id => horses.find(h => h.id === id)?.name || '').filter(Boolean).join('、') || '-';
+      body.innerHTML = pg.total ? pg.slice.map(b => `<tr class="border-t"><td class="p-2">${esc(b.date)} ${esc(b.slot)}</td><td class="p-2">${esc(hname(b))}</td><td class="p-2">${esc(b.memberName)}</td><td class="p-2">${esc(b.course)}</td><td class="p-2">${esc(b.status)}</td></tr>`).join('')
+        : `<tr><td colspan="5" class="p-4 text-center text-stone-400">${(from || to) ? '此區間沒有馬主騎乘紀錄' : (hid ? '此馬匹目前沒有馬主騎乘紀錄' : '目前沒有馬主騎乘紀錄')}</td></tr>`;
     }
 
     // Supabase 單次查詢預設最多回傳 1000 筆；用分段讀取，避免預約超過 1000 筆後舊資料被悄悄截掉（會讓統計少算）
@@ -7553,6 +7559,8 @@
     function liveRefreshNow() {
       if (!livePending || !currentUser || document.hidden) return;
       if (anyModalOpen()) return;                        // 正在編輯、簽名時先不更新，關掉視窗後再補
+      const ae = document.activeElement;
+      if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) && ae.type !== 'button') return;   // 正在打字或選選單，等離開欄位再更新
       if (lastLoadStartAt > livePending) { livePending = 0; return; }   // 變更之後已經重新載入過（例如自己剛儲存），不用再載一次
       livePending = 0;
       manualRefresh(null, true);
@@ -7569,7 +7577,9 @@
       try {
         let ch = sb.channel('live-' + Math.random().toString(36).slice(2));
         LIVE_TABLES.forEach(t => { ch = ch.on('postgres_changes', { event: '*', schema: 'public', table: t }, onLiveChange); });
-        liveChannel = ch.subscribe(status => {
+        liveChannel = ch;
+        ch.subscribe(status => {
+          if (ch !== liveChannel || !currentUser) return;   // 已經被換掉或登出的舊連線，狀態不算數
           if (status === 'SUBSCRIBED') setLiveDot('on');
           else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') setLiveDot('off');
         });
