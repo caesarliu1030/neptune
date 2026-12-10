@@ -527,6 +527,25 @@
   <!-- FontAwesome 圖示庫 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style nonce="LTbw03MihzEJPGhhv7vk/A==">
+    /* 成功提示：畫面上方跳出、幾秒後自動消失 */
+    #ok-toast { position: fixed; left: 50%; top: calc(env(safe-area-inset-top) + 12px); transform: translate(-50%, -20px); opacity: 0;
+      z-index: 95; max-width: min(92vw, 520px); pointer-events: none; transition: opacity .2s, transform .2s; }
+    #ok-toast.show { opacity: 1; transform: translate(-50%, 0); }
+    /* 報到頁：給客人在平板上自己點，字和格子放大 */
+    #view-checkin #checkin-today-list table { font-size: 16px; }
+    #view-checkin #checkin-today-list th { font-size: 16px; padding: 10px 8px !important; }
+    #view-checkin #checkin-today-list td { padding: 10px 8px; }
+    #view-checkin #checkin-today-list td.p-0 { padding: 0 !important; }
+    #view-checkin #checkin-today-list td button { padding: 12px !important; min-height: 84px; min-width: 150px; }
+    #view-checkin #checkin-today-list td button .font-bold { font-size: 18px; }
+    #view-checkin #checkin-today-list .text-\[10px\] { font-size: 14px !important; }
+    #view-checkin #checkin-today-list .text-\[9px\] { font-size: 13px !important; padding: 2px 6px !important; }
+    #view-checkin #checkin-today-list .text-\[8px\] { font-size: 12px !important; }
+    #view-checkin #checkin-today-list > div.text-xs { font-size: 17px !important; }
+    #view-checkin > section > h3 { font-size: 20px; }
+    #modal-checkin-balance h3, #modal-checkin-balance input { font-size: 18px !important; }
+    #modal-checkin-balance .text-xs, #modal-checkin-balance .text-sm { font-size: 15px !important; }
+    #modal-checkin-balance button { font-size: 16px !important; padding: 10px 18px !important; }
     /* 簽名板：簽名時鎖住整頁捲動、不能選字、不跳長按選單 */
     canvas.sign-pad { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; display: block; }
     body.signing { overflow: hidden; touch-action: none; overscroll-behavior: none; }
@@ -610,7 +629,7 @@
           <div class="w-9 h-9 rounded-full bg-amber-600 text-white flex items-center justify-center font-bold text-lg shadow">N</div>
           <div>
             <h1 class="font-bold text-sm sm:text-base tracking-wide leading-tight">尼普頓馬術創藝園區</h1>
-            <p class="text-[10px] text-stone-400">Neptune Equestrian</p>
+            <p class="text-[10px] text-stone-400">Neptune Equestrian <span id="live-dot" class="hidden ml-1" title="即時同步狀態">●</span></p>
           </div>
         </div>
 
@@ -1372,7 +1391,7 @@
       <!-- 報到（純報到頁面） -->
       <div id="view-checkin" class="hidden space-y-4 sm:space-y-6">
         <div class="flex justify-end">
-          <button onclick="openCheckinBalanceQuery()" class="text-xs bg-white border border-amber-300 text-amber-800 px-3 py-1.5 rounded-lg font-bold shadow-sm hover:bg-amber-50">
+          <button onclick="openCheckinBalanceQuery()" class="text-base bg-white border-2 border-amber-400 text-amber-800 px-5 py-3 rounded-xl font-bold shadow-sm hover:bg-amber-50">
             <i class="fa-solid fa-magnifying-glass mr-1"></i>查詢餘課數
           </button>
         </div>
@@ -1385,7 +1404,7 @@
       <div class="w-full max-w-7xl mx-auto px-4 text-center space-y-1">
         <div>尼普頓馬術創藝園區 Neptune Equestrian | 新竹縣竹北市東海里東興路一段769巷66-1號</div>
         <div>預約專線：0983 666 676</div>
-        <div class="text-stone-500">版本：v40（切回 App 自動刷新不再清掉已選會員、編輯或簽名中不刷新；統計圖加入馬主騎公司馬）</div>
+        <div class="text-stone-500">版本：v43（即時同步：其他裝置排課、改課、取消、排休、請假，幾秒內自動更新，不用按重新整理）</div>
       </div>
     </footer>
   </div>
@@ -2349,7 +2368,14 @@
     // 僅保留 id 允許字元（用在 onclick="fn('...')" 之類的屬性內）
     function sid(v) { return String(v ?? '').replace(/[^A-Za-z0-9_-]/g, ''); }
     function pad2(n) { return String(n).padStart(2, '0'); }
-    function todayStr() { const d = new Date(); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
+    function todayStr() {   // 一律以台灣時間判斷「今天」，不受裝置時區影響（例如手機時區設成日本、出國時）
+      try {
+        const p = {}; new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' })
+          .formatToParts(new Date()).forEach(x => { p[x.type] = x.value; });
+        if (p.year && p.month && p.day) return `${p.year}-${p.month}-${p.day}`;
+      } catch (e) {}
+      const d = new Date(); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+    }
     function nowStr() { const d = new Date(); return `${todayStr()} ${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`; }
     function addDays(dateStr, delta) {
       const [y, m, d] = dateStr.split('-').map(Number);
@@ -2564,10 +2590,15 @@
       const keepMember = adminTargetMemberId;
       const si = document.getElementById('admin-member-search-input'), keepQ = si ? si.value : '';
       loadAllQuiet = !!auto;   // 自動刷新失敗（例如手機剛醒來網路還沒好）不跳警告，下次再試
+      const winY = window.scrollY, scrollers = [...document.querySelectorAll('.overflow-x-auto, .overflow-y-auto')].map(el => [el.scrollLeft, el.scrollTop]);
       try {
         const ok = await loadAll();
         if (ok && activeView) {
           switchView(activeView);
+          if (auto) {   // 自動刷新後把捲動位置放回去：大課表左右捲到一半、頁面往下看到一半，都不會被跳回原點
+            [...document.querySelectorAll('.overflow-x-auto, .overflow-y-auto')].forEach((el, i) => { const v = scrollers[i]; if (v) { el.scrollLeft = v[0]; el.scrollTop = v[1]; } });
+            window.scrollTo(0, winY);
+          }
           if (activeView === 'member' && currentUser.role !== 'member' && keepMember && members.some(m => m.id === keepMember)) {
             adminTargetMemberId = keepMember;
             const si2 = document.getElementById('admin-member-search-input'); if (si2) si2.value = keepQ;
@@ -2592,8 +2623,9 @@
     // 報到頁：保持登入並每 60 秒自動更新今日課程
     setInterval(async () => {
       if (!currentUser || currentUser.role !== 'checkin' || document.hidden) return;
-      if (!document.getElementById('modal-checkin-signature').classList.contains('hidden')) return;
-      try { if (await loadAll()) renderCheckinToday(); } catch (e) {}
+      if (anyModalOpen()) return;   // 簽名、同意書、查詢餘課數等視窗開著時不刷新
+      loadAllQuiet = true;
+      try { if (await loadAll()) renderCheckinToday(); } catch (e) {} finally { loadAllQuiet = false; }
     }, 60000);
 
     async function startSession(acc) {
@@ -2632,6 +2664,7 @@
         switchView(user.role);
       }
       refreshPushButtonUI();
+      startLiveSync();
     }
 
     let loginBusy = false;
@@ -2650,6 +2683,7 @@
     }
 
     function doLogout(msg) {
+      stopLiveSync();
       sb.auth.signOut();
       currentUser = null; bookingsDepth = null; bookingsFrom = '';
       activeView = null;
@@ -6682,6 +6716,7 @@
       return true;
     }
     async function loadAll() {
+      lastLoadStartAt = Date.now();
       const q = n => sb.from(n).select('*');
       const wf = bookingWindowFrom();
       const r = await Promise.all([fetchAll(() => sb.from('members').select('*').order('id')), q('coaches'), q('horses'),
@@ -7493,6 +7528,135 @@
       });
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupHorseSearch); else setupHorseSearch();
+
+
+
+    // ---- 即時同步：任何裝置新增／修改／取消課程、排休、請假，其他已登入的裝置幾秒內自動更新 ----
+    // 需要先在 Supabase 執行 enable_realtime.sql（把這幾張表加入即時同步）；沒執行的話不會出錯，只是不會自動更新
+    let lastLoadStartAt = 0, liveChannel = null, livePending = 0, liveTimer = null;
+    const LIVE_TABLES = ['bookings', 'horse_rests', 'coach_leaves', 'coach_leave_hours'];
+    function setLiveDot(state) {
+      const d = document.getElementById('live-dot'); if (!d) return;
+      d.classList.remove('hidden');
+      d.className = 'ml-1 ' + (state === 'on' ? 'text-emerald-400' : state === 'wait' ? 'text-amber-400' : 'text-stone-500');
+      d.title = state === 'on' ? '即時同步中：其他裝置的變更會自動出現' : state === 'wait' ? '即時同步連線中…' : '即時同步未連線：請按課表旁的「更新」';
+    }
+    function liveRefreshNow() {
+      if (!livePending || !currentUser || document.hidden) return;
+      if (anyModalOpen()) return;                        // 正在編輯、簽名時先不更新，關掉視窗後再補
+      if (lastLoadStartAt > livePending) { livePending = 0; return; }   // 變更之後已經重新載入過（例如自己剛儲存），不用再載一次
+      livePending = 0;
+      manualRefresh(null, true);
+    }
+    function onLiveChange() {
+      if (!livePending) livePending = Date.now();
+      clearTimeout(liveTimer);
+      liveTimer = setTimeout(liveRefreshNow, 1500);       // 1.5 秒內多筆變更合併成一次更新（例如固定每週一次排好幾堂）
+    }
+    function startLiveSync() {
+      stopLiveSync();
+      if (!sb || !sb.channel || !currentUser) return;
+      setLiveDot('wait');
+      try {
+        let ch = sb.channel('live-' + Math.random().toString(36).slice(2));
+        LIVE_TABLES.forEach(t => { ch = ch.on('postgres_changes', { event: '*', schema: 'public', table: t }, onLiveChange); });
+        liveChannel = ch.subscribe(status => {
+          if (status === 'SUBSCRIBED') setLiveDot('on');
+          else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') setLiveDot('off');
+        });
+      } catch (e) { console.warn('即時同步啟動失敗', e); setLiveDot('off'); }
+    }
+    function stopLiveSync() {
+      clearTimeout(liveTimer); livePending = 0;
+      if (liveChannel) { try { sb.removeChannel(liveChannel); } catch (e) {} liveChannel = null; }
+      const d = document.getElementById('live-dot'); if (d) d.classList.add('hidden');
+    }
+    // 視窗關掉、App 切回前景後，補做被延後的更新；連線斷掉時自動重連
+    setInterval(() => {
+      if (!currentUser) return;
+      if (livePending) liveRefreshNow();
+      const d = document.getElementById('live-dot');
+      if (!document.hidden && d && d.classList.contains('text-stone-500')) startLiveSync();
+    }, 3000);
+
+    // ---- 成功訊息改成自動消失的小提示；錯誤、警告（⚠）、需要人看清楚的訊息仍然跳視窗 ----
+    (function softSuccessAlerts() {
+      const nativeAlert = window.alert.bind(window);
+      const OK = /成功|已更新|已刪除|已建立|完成|已送出|已指定|已登記|已排休|已核准|已複製|已關閉|已開啟|已用 LINE|已更新為/;
+      const BAD = /失敗|錯誤|無法|不足|不正確|請先|請輸入|請選擇|請填|請把|請長按|請檢查|不可|找不到|尚未|權限|⚠|略過|欠|不支援|需要|上限|^此/;
+      let timer = null;
+      function showToast(msg) {
+        let el = document.getElementById('ok-toast');
+        if (!el) {
+          el = document.createElement('div'); el.id = 'ok-toast';
+          el.className = 'bg-emerald-700 text-white text-sm font-bold px-5 py-3 rounded-2xl shadow-xl text-center whitespace-pre-line';
+          document.body.appendChild(el);
+        }
+        el.textContent = '✓ ' + msg;
+        el.classList.add('show');
+        clearTimeout(timer);
+        timer = setTimeout(() => el.classList.remove('show'), msg.length > 30 ? 4000 : 2500);
+      }
+      window.alert = function (msg) {
+        const t = String(msg == null ? '' : msg).trim();
+        if (t && OK.test(t) && !BAD.test(t)) { showToast(t); return; }
+        nativeAlert(msg);
+      };
+    })();
+
+    // ---- 關閉編輯視窗前確認：有改過內容卻按「取消」或「✕」，先問一聲，避免改到一半不見 ----
+    (function confirmBeforeDiscard() {
+      const WATCH = ['modal-admin-edit-booking', 'modal-admin-create-booking', 'modal-coach-leave', 'modal-incident', 'modal-edit-horse',
+        'modal-edit-coach', 'modal-create-member', 'modal-create-horse', 'modal-create-coach', 'modal-horse-rest', 'modal-add-package',
+        'modal-edit-package', 'modal-admin-points', 'modal-admin-cancel', 'modal-cell-note', 'modal-staff-ride', 'modal-cashflow',
+        'modal-task-manage', 'modal-horse-health'];
+      const snaps = {};
+      const snap = el => JSON.stringify([...el.querySelectorAll('input, select, textarea')].map(f =>
+        f.type === 'checkbox' || f.type === 'radio' ? f.checked : f.multiple ? [...f.selectedOptions].map(o => o.value) : f.value));
+      WATCH.forEach(id => {
+        const el = document.getElementById(id); if (!el) return;
+        new MutationObserver(() => {
+          if (el.classList.contains('hidden')) { delete snaps[id]; return; }
+          if (snaps[id] === undefined) { snaps[id] = null; setTimeout(() => { if (!el.classList.contains('hidden')) snaps[id] = snap(el); }, 250); }   // 等開視窗的程式把資料填好再記錄
+        }).observe(el, { attributes: true, attributeFilter: ['class'] });
+      });
+      const origClose = window.closeModal;
+      window.closeModal = function (id) {
+        const ev = window.event, btn = ev && ev.target && ev.target.closest ? ev.target.closest('button') : null;
+        const userClicked = btn && /closeModal\(/.test(btn.getAttribute('onclick') || '');   // 只有「使用者按取消／✕」才檢查，儲存成功後的自動關閉不檢查
+        const el = document.getElementById(id);
+        if (userClicked && el && typeof snaps[id] === 'string' && snap(el) !== snaps[id]) {
+          if (!confirm('剛剛修改的內容還沒儲存，確定要關閉嗎？')) return;
+        }
+        return origClose.apply(this, arguments);
+      };
+    })();
+
+    // ---- 防止連點：送出期間同一個動作不會再執行第二次，按下的按鈕暫時變灰 ----
+    // 網路慢時連按兩下，會重複排課、重複取消（重複扣手續費）、重複上傳報到簽名、重複發通知
+    (function guardDoubleSubmit() {
+      const names = ['saveAdminEditBooking', 'submitAdminCreateBooking', 'submitBooking', 'confirmAdminCancelBooking',
+        'deleteLessonFromEdit', 'deleteLessonAdmin', 'submitCheckinSignature', 'submitCoachPickHorse', 'submitCoachLeave',
+        'submitIncident', 'confirmEditPackage', 'confirmAdminPointsChange', 'submitHorseRest', 'clearHorseRestRange',
+        'saveHorseEdit', 'saveCoachEdit', 'submitCreateHorse', 'submitHorseHealth', 'saveNewTask', 'editMemberQuick',
+        'openSignLinkModal', 'togglePushNotifications', 'sendTestPush', 'unbindDevice', 'publishConsent', 'deleteCashflowById',
+        'deleteStaffRide', 'deleteIncident', 'deleteHorseHealth', 'deleteCellNote', 'toggleSharedMember', 'unlinkLine'];
+      names.forEach(n => {
+        const f = window[n];
+        if (typeof f !== 'function') return;
+        let running = false;
+        window[n] = async function (...args) {
+          if (running) return;
+          running = true;
+          const ev = window.event, btn = ev && ev.target && ev.target.closest ? ev.target.closest('button') : null;
+          const wasDisabled = btn ? btn.disabled : false;
+          if (btn) { btn.disabled = true; btn.style.opacity = '0.6'; }
+          try { return await f.apply(this, args); }
+          finally { running = false; if (btn) { btn.disabled = wasDisabled; btn.style.opacity = ''; } }
+        };
+      });
+    })();
+
   </script>
 
 </body></html>
