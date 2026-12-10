@@ -516,12 +516,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>尼普頓馬術創藝園區 Neptune Equestrian</title>
   <!-- 網頁推播通知／加入主畫面：manifest.json、sw.js、icons 需放在網站根目錄 -->
-  <link rel="manifest" href="/manifest.json">
+  <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#1e3a2f">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="尼普頓馬術">
-  <link rel="apple-touch-icon" href="/pwa_icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./pwa_icons/icon-192.png">
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- FontAwesome 圖示庫 -->
@@ -1385,7 +1385,7 @@
       <div class="w-full max-w-7xl mx-auto px-4 text-center space-y-1">
         <div>尼普頓馬術創藝園區 Neptune Equestrian | 新竹縣竹北市東海里東興路一段769巷66-1號</div>
         <div>預約專線：0983 666 676</div>
-        <div class="text-stone-500">版本：v38（七天馬匹排休表也顯示在教練、客服、最高權限的課表頁；教練與客服只能查看）</div>
+        <div class="text-stone-500">版本：v39（通知與加入主畫面改用相對路徑，GitHub Pages 子資料夾網址也能開啟通知）</div>
       </div>
     </footer>
   </div>
@@ -7135,7 +7135,7 @@
     async function registerSW() {
       if (!pushSupported) return null;
       try {
-        swRegistration = await navigator.serviceWorker.register('/sw.js');
+        swRegistration = await navigator.serviceWorker.register('./sw.js');
         swRegisterError = null;
         return swRegistration;
       } catch (e) {
@@ -7152,7 +7152,7 @@
     async function checkPushSubscribed() {
       if (!pushSupported) return false;
       try {
-        if (!swRegistration) swRegistration = (await navigator.serviceWorker.getRegistration('/sw.js')) || (await registerSW());
+        if (!swRegistration) swRegistration = (await navigator.serviceWorker.getRegistration('./sw.js')) || (await registerSW());
         const sub = swRegistration ? await swRegistration.pushManager.getSubscription() : null;
         return !!sub && typeof Notification !== 'undefined' && Notification.permission === 'granted';
       } catch (e) { return false; }
