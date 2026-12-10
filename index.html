@@ -1404,7 +1404,7 @@
       <div class="w-full max-w-7xl mx-auto px-4 text-center space-y-1">
         <div>尼普頓馬術創藝園區 Neptune Equestrian | 新竹縣竹北市東海里東興路一段769巷66-1號</div>
         <div>預約專線：0983 666 676</div>
-        <div class="text-stone-500">版本：v43（即時同步：其他裝置排課、改課、取消、排休、請假，幾秒內自動更新，不用按重新整理）</div>
+        <div class="text-stone-500">版本：v44（報到頁查詢餘課數：同一支電話有多位會員時全部列出，各自顯示剩餘堂數與上課紀錄）</div>
       </div>
     </footer>
   </div>
@@ -7103,36 +7103,45 @@
         result.textContent = '請輸入完整電話號碼。';
         return;
       }
-      const m = members.find(x => String(x.phone || '').replace(/\D/g, '') === digits);
-      if (!m) {
+      // 同一支電話可能登記好幾位會員（例如家長幫兩個小孩報名），全部列出來
+      const list = members.filter(x => String(x.phone || '').replace(/\D/g, '') === digits);
+      if (!list.length) {
         result.className = 'rounded-lg border p-3 text-sm bg-red-50 border-red-200 text-red-700 font-bold';
         result.textContent = '查無此電話號碼對應的會員，請確認輸入是否正確。';
         return;
       }
-      result.className = 'rounded-lg border p-3 text-sm bg-emerald-50 border-emerald-200 text-emerald-900';
-      result.innerHTML = `<div class="font-bold">${esc(m.name)}</div><div class="mt-1">目前剩餘堂數：<span class="text-xl font-black ${num(m.balance) < 0 ? 'text-red-600' : 'text-emerald-700'}">${Number(m.balance).toFixed(1)}</span> 堂</div>`;
+      result.className = 'space-y-2';
+      result.innerHTML = (list.length > 1 ? `<div class="text-xs font-bold text-stone-600">這支電話共有 ${list.length} 位會員</div>` : '')
+        + list.map(m => `<div class="rounded-lg border p-3 text-sm bg-emerald-50 border-emerald-200 text-emerald-900">
+            <div class="font-bold">${esc(m.name)}</div>
+            <div class="mt-1">目前剩餘堂數：<span class="text-xl font-black ${num(m.balance) < 0 ? 'text-red-600' : 'text-emerald-700'}">${Number(m.balance).toFixed(1)}</span> 堂</div>
+            <div id="cb-hist-${sid(m.id)}" class="text-xs text-stone-400 pt-1">查詢上課紀錄中...</div>
+          </div>`).join('');
 
-      // 報到頁平時只載入「今天」的課程，這裡額外查一次這位會員的歷史已結課紀錄（不含單號、不含課程名稱，僅日期／馬匹／教練）
-      hist.classList.remove('hidden');
-      hist.innerHTML = '<div class="text-xs text-stone-400 pt-2">查詢上課紀錄中...</div>';
+      // 報到頁平時只載入「今天」的課程，這裡額外查一次這些會員的歷史已結課紀錄（只顯示日期／馬匹／教練）
+      const fill = (m, html) => { const el = document.getElementById(`cb-hist-${sid(m.id)}`); if (el) el.innerHTML = html; };
       try {
-        const { data, error } = await sb.from('bookings').select('lesson_date, slot_time, coach_id, horse_id, coach_ids, horse_ids')
-          .eq('member_id', m.id).eq('status', '已結課').order('lesson_date', { ascending: false }).limit(30);
-        if (error) { hist.innerHTML = `<div class="text-xs text-red-600 pt-2">上課紀錄查詢失敗：${esc(error.message)}</div>`; return; }
-        if (!data || !data.length) { hist.innerHTML = '<div class="text-xs text-stone-400 pt-2">目前沒有已結課的上課紀錄。</div>'; return; }
-        const rows = data.map(x => {
-          const cids = (x.coach_ids && x.coach_ids.length) ? x.coach_ids : [x.coach_id];
-          const hids = (x.horse_ids && x.horse_ids.length) ? x.horse_ids : [x.horse_id];
-          const cNames = cids.filter(Boolean).map(id => (coaches.find(c => c.id === id) || {}).name || '-').join('、') || '-';
-          const hNames = hids.filter(Boolean).map(id => (horses.find(h => h.id === id) || {}).name || '-').join('、') || '-';
-          return `<tr class="border-t"><td class="py-1.5 pr-2 whitespace-nowrap">${esc(x.lesson_date)} ${esc(x.slot_time || '')}</td><td class="py-1.5 pr-2">${esc(hNames)}</td><td class="py-1.5">${esc(cNames)}</td></tr>`;
-        }).join('');
-        hist.innerHTML = `<div class="text-xs font-bold text-stone-600 pt-2 pb-1">上課紀錄（已結課，最近 ${data.length} 筆）</div>
-          <div class="max-h-44 overflow-y-auto border rounded-lg"><table class="w-full text-xs text-left"><thead class="bg-stone-50 text-stone-500"><tr><th class="py-1.5 pl-2 pr-2">日期</th><th class="py-1.5 pr-2">馬匹</th><th class="py-1.5 pr-2">教練</th></tr></thead><tbody class="pl-2">${rows}</tbody></table></div>`;
+        const { data, error } = await sb.from('bookings').select('member_id, lesson_date, slot_time, coach_id, horse_id, coach_ids, horse_ids')
+          .in('member_id', list.map(m => m.id)).eq('status', '已結課').order('lesson_date', { ascending: false }).limit(200);
+        if (error) { list.forEach(m => fill(m, `<span class="text-red-600">上課紀錄查詢失敗：${esc(error.message)}</span>`)); return; }
+        list.forEach(m => {
+          const rows = (data || []).filter(x => String(x.member_id) === String(m.id)).slice(0, 30);
+          if (!rows.length) { fill(m, '目前沒有已結課的上課紀錄。'); return; }
+          const tr = rows.map(x => {
+            const cids = (x.coach_ids && x.coach_ids.length) ? x.coach_ids : [x.coach_id];
+            const hids = (x.horse_ids && x.horse_ids.length) ? x.horse_ids : [x.horse_id];
+            const cNames = cids.filter(Boolean).map(id => (coaches.find(c => c.id === id) || {}).name || '-').join('、') || '-';
+            const hNames = hids.filter(Boolean).map(id => (horses.find(h => h.id === id) || {}).name || '-').join('、') || '-';
+            return `<tr class="border-t"><td class="py-1.5 pl-2 pr-2 whitespace-nowrap">${esc(x.lesson_date)} ${esc(x.slot_time || '')}</td><td class="py-1.5 pr-2">${esc(hNames)}</td><td class="py-1.5 pr-2">${esc(cNames)}</td></tr>`;
+          }).join('');
+          fill(m, `<div class="font-bold text-stone-600 pb-1">上課紀錄（已結課，最近 ${rows.length} 筆）</div>
+            <div class="max-h-44 overflow-y-auto border rounded-lg bg-white text-stone-800"><table class="w-full text-xs text-left"><thead class="bg-stone-50 text-stone-500"><tr><th class="py-1.5 pl-2 pr-2">日期</th><th class="py-1.5 pr-2">馬匹</th><th class="py-1.5 pr-2">教練</th></tr></thead><tbody>${tr}</tbody></table></div>`);
+        });
       } catch (e) {
-        hist.innerHTML = `<div class="text-xs text-red-600 pt-2">上課紀錄查詢失敗：${esc(e.message || e)}</div>`;
+        list.forEach(m => fill(m, `<span class="text-red-600">上課紀錄查詢失敗：${esc(e.message || e)}</span>`));
       }
     }
+
 
     // 教練/最高權限在「編輯課程預約內容」裡查看這位學員的上課歷史（只顯示日期與馬匹，不含課程、教練、單號）
     async function showAdminEditMemberHistory() {
