@@ -1385,7 +1385,7 @@
       <div class="w-full max-w-7xl mx-auto px-4 text-center space-y-1">
         <div>尼普頓馬術創藝園區 Neptune Equestrian | 新竹縣竹北市東海里東興路一段769巷66-1號</div>
         <div>預約專線：0983 666 676</div>
-        <div class="text-stone-500">版本：v39（通知與加入主畫面改用相對路徑，GitHub Pages 子資料夾網址也能開啟通知）</div>
+        <div class="text-stone-500">版本：v40（切回 App 自動刷新不再清掉已選會員、編輯或簽名中不刷新；統計圖加入馬主騎公司馬）</div>
       </div>
     </footer>
   </div>
@@ -2549,24 +2549,44 @@
     }, 15000);
 
     // 手動「更新」按鈕：重新抓取最新資料並重繪目前畫面（所有課表旁都可點）
-    let manualRefreshBusy = false;
-    async function manualRefresh(btnId) {
+    let manualRefreshBusy = false, lastAutoRefresh = 0, loadAllQuiet = false;
+    function anyModalOpen() {
+      return [...document.querySelectorAll('div[id^="modal-"]')].some(el => !el.classList.contains('hidden'))
+        || document.body.classList.contains('signing');
+    }
+    async function manualRefresh(btnId, auto) {
       if (manualRefreshBusy || !currentUser) return;
       manualRefreshBusy = true;
       const btn = btnId ? document.getElementById(btnId) : null;
       const oldHtml = btn ? btn.innerHTML : '';
       if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-rotate fa-spin"></i> 更新中...'; }
+      // 員工在「預約端」已經選好的會員、搜尋字：重畫畫面後要放回去，不能被清掉
+      const keepMember = adminTargetMemberId;
+      const si = document.getElementById('admin-member-search-input'), keepQ = si ? si.value : '';
+      loadAllQuiet = !!auto;   // 自動刷新失敗（例如手機剛醒來網路還沒好）不跳警告，下次再試
       try {
         const ok = await loadAll();
-        if (ok && activeView) switchView(activeView);
+        if (ok && activeView) {
+          switchView(activeView);
+          if (activeView === 'member' && currentUser.role !== 'member' && keepMember && members.some(m => m.id === keepMember)) {
+            adminTargetMemberId = keepMember;
+            const si2 = document.getElementById('admin-member-search-input'); if (si2) si2.value = keepQ;
+            renderMemberView();
+          }
+        }
       } finally {
+        loadAllQuiet = false;
         manualRefreshBusy = false;
         if (btn) { btn.disabled = false; btn.innerHTML = oldHtml; }
       }
     }
-    // App／分頁從背景切回前景時，自動刷新一次（避免「關掉或切到其他裝置看不到最新課程」要手動重整才會跳出來）
+    // App／分頁從背景切回前景時，自動刷新一次；有視窗開著（正在編輯、簽名）就先不刷新，避免畫面在操作中途被重畫
     document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && currentUser) manualRefresh();
+      if (document.hidden || !currentUser) return;
+      if (anyModalOpen()) return;
+      if (Date.now() - lastAutoRefresh < 20000) return;
+      lastAutoRefresh = Date.now();
+      manualRefresh(null, true);
     });
 
     // 報到頁：保持登入並每 60 秒自動更新今日課程
@@ -3196,6 +3216,7 @@
     const CHART_SERIES = [
       { name: '總扣堂數', color: '#1c1917', width: 3, test: b => true },
       { name: '馬主', color: '#d97706', test: b => b.course === '馬主騎馬' },
+      { name: '馬主公司馬', color: '#ea580c', test: b => b.course === '馬主騎公司馬' },
       { name: '一對一', color: '#2563eb', test: b => b.course === '一對一馬術課程' },
       { name: '晨練', color: '#059669', test: b => b.course === '晨練班' },
       { name: '特殊活動', color: '#db2777', test: b => b.course === '特殊活動' },
@@ -6667,7 +6688,7 @@
         fetchAll(() => { let q2 = sb.from('bookings').select('*'); if (wf) q2 = q2.gte('lesson_date', wf); return q2.order('created_at', { ascending: false }).order('id', { ascending: true }); }),
         q('coach_leaves'), q('coach_routine_tasks'), q('task_completions')]);
       const bad = r.find(x => x.error);
-      if (bad) { alert('資料載入失敗：' + bad.error.message); return false; }
+      if (bad) { if (loadAllQuiet) console.warn('自動刷新失敗', bad.error.message); else alert('資料載入失敗：' + bad.error.message); return false; }
       const d = r.map(x => x.data);
       members = d[0].map(mapMemberRow);
       const isAdminUser = !!(currentUser && currentUser.role === 'admin'), phoneById = new Map(members.map(m => [m.id, m.phone]));
