@@ -891,6 +891,9 @@
           <button onclick="switchCoachTab('cashflow')" id="coach-tab-cashflow" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-stone-600 border hover:bg-stone-50 flex items-center gap-1.5">
             💵 課堂現金流
           </button>
+          <button onclick="switchCoachTab('leaves')" id="coach-tab-leaves" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-stone-600 border hover:bg-stone-50 flex items-center gap-1.5">
+            🏖️ 教練請假
+          </button>
         </div>
 
         <!-- 教練子視圖 C: 本週大課表 (日期 > 教練 > 會員/馬匹；縱軸為時間) -->
@@ -981,6 +984,9 @@
 
         <!-- 教練子視圖 D: 課堂現金流 -->
         <div id="coach-sub-cashflow" class="hidden space-y-3"><div id="cf-host-C"></div></div>
+
+        <!-- 教練子視圖 E: 教練請假（看同事什麼時候請假） -->
+        <div id="coach-sub-leaves" class="hidden space-y-3"><div id="coach-leave-board" class="bg-white rounded-xl shadow-sm border border-stone-200 p-3.5 sm:p-5"></div></div>
 
       </div>
 
@@ -1404,7 +1410,7 @@
       <div class="w-full max-w-7xl mx-auto px-4 text-center space-y-1">
         <div>尼普頓馬術創藝園區 Neptune Equestrian | 新竹縣竹北市東海里東興路一段769巷66-1號</div>
         <div>預約專線：0983 666 676</div>
-        <div class="text-stone-500">版本：v46（修正即時同步：狀態燈誤判一直重連、打字中途被更新打斷、特殊活動已選的教練馬匹被清掉）</div>
+        <div class="text-stone-500">版本：v48（教練請假改成月曆顯示，點日期看當天誰請假；也可以切換回清單）</div>
       </div>
     </footer>
   </div>
@@ -4202,15 +4208,17 @@
       renderCoachHorseToday();
       const ON = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-stone-900 text-white flex items-center gap-1.5';
       const OFF = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-stone-600 border hover:bg-stone-50 flex items-center gap-1.5';
-      ['schedule', 'week', 'incidents', 'tasks', 'cashflow'].forEach(t => {
-        document.getElementById(`coach-sub-${t}`).classList.toggle('hidden', t !== tab);
-        document.getElementById(`coach-tab-${t}`).className = t === tab ? ON : OFF;
+      ['schedule', 'week', 'incidents', 'tasks', 'cashflow', 'leaves'].forEach(t => {
+        const sub = document.getElementById(`coach-sub-${t}`), btn = document.getElementById(`coach-tab-${t}`);
+        if (sub) sub.classList.toggle('hidden', t !== tab);
+        if (btn) btn.className = t === tab ? ON : OFF;
       });
       if (tab === 'schedule' || tab === 'week') renderHorseRestWeek();
       if (tab === 'schedule') renderTimetableMatrix();
       else if (tab === 'week') renderWeekMatrix();
       else if (tab === 'incidents') renderIncidents('C');
       else if (tab === 'cashflow') renderCashflow('C');
+      else if (tab === 'leaves') renderCoachLeaveBoard();
       else renderDailyTasks();
     }
 
@@ -6024,6 +6032,7 @@
       updateCoachAndHorseDropdowns();
       renderTimetableMatrix();
       renderAdminLeaves();
+      renderCoachLeaveBoard();
     }
 
     function showMemberSearchResults() {
@@ -7545,6 +7554,93 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupHorseSearch); else setupHorseSearch();
 
 
+
+
+    // ---- 教練請假看板：月曆（預設）／清單兩種看法 ----
+    let coachLeaveDays = 30, coachLeaveOnlyMine = false, coachLeaveMode = 'cal', coachLeaveMonth = '', coachLeavePick = '';
+    function setCoachLeaveView(days, mine) {
+      if (days) coachLeaveDays = days;
+      if (mine !== undefined) coachLeaveOnlyMine = mine;
+      renderCoachLeaveBoard();
+    }
+    function setCoachLeaveMode(m) { coachLeaveMode = m; renderCoachLeaveBoard(); }
+    function moveCoachLeaveMonth(n) {
+      const base = (coachLeaveMonth || todayStr().slice(0, 7)) + '-01';
+      const [y, m] = base.split('-').map(Number), d = new Date(y, m - 1 + n, 1);
+      coachLeaveMonth = n === 0 ? '' : `${d.getFullYear()}-${pad2(d.getMonth() + 1)}`;
+      coachLeavePick = '';
+      renderCoachLeaveBoard();
+    }
+    function pickCoachLeaveDay(d) { coachLeavePick = coachLeavePick === d ? '' : d; renderCoachLeaveBoard(); }
+    function renderCoachLeaveBoard() {
+      const box = document.getElementById('coach-leave-board'); if (!box || !currentUser) return;
+      const today = todayStr();
+      const me = currentUser.role === 'coach' ? String(currentUser.coachId) : null;
+      const isAdmin = currentUser.role === 'admin';
+      const WD = ['日', '一', '二', '三', '四', '五', '六'];
+      const cName = id => (coaches.find(c => String(c.id) === String(id)) || {}).name || '（已刪除的教練）';
+      const all = [
+        ...coachLeaves.map(l => ({ date: l.date, coachId: String(l.coachId), time: '整天', reason: l.reason || '', full: true })),
+        ...coachLeaveHours.map(l => ({ date: l.date, coachId: String(l.coachId), time: `${l.start}–${l.end}`, reason: l.reason || '', full: false }))
+      ].filter(x => !coachLeaveOnlyMine || x.coachId === me);
+      const byDate = {};
+      all.forEach(x => { (byDate[x.date] = byDate[x.date] || []).push(x); });
+      Object.values(byDate).forEach(arr => arr.sort((a, b) => (a.full === b.full ? cName(a.coachId).localeCompare(cName(b.coachId), 'zh-Hant') : a.full ? -1 : 1)));
+      const btn = (on, label, act) => `<button type="button" onclick="${act}" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border ${on ? 'bg-stone-900 text-white border-stone-900' : 'bg-white text-stone-600 hover:bg-stone-50'}">${label}</button>`;
+      const chip = x => {
+        const mine = x.coachId === me, showReason = (mine || isAdmin) && x.reason;   // 事由只有本人和最高權限看得到
+        return `<span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-xs ${mine ? 'bg-amber-100 border-amber-300 text-amber-900 font-bold' : 'bg-stone-50 border-stone-200 text-stone-700'}">
+          ${mine ? '我' : esc(cName(x.coachId))}<span class="${x.full ? 'text-red-600 font-bold' : 'text-stone-500'}">${esc(x.time)}</span>${showReason ? `<span class="text-[10px] text-stone-400">｜${esc(x.reason)}</span>` : ''}</span>`;
+      };
+      const dayLabel = d => { const [y, m, dd] = d.split('-').map(Number); return `${d.slice(5)}（${WD[new Date(y, m - 1, dd).getDay()]}）`; };
+      const dayTag = d => d === today ? '<span class="ml-1 text-[10px] px-1.5 rounded bg-red-600 text-white">今天</span>' : d === addDays(today, 1) ? '<span class="ml-1 text-[10px] px-1.5 rounded bg-amber-500 text-white">明天</span>' : '';
+      const mineCnt = all.filter(x => x.coachId === me && x.date >= today).length;
+
+      let body = '';
+      if (coachLeaveMode === 'cal') {
+        const ym = coachLeaveMonth || today.slice(0, 7), [Y, M] = ym.split('-').map(Number);
+        const first = new Date(Y, M - 1, 1).getDay(), last = new Date(Y, M, 0).getDate();
+        let cells = '';
+        for (let i = 0; i < first; i++) cells += '<div></div>';
+        for (let d = 1; d <= last; d++) {
+          const ds = `${ym}-${pad2(d)}`, list = byDate[ds] || [], past = ds < today, picked = ds === coachLeavePick;
+          const names = list.slice(0, 3).map(x => `<div class="truncate text-[10px] sm:text-[11px] leading-tight px-1 rounded ${x.coachId === me ? 'bg-amber-200 text-amber-900 font-bold' : x.full ? 'bg-red-100 text-red-700' : 'bg-stone-100 text-stone-600'}">${x.coachId === me ? '我' : esc(cName(x.coachId))}${x.full ? '' : '<span class="hidden sm:inline">·時段</span>'}</div>`).join('');
+          const more = list.length > 3 ? `<div class="text-[10px] text-stone-500 leading-tight">+${list.length - 3} 位</div>` : '';
+          cells += `<button type="button" onclick="pickCoachLeaveDay('${ds}')" class="text-left rounded-lg border p-1 min-h-[64px] sm:min-h-[84px] align-top flex flex-col gap-0.5 ${picked ? 'ring-2 ring-stone-900 border-stone-900' : ds === today ? 'border-red-400 bg-red-50/40' : 'border-stone-200'} ${past ? 'opacity-50' : ''} ${list.length ? 'hover:bg-stone-50' : ''}">
+            <div class="text-[11px] font-bold ${ds === today ? 'text-red-600' : 'text-stone-600'}">${d}${list.length ? `<span class="ml-1 text-[10px] font-normal text-stone-400">${list.length}人</span>` : ''}</div>${names}${more}</button>`;
+        }
+        const pickList = coachLeavePick ? (byDate[coachLeavePick] || []) : [];
+        body = `<div class="flex items-center justify-between py-2">
+            <button type="button" onclick="moveCoachLeaveMonth(-1)" class="px-3 py-1 text-xs border rounded-lg bg-stone-50">‹ 上個月</button>
+            <div class="text-sm font-black text-stone-800">${Y} 年 ${M} 月 ${ym !== today.slice(0, 7) ? '<button type="button" onclick="moveCoachLeaveMonth(0)" class="ml-1 text-[11px] font-normal underline text-stone-500">回本月</button>' : ''}</div>
+            <button type="button" onclick="moveCoachLeaveMonth(1)" class="px-3 py-1 text-xs border rounded-lg bg-stone-50">下個月 ›</button>
+          </div>
+          <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-stone-500 pb-1">${WD.map((w, i) => `<div class="${i === 0 || i === 6 ? 'text-red-500' : ''}">${w}</div>`).join('')}</div>
+          <div class="grid grid-cols-7 gap-1">${cells}</div>
+          <div class="mt-3 rounded-xl border bg-stone-50 p-3">${coachLeavePick
+            ? `<div class="text-sm font-bold text-stone-800 mb-1.5">${esc(dayLabel(coachLeavePick))}${dayTag(coachLeavePick)}</div>${pickList.length ? `<div class="flex flex-wrap gap-1.5">${pickList.map(chip).join('')}</div>` : '<div class="text-xs text-stone-400">這天沒有人請假</div>'}`
+            : '<div class="text-xs text-stone-500">點月曆上的日期，可以看那天誰請假、整天還是幾點到幾點。</div>'}</div>`;
+      } else {
+        const end = addDays(today, coachLeaveDays - 1);
+        const dates = Object.keys(byDate).filter(d => d >= today && d <= end).sort();
+        body = `<div class="flex flex-wrap items-center gap-1.5 py-2">${btn(coachLeaveDays === 7, '7 天', 'setCoachLeaveView(7)')}${btn(coachLeaveDays === 30, '30 天', 'setCoachLeaveView(30)')}${btn(coachLeaveDays === 90, '90 天', 'setCoachLeaveView(90)')}<span class="text-[11px] text-stone-400 ml-1">${esc(today)} ～ ${esc(end)}</span></div>`
+          + (dates.length ? dates.map(d => `<div class="flex flex-col sm:flex-row sm:items-start gap-1.5 sm:gap-3 py-2.5 border-t first:border-t-0">
+              <div class="sm:w-28 shrink-0 text-sm font-bold text-stone-800 whitespace-nowrap">${esc(dayLabel(d))}${dayTag(d)}</div>
+              <div class="flex flex-wrap gap-1.5">${byDate[d].map(chip).join('')}</div></div>`).join('')
+            : `<div class="text-center text-sm text-stone-400 py-8">${coachLeaveOnlyMine ? '你' : '大家'}這 ${coachLeaveDays} 天都沒有請假</div>`);
+      }
+
+      box.innerHTML = `<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-2.5">
+          <h4 class="font-bold text-sm text-stone-800">🏖️ 教練請假</h4>
+          <button type="button" onclick="openCoachLeaveModal()" class="text-xs bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded-lg font-bold self-start sm:self-auto">＋ 我要請假</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 pt-2.5">
+          ${btn(coachLeaveMode === 'cal', '📅 月曆', "setCoachLeaveMode('cal')")}${btn(coachLeaveMode === 'list', '📋 清單', "setCoachLeaveMode('list')")}
+          ${me ? `<span class="mx-1 text-stone-300">|</span>${btn(!coachLeaveOnlyMine, '全部教練', 'setCoachLeaveView(0, false)')}${btn(coachLeaveOnlyMine, `只看我（${mineCnt}）`, 'setCoachLeaveView(0, true)')}` : ''}
+        </div>
+        <div class="text-[11px] text-stone-500 pt-2"><span class="bg-red-100 text-red-700 rounded px-1">紅色</span>＝整天請假，<span class="bg-stone-100 text-stone-600 rounded px-1">灰色</span>＝只請某幾個小時，<span class="bg-amber-200 text-amber-900 rounded px-1">黃色</span>是你自己。請假要取消或修改，請聯絡最高權限。</div>
+        ${body}`;
+    }
 
     // ---- 即時同步：任何裝置新增／修改／取消課程、排休、請假，其他已登入的裝置幾秒內自動更新 ----
     // 需要先在 Supabase 執行 enable_realtime.sql（把這幾張表加入即時同步）；沒執行的話不會出錯，只是不會自動更新
