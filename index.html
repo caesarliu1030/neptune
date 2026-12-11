@@ -1410,7 +1410,7 @@
       <div class="w-full max-w-7xl mx-auto px-4 text-center space-y-1">
         <div>尼普頓馬術創藝園區 Neptune Equestrian | 新竹縣竹北市東海里東興路一段769巷66-1號</div>
         <div>預約專線：0983 666 676</div>
-        <div class="text-stone-500">版本：v49（教練請假月曆與清單的字體、日期、名字全面放大，看得更清楚）</div>
+        <div class="text-stone-500">版本：v51（最高權限可以幫每位教練設定每月假期天數，並補假或扣假）</div>
       </div>
     </footer>
   </div>
@@ -2445,7 +2445,7 @@
       const S = (v, n) => String(v ?? '').slice(0, n);
       const obj = x => x && typeof x === 'object';
       members = members.filter(obj).map(m => ({ id: sid(m.id), name: S(m.name, 50), username: S(m.username, 32), phone: S(m.phone, 30), balance: round1(num(m.balance)), attended: Math.max(0, parseInt(m.attended, 10) || 0), isShared: m.isShared === true, ageGroup: AGE_GROUPS.includes(m.ageGroup) ? m.ageGroup : '', affiliation: AFFILIATIONS.includes(m.affiliation) ? m.affiliation : '', coachId: S(m.coachId, 64), visit: ['已結束', '已過期'].includes(m.visit) ? m.visit : '進行中' })).filter(m => m.id);
-      coaches = coaches.filter(obj).map(c => ({ id: sid(c.id), name: S(c.name, 50), rate: num(c.rate, 1), payPerLesson: num(c.payPerLesson, 0), username: S(c.username, 64), active: c.active !== false })).filter(c => c.id);
+      coaches = coaches.filter(obj).map(c => ({ id: sid(c.id), name: S(c.name, 50), rate: num(c.rate, 1), payPerLesson: num(c.payPerLesson, 0), username: S(c.username, 64), active: c.active !== false, leaveDays: (c.leaveDays == null || c.leaveDays === '') ? null : num(c.leaveDays, 6), leaveAdjust: num(c.leaveAdjust, 0) })).filter(c => c.id);
       horses = horses.filter(obj).map(h => ({ id: sid(h.id), name: S(h.name, 60), breed: S(h.breed, 40), rate: num(h.rate, 1), status: (HORSE_STATUSES.includes(h.status) || h.status === '已除役') ? h.status : '今日休息', rawStatus: HORSE_STATUSES.includes(h.rawStatus) ? h.rawStatus : undefined, category: HORSE_CATEGORIES.includes(h.category) ? h.category : (h.isOwner ? '馬主馬' : '大馬'), note: S(h.note, 100), isOwner: !!h.isOwner })).filter(h => h.id);
       const memById = new Map(), memByName = new Map();
       members.forEach(m => { if (!memById.has(m.id)) memById.set(m.id, m); if (!memByName.has(m.name)) memByName.set(m.name, m); });
@@ -6742,7 +6742,7 @@
       const d = r.map(x => x.data);
       members = d[0].map(mapMemberRow);
       const isAdminUser = !!(currentUser && currentUser.role === 'admin'), phoneById = new Map(members.map(m => [m.id, m.phone]));
-      coaches = sortCoaches(d[1].map(x => ({ id: x.id, name: x.name, rate: x.rate, payPerLesson: x.pay_per_lesson, active: x.active !== false })));
+      coaches = sortCoaches(d[1].map(x => ({ id: x.id, name: x.name, rate: x.rate, payPerLesson: x.pay_per_lesson, active: x.active !== false, leaveDays: x.leave_days_per_month, leaveAdjust: x.leave_bank_adjust })));
       if (isAdminUser) {  // 最高權限可看到教練的登入帳號（密碼無法查看，只能重設）
         try {
           const { data: cp } = await sb.from('profiles').select('username, coach_id').eq('role', 'coach');
@@ -7556,6 +7556,68 @@
 
 
 
+    // ---- 教練假期額度：2026 年 12 月起，每位教練每月 6 天假，沒休完的累積到下個月 ----
+    // 只算「整天請假」，同一天重複登記只算 1 天；只請幾個小時的請假不扣天數
+    const LEAVE_QUOTA_START = '2026-12', LEAVE_QUOTA_PER_MONTH = 6;
+    function nextYm(ym) { const [y, m] = ym.split('-').map(Number), d = new Date(y, m, 1); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}`; }
+    function coachLeaveQuota(coachId) {
+      const cur = todayStr().slice(0, 7);
+      if (cur < LEAVE_QUOTA_START) return null;
+      const co = coaches.find(c => String(c.id) === String(coachId)) || {};
+      const per = (co.leaveDays == null || !Number.isFinite(Number(co.leaveDays))) ? LEAVE_QUOTA_PER_MONTH : Number(co.leaveDays);   // 最高權限可為每位教練設定每月天數，沒設定就是 6 天
+      const adjust = Number(co.leaveAdjust) || 0;   // 最高權限手動加減的積假（例如補假、扣假）
+      const days = new Set(coachLeaves.filter(l => String(l.coachId) === String(coachId) && l.date >= LEAVE_QUOTA_START + '-01').map(l => l.date));
+      const usedBy = {};
+      days.forEach(d => { const m = d.slice(0, 7); usedBy[m] = (usedBy[m] || 0) + 1; });
+      let carry = 0;
+      for (let m = LEAVE_QUOTA_START; m < cur; m = nextYm(m)) carry += per - (usedBy[m] || 0);   // 之前每個月沒休完的累積下來
+      carry += adjust;
+      const usedNow = usedBy[cur] || 0;
+      const left = Math.max(0, per - usedNow);           // 本月額度還剩幾天
+      const bank = carry - Math.max(0, usedNow - per);   // 本月超過額度的部分，從積假扣
+      const hours = coachLeaveHours.filter(l => String(l.coachId) === String(coachId) && l.date.slice(0, 7) === cur).length;
+      return { month: cur, usedNow, left, bank, total: left + bank, hours, per, adjust };
+    }
+    async function saveCoachLeaveQuota(coachId) {
+      if (!requireRole('admin')) return;
+      const c = coaches.find(x => sid(x.id) === coachId); if (!c) return;
+      const per = parseFloat(document.getElementById(`lq-per-${coachId}`).value);
+      const adj = parseFloat(document.getElementById(`lq-adj-${coachId}`).value || '0');
+      if (!Number.isFinite(per) || per < 0 || per > 31) { alert('每月天數需介於 0 ~ 31 天！'); return; }
+      if (!Number.isFinite(adj) || Math.abs(adj) > 365) { alert('積假調整需介於 -365 ~ 365 天！'); return; }
+      const { error } = await sb.from('coaches').update({ leave_days_per_month: per, leave_bank_adjust: adj }).eq('id', c.id);
+      if (error) { alert(/leave_days_per_month|leave_bank_adjust|schema cache|column/i.test(error.message) ? '請先在 Supabase 執行 migration_coach_leave_quota.sql' : '儲存失敗：' + error.message); return; }
+      await loadAll();
+      renderCoachLeaveBoard();
+      alert(`已更新「${c.name}」的假期：每月 ${per} 天，積假調整 ${adj > 0 ? '+' : ''}${adj} 天`);
+    }
+    function coachLeaveQuotaHtml(me, isAdmin) {
+      const q0 = coachLeaveQuota(me || (coaches[0] && coaches[0].id));
+      if (!q0) return '';
+      const mLabel = `${Number(q0.month.slice(5))} 月`;
+      const num = (v, cls) => `<span class="text-3xl font-black ${v < 0 ? 'text-red-600' : cls}">${v}</span><span class="text-base font-bold text-stone-600 ml-0.5">天</span>`;
+      if (me) {
+        const q = coachLeaveQuota(me);
+        return `<div class="grid grid-cols-3 gap-2 pt-3">
+          <div class="rounded-xl border-2 border-emerald-300 bg-emerald-50 p-3 text-center"><div class="text-sm font-bold text-emerald-800">${mLabel}還有</div>${num(q.left, 'text-emerald-700')}<div class="text-xs text-stone-500 mt-0.5">本月已休 ${q.usedNow} 天（每月 ${q.per} 天）</div></div>
+          <div class="rounded-xl border-2 border-sky-300 bg-sky-50 p-3 text-center"><div class="text-sm font-bold text-sky-800">目前積假</div>${num(q.bank, 'text-sky-700')}<div class="text-xs text-stone-500 mt-0.5">之前沒休完累積下來的${q.adjust ? `（含調整 ${q.adjust > 0 ? '+' : ''}${q.adjust} 天）` : ''}</div></div>
+          <div class="rounded-xl border-2 border-stone-300 bg-white p-3 text-center"><div class="text-sm font-bold text-stone-700">總共還能休</div>${num(q.total, 'text-stone-800')}<div class="text-xs text-stone-500 mt-0.5">${q.hours ? `本月另有 ${q.hours} 次時段請假（不扣天數）` : '本月＋積假'}</div></div>
+        </div>`;
+      }
+      if (!isAdmin) return '';
+      const list = activeCoaches();
+      return `<div class="pt-3"><div class="text-base font-bold text-stone-700 mb-1">${mLabel}各教練假期（沒休完累積到下個月）</div>
+        <div class="text-sm text-stone-500 mb-1.5">「每月天數」可以幫每位教練設定不同天數；「積假調整」用來補假或扣假（例如 +3、-2），改完按該列的「儲存」。</div>
+        <div class="overflow-x-auto border rounded-xl"><table class="w-full text-left text-base min-w-[760px]"><thead class="bg-stone-50 text-stone-600 text-sm"><tr><th class="p-2.5">教練</th><th class="p-2.5 text-center">每月天數</th><th class="p-2.5 text-center">積假調整</th><th class="p-2.5 text-right">本月已休</th><th class="p-2.5 text-right">本月還有</th><th class="p-2.5 text-right">目前積假</th><th class="p-2.5 text-right">總共還能休</th><th class="p-2.5"></th></tr></thead><tbody class="divide-y">
+        ${list.map(c => { const q = coachLeaveQuota(c.id), i = sid(c.id); return `<tr>
+          <td class="p-2.5 font-bold">${esc(c.name)}</td>
+          <td class="p-2 text-center"><input id="lq-per-${i}" type="number" min="0" max="31" step="0.5" value="${q.per}" class="w-20 border rounded-lg p-1.5 text-center text-base font-bold"></td>
+          <td class="p-2 text-center"><input id="lq-adj-${i}" type="number" min="-365" max="365" step="0.5" value="${q.adjust}" class="w-20 border rounded-lg p-1.5 text-center text-base font-bold"></td>
+          <td class="p-2.5 text-right">${q.usedNow}</td><td class="p-2.5 text-right font-bold text-emerald-700">${q.left}</td><td class="p-2.5 text-right font-bold ${q.bank < 0 ? 'text-red-600' : 'text-sky-700'}">${q.bank}</td><td class="p-2.5 text-right font-black ${q.total < 0 ? 'text-red-600' : ''}">${q.total}</td>
+          <td class="p-2 text-right"><button type="button" onclick="saveCoachLeaveQuota('${i}')" class="px-3 py-1.5 rounded-lg bg-stone-900 text-white text-sm font-bold">儲存</button></td></tr>`; }).join('')}
+        </tbody></table></div></div>`;
+    }
+
     // ---- 教練請假看板：月曆（預設）／清單兩種看法 ----
     let coachLeaveDays = 30, coachLeaveOnlyMine = false, coachLeaveMode = 'cal', coachLeaveMonth = '', coachLeavePick = '';
     function setCoachLeaveView(days, mine) {
@@ -7634,6 +7696,7 @@
           <h4 class="font-black text-lg text-stone-800">🏖️ 教練請假</h4>
           <button type="button" onclick="openCoachLeaveModal()" class="text-base bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg font-bold self-start sm:self-auto">＋ 我要請假</button>
         </div>
+        ${coachLeaveQuotaHtml(me, isAdmin)}
         <div class="flex flex-wrap items-center gap-1.5 pt-2.5">
           ${btn(coachLeaveMode === 'cal', '📅 月曆', "setCoachLeaveMode('cal')")}${btn(coachLeaveMode === 'list', '📋 清單', "setCoachLeaveMode('list')")}
           ${me ? `<span class="mx-1 text-stone-300">|</span>${btn(!coachLeaveOnlyMine, '全部教練', 'setCoachLeaveView(0, false)')}${btn(coachLeaveOnlyMine, `只看我（${mineCnt}）`, 'setCoachLeaveView(0, true)')}` : ''}
@@ -7755,7 +7818,7 @@
         'submitIncident', 'confirmEditPackage', 'confirmAdminPointsChange', 'submitHorseRest', 'clearHorseRestRange',
         'saveHorseEdit', 'saveCoachEdit', 'submitCreateHorse', 'submitHorseHealth', 'saveNewTask', 'editMemberQuick',
         'openSignLinkModal', 'togglePushNotifications', 'sendTestPush', 'unbindDevice', 'publishConsent', 'deleteCashflowById',
-        'deleteStaffRide', 'deleteIncident', 'deleteHorseHealth', 'deleteCellNote', 'toggleSharedMember', 'unlinkLine'];
+        'deleteStaffRide', 'deleteIncident', 'deleteHorseHealth', 'deleteCellNote', 'toggleSharedMember', 'unlinkLine', 'saveCoachLeaveQuota'];
       names.forEach(n => {
         const f = window[n];
         if (typeof f !== 'function') return;
