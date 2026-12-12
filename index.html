@@ -1410,7 +1410,7 @@
       <div class="w-full max-w-7xl mx-auto px-4 text-center space-y-1">
         <div>尼普頓馬術創藝園區 Neptune Equestrian | 新竹縣竹北市東海里東興路一段769巷66-1號</div>
         <div>預約專線：0983 666 676</div>
-        <div class="text-stone-500">版本：v51（最高權限可以幫每位教練設定每月假期天數，並補假或扣假）</div>
+        <div class="text-stone-500">版本：v52（請假新增上午半天、下午半天：休半天扣 1 天，另一半存起來，上半只能休上午、下半只能休下午）</div>
       </div>
     </footer>
   </div>
@@ -1791,13 +1791,14 @@
         </div>
         <div>
           <label class="block font-bold text-stone-700 mb-1">請假時間</label>
-          <select id="leave-mode" onchange="updateLeaveMode()" class="w-full border rounded p-2 font-bold"><option value="day">整天</option><option value="hours">指定時段（幾點到幾點）</option></select>
+          <select id="leave-mode" onchange="updateLeaveMode()" class="w-full border rounded p-2 font-bold"><option value="day">整天</option><option value="am">上午半天（12:00 以前）</option><option value="pm">下午半天（12:00 以後）</option><option value="hours">指定時段（幾點到幾點，不扣假）</option></select>
           <div id="leave-hours-row" class="hidden mt-1.5 flex items-center gap-2">
             <select id="leave-start" class="border rounded p-2 flex-1"></select>
             <span class="font-bold text-stone-500">到</span>
             <select id="leave-end" class="border rounded p-2 flex-1"></select>
           </div>
           <div id="leave-hours-hint" class="hidden text-[11px] text-stone-400 mt-1">例如 09:00 到 12:00，會擋住 09:00、10:00、11:00 三個時段；12:00 的課不受影響。</div>
+          <div id="leave-half-hint" class="hidden text-[12px] text-amber-800 bg-amber-50 border border-amber-200 rounded p-2 mt-1.5 leading-relaxed"></div>
         </div>
         <div>
           <label class="block font-bold text-stone-700 mb-1">事由</label>
@@ -2996,7 +2997,7 @@
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-stone-50';
         tr.innerHTML = `
-          <td class="p-2.5 font-bold text-stone-900">${esc(l.date)}${l.start ? ` <span class="ml-1 px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px]">${esc(l.start)}–${esc(l.end)}</span>` : ''}</td>
+          <td class="p-2.5 font-bold text-stone-900">${esc(l.date)}${l.start ? ` <span class="ml-1 px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px]">${esc(leaveTimeLabel(l))}</span>` : ''}</td>
           <td class="p-2.5">${esc(c ? c.name : '（已刪除的教練）')}</td>
           <td class="p-2.5 text-stone-600">${esc(l.reason || '-')}</td>
           <td class="p-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${tag[1]}">${tag[0]}</span></td>
@@ -6004,30 +6005,46 @@
       document.getElementById('leave-start').innerHTML = ts.map(t => `<option value="${t}">${t}</option>`).join('');
       document.getElementById('leave-end').innerHTML = endOpts.map(t => `<option value="${t}">${t}</option>`).join('');
       document.getElementById('leave-mode').value = 'day'; updateLeaveMode();
+      sel.onchange = updateLeaveMode;   // 最高權限換教練時，半天提示跟著換
       document.getElementById('modal-coach-leave').classList.remove('hidden');
     }
     function updateLeaveMode() {
-      const h = document.getElementById('leave-mode').value === 'hours';
+      const mode = document.getElementById('leave-mode').value, h = mode === 'hours';
       document.getElementById('leave-hours-row').classList.toggle('hidden', !h);
       document.getElementById('leave-hours-hint').classList.toggle('hidden', !h);
+      const hint = document.getElementById('leave-half-hint');
+      if (mode === 'am' || mode === 'pm') {
+        const cid = currentUser && currentUser.role === 'coach' ? currentUser.coachId : document.getElementById('leave-coach-select').value;
+        const q = coachLeaveQuota(cid);
+        const need = mode === 'am' ? '上半' : '下半', have = q ? (mode === 'am' ? q.amTok : q.pmTok) : 0;
+        hint.innerHTML = have > 0
+          ? `這次會用掉存著的 1 個<b>「${need}」</b>，<b>不扣假</b>（目前存了 ${have} 個）。`
+          : `這次會<b>扣 1 天假</b>，另一半會存成 1 個<b>「${mode === 'am' ? '下半' : '上半'}」</b>，之後只能拿來休${mode === 'am' ? '下午' : '上午'}半天。`;
+        hint.classList.remove('hidden');
+      } else hint.classList.add('hidden');
     }
     async function submitCoachLeave() {
       if (!requireRole('coach', 'admin')) return;
       const date = document.getElementById('leave-date').value;
       if (!isValidDate(date)) { alert('請選擇休假日期！'); return; }
       const coachId = currentUser.role === 'coach' ? currentUser.coachId : document.getElementById('leave-coach-select').value;
-      const hoursMode = document.getElementById('leave-mode').value === 'hours';
-      const st = document.getElementById('leave-start').value, en = document.getElementById('leave-end').value;
+      const mode = document.getElementById('leave-mode').value;
+      const hoursMode = mode !== 'day';
+      let st = document.getElementById('leave-start').value, en = document.getElementById('leave-end').value;
+      if (mode === 'am') { st = HALF_AM[0]; en = HALF_AM[1]; }
+      if (mode === 'pm') { st = HALF_PM[0]; en = HALF_PM[1]; }
       if (hoursMode && st >= en) { alert('結束時間要晚於開始時間！'); return; }
+      if (coachLeaves.some(l => String(l.coachId) === String(coachId) && l.date === date)) { alert('這天已經登記整天請假了！'); return; }
+      if ((mode === 'am' || mode === 'pm') && coachLeaveHours.some(l => String(l.coachId) === String(coachId) && l.date === date && halfKind(l) === mode)) { alert(`這天已經登記過${mode === 'am' ? '上午' : '下午'}半天了！`); return; }
       const reason = document.getElementById('leave-reason').value.trim();
       const { error } = hoursMode
         ? await sb.rpc('add_leave_hours', { p_coach: coachId, p_date: date, p_start: st, p_end: en, p_reason: reason })
         : await sb.rpc('add_leave', { p_coach: coachId, p_date: date, p_reason: reason });
       if (error) { alert(/add_leave_hours|schema cache/i.test(error.message) ? '請先在 Supabase 執行 migration_coach_leave_hours.sql' : error.message); return; }
       // 規則⑥：教練請假通知最高權限（操作者若就是最高權限本人則不通知）
-      { const cName = (coaches.find(c => c.id === coachId) || {}).name || ''; notifyAdminUnlessSelf('🏖️ 教練請假', `${cName}教練申請 ${date}${hoursMode ? ` ${st}–${en}` : ''} 請假`, '/'); }
+      { const cName = (coaches.find(c => c.id === coachId) || {}).name || ''; notifyAdminUnlessSelf('🏖️ 教練請假', `${cName}教練申請 ${date}${mode === 'am' ? ' 上午半天' : mode === 'pm' ? ' 下午半天' : hoursMode ? ` ${st}–${en}` : ''} 請假`, '/'); }
       await loadAll();
-      alert(hoursMode ? `已登記 ${date} ${st}–${en} 休假！` : `已登記 ${date} 休假！`);
+      alert(mode === 'am' ? `已登記 ${date} 上午半天休假！` : mode === 'pm' ? `已登記 ${date} 下午半天休假！` : hoursMode ? `已登記 ${date} ${st}–${en} 休假！` : `已登記 ${date} 休假！`);
       closeModal('modal-coach-leave');
       updateCoachAndHorseDropdowns();
       renderTimetableMatrix();
@@ -7560,23 +7577,53 @@
     // 只算「整天請假」，同一天重複登記只算 1 天；只請幾個小時的請假不扣天數
     const LEAVE_QUOTA_START = '2026-12', LEAVE_QUOTA_PER_MONTH = 6;
     function nextYm(ym) { const [y, m] = ym.split('-').map(Number), d = new Date(y, m, 1); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}`; }
+    // 半天請假：存在「指定時段」資料表，上午＝07:00–12:00、下午＝12:00–21:00
+    const HALF_AM = ['07:00', '12:00'], HALF_PM = ['12:00', '21:00'];
+    function halfKind(l) { return (l.start === HALF_AM[0] && l.end === HALF_AM[1]) ? 'am' : (l.start === HALF_PM[0] && l.end === HALF_PM[1]) ? 'pm' : ''; }
+    function leaveTimeLabel(l) { const k = halfKind(l); return k === 'am' ? '上午半天' : k === 'pm' ? '下午半天' : `${l.start}–${l.end}`; }
+    // 規則：整天扣 1 天。休半天時，有存同一種半天就用掉它、不扣假；沒有就扣 1 天，另一半存起來
+    //   休上午 → 沒有「上半」可用就扣 1 天，存 1 個「下半」（之後只能休下午）
+    //   休下午 → 沒有「下半」可用就扣 1 天，存 1 個「上半」（之後只能休上午）
+    //   上半、下半不能互相抵；只請幾個小時（指定時段）不扣假
     function coachLeaveQuota(coachId) {
       const cur = todayStr().slice(0, 7);
       if (cur < LEAVE_QUOTA_START) return null;
       const co = coaches.find(c => String(c.id) === String(coachId)) || {};
-      const per = (co.leaveDays == null || !Number.isFinite(Number(co.leaveDays))) ? LEAVE_QUOTA_PER_MONTH : Number(co.leaveDays);   // 最高權限可為每位教練設定每月天數，沒設定就是 6 天
-      const adjust = Number(co.leaveAdjust) || 0;   // 最高權限手動加減的積假（例如補假、扣假）
-      const days = new Set(coachLeaves.filter(l => String(l.coachId) === String(coachId) && l.date >= LEAVE_QUOTA_START + '-01').map(l => l.date));
-      const usedBy = {};
-      days.forEach(d => { const m = d.slice(0, 7); usedBy[m] = (usedBy[m] || 0) + 1; });
+      const per = (co.leaveDays == null || !Number.isFinite(Number(co.leaveDays))) ? LEAVE_QUOTA_PER_MONTH : Number(co.leaveDays);
+      const adjust = Number(co.leaveAdjust) || 0;
+      const from = LEAVE_QUOTA_START + '-01', mine = l => String(l.coachId) === String(coachId) && l.date >= from;
+      const fullDays = new Set(coachLeaves.filter(mine).map(l => l.date));
+      const events = [...fullDays].map(d => ({ date: d, kind: 'full' }));
+      const seenHalf = new Set();
+      coachLeaveHours.filter(mine).forEach(l => {
+        const k = halfKind(l); if (!k || fullDays.has(l.date) || seenHalf.has(l.date + k)) return;
+        seenHalf.add(l.date + k); events.push({ date: l.date, kind: k });
+      });
+      events.sort((x, y) => x.date === y.date ? (x.kind === 'pm') - (y.kind === 'pm') : x.date.localeCompare(y.date));
+      const usedBy = {}, halfBy = {};
+      let amTok = 0, pmTok = 0;   // amTok＝存著的「上半」（之後休上午用）；pmTok＝存著的「下半」（之後休下午用）
+      events.forEach(ev => {
+        const m = ev.date.slice(0, 7);
+        if (ev.kind === 'full') { usedBy[m] = (usedBy[m] || 0) + 1; return; }
+        if (m === cur) halfBy[m] = (halfBy[m] || 0) + 1;
+        if (ev.kind === 'am') { if (amTok > 0) amTok--; else { usedBy[m] = (usedBy[m] || 0) + 1; pmTok++; } }
+        else { if (pmTok > 0) pmTok--; else { usedBy[m] = (usedBy[m] || 0) + 1; amTok++; } }
+      });
       let carry = 0;
-      for (let m = LEAVE_QUOTA_START; m < cur; m = nextYm(m)) carry += per - (usedBy[m] || 0);   // 之前每個月沒休完的累積下來
+      for (let m = LEAVE_QUOTA_START; m < cur; m = nextYm(m)) carry += per - (usedBy[m] || 0);
       carry += adjust;
       const usedNow = usedBy[cur] || 0;
-      const left = Math.max(0, per - usedNow);           // 本月額度還剩幾天
-      const bank = carry - Math.max(0, usedNow - per);   // 本月超過額度的部分，從積假扣
-      const hours = coachLeaveHours.filter(l => String(l.coachId) === String(coachId) && l.date.slice(0, 7) === cur).length;
-      return { month: cur, usedNow, left, bank, total: left + bank, hours, per, adjust };
+      const left = Math.max(0, per - usedNow);
+      const bank = carry - Math.max(0, usedNow - per);
+      const hours = coachLeaveHours.filter(l => String(l.coachId) === String(coachId) && l.date.slice(0, 7) === cur && !halfKind(l)).length;
+      return { month: cur, usedNow, left, bank, total: left + bank, hours, per, adjust, amTok, pmTok, halfNow: halfBy[cur] || 0 };
+    }
+    function halfTokHtml(q, big) {
+      if (!q || (!q.amTok && !q.pmTok)) return big ? '<span class="text-stone-400">沒有存著的半天</span>' : '-';
+      const p = [];
+      if (q.amTok) p.push(`上半 <b>${q.amTok}</b> 個${big ? '（休上午用）' : ''}`);
+      if (q.pmTok) p.push(`下半 <b>${q.pmTok}</b> 個${big ? '（休下午用）' : ''}`);
+      return p.join(big ? '、' : '<br>');
     }
     async function saveCoachLeaveQuota(coachId) {
       if (!requireRole('admin')) return;
@@ -7602,18 +7649,21 @@
           <div class="rounded-xl border-2 border-emerald-300 bg-emerald-50 p-3 text-center"><div class="text-sm font-bold text-emerald-800">${mLabel}還有</div>${num(q.left, 'text-emerald-700')}<div class="text-xs text-stone-500 mt-0.5">本月已休 ${q.usedNow} 天（每月 ${q.per} 天）</div></div>
           <div class="rounded-xl border-2 border-sky-300 bg-sky-50 p-3 text-center"><div class="text-sm font-bold text-sky-800">目前積假</div>${num(q.bank, 'text-sky-700')}<div class="text-xs text-stone-500 mt-0.5">之前沒休完累積下來的${q.adjust ? `（含調整 ${q.adjust > 0 ? '+' : ''}${q.adjust} 天）` : ''}</div></div>
           <div class="rounded-xl border-2 border-stone-300 bg-white p-3 text-center"><div class="text-sm font-bold text-stone-700">總共還能休</div>${num(q.total, 'text-stone-800')}<div class="text-xs text-stone-500 mt-0.5">${q.hours ? `本月另有 ${q.hours} 次時段請假（不扣天數）` : '本月＋積假'}</div></div>
-        </div>`;
+        </div>
+        <div class="mt-2 rounded-xl border-2 border-amber-300 bg-amber-50 px-3 py-2.5 text-base text-amber-900"><b>存著的半天：</b>${halfTokHtml(q, true)}
+          <div class="text-xs text-stone-500 mt-0.5">休半天會扣 1 天，另一半存起來；上半只能休上午、下半只能休下午，兩種不能合併。</div></div>`;
       }
       if (!isAdmin) return '';
       const list = activeCoaches();
       return `<div class="pt-3"><div class="text-base font-bold text-stone-700 mb-1">${mLabel}各教練假期（沒休完累積到下個月）</div>
         <div class="text-sm text-stone-500 mb-1.5">「每月天數」可以幫每位教練設定不同天數；「積假調整」用來補假或扣假（例如 +3、-2），改完按該列的「儲存」。</div>
-        <div class="overflow-x-auto border rounded-xl"><table class="w-full text-left text-base min-w-[760px]"><thead class="bg-stone-50 text-stone-600 text-sm"><tr><th class="p-2.5">教練</th><th class="p-2.5 text-center">每月天數</th><th class="p-2.5 text-center">積假調整</th><th class="p-2.5 text-right">本月已休</th><th class="p-2.5 text-right">本月還有</th><th class="p-2.5 text-right">目前積假</th><th class="p-2.5 text-right">總共還能休</th><th class="p-2.5"></th></tr></thead><tbody class="divide-y">
+        <div class="overflow-x-auto border rounded-xl"><table class="w-full text-left text-base min-w-[860px]"><thead class="bg-stone-50 text-stone-600 text-sm"><tr><th class="p-2.5">教練</th><th class="p-2.5 text-center">每月天數</th><th class="p-2.5 text-center">積假調整</th><th class="p-2.5 text-right">本月已休</th><th class="p-2.5 text-right">本月還有</th><th class="p-2.5 text-right">目前積假</th><th class="p-2.5 text-right">總共還能休</th><th class="p-2.5 text-center">存著的半天</th><th class="p-2.5"></th></tr></thead><tbody class="divide-y">
         ${list.map(c => { const q = coachLeaveQuota(c.id), i = sid(c.id); return `<tr>
           <td class="p-2.5 font-bold">${esc(c.name)}</td>
           <td class="p-2 text-center"><input id="lq-per-${i}" type="number" min="0" max="31" step="0.5" value="${q.per}" class="w-20 border rounded-lg p-1.5 text-center text-base font-bold"></td>
           <td class="p-2 text-center"><input id="lq-adj-${i}" type="number" min="-365" max="365" step="0.5" value="${q.adjust}" class="w-20 border rounded-lg p-1.5 text-center text-base font-bold"></td>
           <td class="p-2.5 text-right">${q.usedNow}</td><td class="p-2.5 text-right font-bold text-emerald-700">${q.left}</td><td class="p-2.5 text-right font-bold ${q.bank < 0 ? 'text-red-600' : 'text-sky-700'}">${q.bank}</td><td class="p-2.5 text-right font-black ${q.total < 0 ? 'text-red-600' : ''}">${q.total}</td>
+          <td class="p-2.5 text-center text-sm text-amber-800">${halfTokHtml(q, false)}</td>
           <td class="p-2 text-right"><button type="button" onclick="saveCoachLeaveQuota('${i}')" class="px-3 py-1.5 rounded-lg bg-stone-900 text-white text-sm font-bold">儲存</button></td></tr>`; }).join('')}
         </tbody></table></div></div>`;
     }
@@ -7643,7 +7693,7 @@
       const cName = id => (coaches.find(c => String(c.id) === String(id)) || {}).name || '（已刪除的教練）';
       const all = [
         ...coachLeaves.map(l => ({ date: l.date, coachId: String(l.coachId), time: '整天', reason: l.reason || '', full: true })),
-        ...coachLeaveHours.map(l => ({ date: l.date, coachId: String(l.coachId), time: `${l.start}–${l.end}`, reason: l.reason || '', full: false }))
+        ...coachLeaveHours.map(l => ({ date: l.date, coachId: String(l.coachId), time: leaveTimeLabel(l), half: halfKind(l), reason: l.reason || '', full: false }))
       ].filter(x => !coachLeaveOnlyMine || x.coachId === me);
       const byDate = {};
       all.forEach(x => { (byDate[x.date] = byDate[x.date] || []).push(x); });
@@ -7666,7 +7716,7 @@
         for (let i = 0; i < first; i++) cells += '<div></div>';
         for (let d = 1; d <= last; d++) {
           const ds = `${ym}-${pad2(d)}`, list = byDate[ds] || [], past = ds < today, picked = ds === coachLeavePick;
-          const names = list.slice(0, 3).map(x => `<div class="truncate text-[13px] sm:text-[15px] leading-snug px-1 py-0.5 rounded font-bold ${x.coachId === me ? 'bg-amber-200 text-amber-900 font-bold' : x.full ? 'bg-red-100 text-red-700' : 'bg-stone-100 text-stone-600'}">${x.coachId === me ? '我' : esc(cName(x.coachId))}${x.full ? '' : '<span class="hidden sm:inline">·時段</span>'}</div>`).join('');
+          const names = list.slice(0, 3).map(x => `<div class="truncate text-[13px] sm:text-[15px] leading-snug px-1 py-0.5 rounded font-bold ${x.coachId === me ? 'bg-amber-200 text-amber-900 font-bold' : x.full ? 'bg-red-100 text-red-700' : 'bg-stone-100 text-stone-600'}">${x.coachId === me ? '我' : esc(cName(x.coachId))}${x.full ? '' : `<span class="hidden sm:inline">·${x.half === 'am' ? '上午' : x.half === 'pm' ? '下午' : '時段'}</span>`}</div>`).join('');
           const more = list.length > 3 ? `<div class="text-[12px] sm:text-[13px] text-stone-500 font-bold leading-tight">+${list.length - 3} 位</div>` : '';
           cells += `<button type="button" onclick="pickCoachLeaveDay('${ds}')" class="text-left rounded-lg border p-1 min-h-[84px] sm:min-h-[110px] align-top flex flex-col gap-0.5 ${picked ? 'ring-2 ring-stone-900 border-stone-900' : ds === today ? 'border-red-400 bg-red-50/40' : 'border-stone-200'} ${past ? 'opacity-60' : ''} ${list.length ? 'hover:bg-stone-50' : ''}">
             <div class="text-[15px] sm:text-base font-black ${ds === today ? 'text-red-600' : 'text-stone-700'}">${d}${list.length ? `<span class="ml-1 text-[11px] sm:text-xs font-bold text-stone-500">${list.length}人</span>` : ''}</div>${names}${more}</button>`;
@@ -7701,7 +7751,7 @@
           ${btn(coachLeaveMode === 'cal', '📅 月曆', "setCoachLeaveMode('cal')")}${btn(coachLeaveMode === 'list', '📋 清單', "setCoachLeaveMode('list')")}
           ${me ? `<span class="mx-1 text-stone-300">|</span>${btn(!coachLeaveOnlyMine, '全部教練', 'setCoachLeaveView(0, false)')}${btn(coachLeaveOnlyMine, `只看我（${mineCnt}）`, 'setCoachLeaveView(0, true)')}` : ''}
         </div>
-        <div class="text-sm text-stone-600 pt-2.5 leading-relaxed"><span class="bg-red-100 text-red-700 rounded px-1">紅色</span>＝整天請假，<span class="bg-stone-100 text-stone-600 rounded px-1">灰色</span>＝只請某幾個小時，<span class="bg-amber-200 text-amber-900 rounded px-1">黃色</span>是你自己。請假要取消或修改，請聯絡最高權限。</div>
+        <div class="text-sm text-stone-600 pt-2.5 leading-relaxed"><span class="bg-red-100 text-red-700 rounded px-1">紅色</span>＝整天請假，<span class="bg-stone-100 text-stone-600 rounded px-1">灰色</span>＝半天或只請某幾個小時，<span class="bg-amber-200 text-amber-900 rounded px-1">黃色</span>是你自己。請假要取消或修改，請聯絡最高權限。</div>
         ${body}`;
     }
 
