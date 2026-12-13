@@ -744,7 +744,7 @@
             <!-- 1. 選擇課程項目 -->
             <div>
               <label class="block text-xs font-bold text-stone-600 mb-1.5">1. 選擇課程項目</label>
-              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+              <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
                 <label class="cursor-pointer border rounded-lg p-2 text-center text-xs font-semibold hover:border-amber-500 transition border-amber-500 bg-amber-50/50" onclick="selectCourse(this, '馬主騎馬')">
                   <i class="fa-solid fa-crown block text-amber-600 mb-0.5"></i>
                   馬主騎馬
@@ -768,6 +768,10 @@
                 <label class="cursor-pointer border rounded-lg p-2 text-center text-xs font-semibold hover:border-amber-500 transition border-stone-200" onclick="selectCourse(this, '體驗課程')">
                   <i class="fa-solid fa-compass block text-stone-500 mb-0.5"></i>
                   體驗課程
+                </label>
+                <label class="cursor-pointer border rounded-lg p-2 text-center text-xs font-semibold hover:border-amber-500 transition border-stone-200" onclick="selectCourse(this, '體驗+20')">
+                  <i class="fa-solid fa-gift block text-stone-500 mb-0.5"></i>
+                  體驗+20
                 </label>
               </div>
             </div>
@@ -1425,7 +1429,7 @@
       <div class="w-full max-w-7xl mx-auto px-4 text-center space-y-1">
         <div>尼普頓馬術創藝園區 Neptune Equestrian | 新竹縣竹北市東海里東興路一段769巷66-1號</div>
         <div>預約專線：0983 666 676</div>
-        <div class="text-stone-500">版本：v54（最高權限新增「報到／客服密碼」分頁，可以修改報到與客服帳號的密碼）</div>
+        <div class="text-stone-500">版本：v55（新增「體驗+20」課程：學員固定扣 1 堂，教練拆帳另加 200 元；統計、薪資對帳一起更新）</div>
       </div>
     </footer>
   </div>
@@ -1701,6 +1705,7 @@
             <option value="晨練班">晨練班</option>
             <option value="特殊活動">特殊活動</option>
             <option value="體驗課程">體驗課程</option>
+            <option value="體驗+20">體驗+20</option>
           </select>
         </div>
         <div class="grid grid-cols-2 gap-2"><div><label class="block font-bold text-stone-700 mb-1">課程種類</label><select id="admin-book-level" class="w-full border rounded p-2"><option value="一般課程">一般課程</option><option value="進階課程">進階課程</option></select></div><div><label class="block font-bold text-stone-700 mb-1">彈性加課</label><input id="admin-book-flex" type="number" min="0" max="20" step="0.1" value="0" class="w-full border rounded p-2"></div></div>
@@ -1761,6 +1766,7 @@
             <option value="晨練班">晨練班</option>
             <option value="特殊活動">特殊活動</option>
             <option value="體驗課程">體驗課程</option>
+            <option value="體驗+20">體驗+20</option>
           </select>
         </div>
         <div class="grid grid-cols-2 gap-2">
@@ -2382,7 +2388,7 @@
     const MAX_FAILS = 5;                      // 連續輸錯幾次後鎖定
     const LOCK_MS = 5 * 60 * 1000;            // 鎖定時間
     const DUMMY_SALT = '00000000000000000000000000000000';
-    const COURSES = ['馬主騎馬', '馬主騎公司馬', '一對一馬術課程', '晨練班', '特殊活動', '體驗課程'];
+    const COURSES = ['馬主騎馬', '馬主騎公司馬', '一對一馬術課程', '晨練班', '特殊活動', '體驗課程', '體驗+20'];
     const HORSE_STATUSES = ['待命出勤', '修護暫停', '今日休息'];
     const HORSE_CATEGORIES = ['馬主馬', '大馬', '小馬', 'Pony', '已除役'];
     const HORSE_CAT_STYLE = { '馬主馬': 'bg-violet-100 text-violet-800 border-violet-300', '大馬': 'bg-sky-100 text-sky-800 border-sky-300', '小馬': 'bg-teal-100 text-teal-800 border-teal-300', 'Pony': 'bg-pink-100 text-pink-800 border-pink-300', '已除役': 'bg-stone-200 text-stone-600 border-stone-300' };
@@ -2403,6 +2409,7 @@
       if (name === '馬主騎馬') return { bg: 'bg-green-50', border: 'border-green-200', text: 'text-green-900' };
       if (name === '馬主騎公司馬') return { bg: 'bg-orange-50', border: 'border-orange-200', text: 'text-orange-900' };
       if (name === '特殊活動') return { bg: 'bg-blue-50', border: 'border-blue-200', text: 'text-blue-900' };
+      if (name === '體驗+20') return { bg: 'bg-cyan-50', border: 'border-cyan-200', text: 'text-cyan-900' };
       return { bg: 'bg-amber-50', border: 'border-amber-200', text: 'text-stone-800' };
     }
     // 僅保留 id 允許字元（用在 onclick="fn('...')" 之類的屬性內）
@@ -3215,7 +3222,7 @@
     }
 
     // ---------- 課程種類統計 ----------
-    const COURSE_SHORT = { '馬主騎馬': '馬主', '馬主騎公司馬': '馬主公司馬', '體驗課程': '體驗', '一對一馬術課程': '一對一', '特殊活動': '特殊活動', '晨練班': '晨練' };
+    const COURSE_SHORT = { '馬主騎馬': '馬主', '馬主騎公司馬': '馬主公司馬', '體驗課程': '體驗', '體驗+20': '體驗+20', '一對一馬術課程': '一對一', '特殊活動': '特殊活動', '晨練班': '晨練' };
     function renderAdminStats() {
       const root = document.getElementById('admin-stats-body');
       const statusSel = document.getElementById('stats-status');
@@ -3301,6 +3308,7 @@
       { name: '晨練', color: '#059669', test: b => b.course === '晨練班' },
       { name: '特殊活動', color: '#db2777', test: b => b.course === '特殊活動' },
       { name: '體驗', color: '#0891b2', test: b => b.course === '體驗課程' },
+      { name: '體驗+20', color: '#0d9488', test: b => b.course === '體驗+20' },
       { name: '進階課程', color: '#7c3aed', dash: [6, 4], test: b => b.courseLevel === '進階課程' }
     ];
     function renderStatsChart() {
@@ -4010,6 +4018,11 @@
       if (pager) pager.innerHTML = pagerHTML('logs', pg);
     }
 
+    // 教練每堂拆帳＝實扣堂數 × 教練每堂拆帳；「體驗+20」每堂另外固定加給 200 元（不管教練費率）
+    const EXP20_BONUS = 200;
+    function lessonPayOf(b, c) {
+      return Math.round((b.actualCost || 0) * (c ? Number(c.payPerLesson) || 0 : 800)) + (b.course === '體驗+20' ? EXP20_BONUS : 0);
+    }
     function renderAdminPayroll() {
       const selectedMonth = document.getElementById('payroll-month-select').value;
       if (selectedMonth && needOlder(selectedMonth + '-01')) { ensureBookingsFrom(selectedMonth + '-01').then(() => renderAdminPayroll()); return; }
@@ -4031,7 +4044,8 @@
           const completed = bookings.filter(b => b.coachId === c.id && b.status === '已結課' && b.date.startsWith(selectedMonth));
           let totalDeductions = 0;
           completed.forEach(b => { totalDeductions += (b.actualCost || 0); });
-          const totalPay = Math.round(totalDeductions * c.payPerLesson);
+          const exp20 = completed.filter(b => b.course === '體驗+20').length;
+          const totalPay = completed.reduce((t, b) => t + lessonPayOf(b, c), 0);
           const twD = t => new Date(t).toLocaleDateString('sv-SE', { timeZone: 'Asia/Taipei' });
           const fallCount = incidents.filter(x => x.category === '墜馬' && String(x.coachId) === String(c.id) && twD(x.at).startsWith(selectedMonth)).length;
 
@@ -4047,6 +4061,7 @@
               <span>應發薪資：</span>
               <span class="text-emerald-700 font-black">NT$ ${totalPay.toLocaleString()}</span>
             </div>
+            ${exp20 ? `<div class="text-[11px] text-cyan-800">含體驗+20 加給 ${exp20} 堂 × NT$${EXP20_BONUS} = NT$ ${(exp20 * EXP20_BONUS).toLocaleString()}</div>` : ''}
             <div class="text-[11px] font-bold border-t pt-1 flex justify-between">
               <span class="text-stone-600">🐴 本月墜馬事件：</span>
               <span class="${fallCount ? 'text-red-600' : 'text-stone-500'} font-black">${incidentsOk ? fallCount + ' 次' : '—'}</span>
@@ -4068,7 +4083,7 @@
           let sumCost = 0, sumPay = 0;
           finished.forEach(b => {
             const c = coaches.find(coach => coach.id === b.coachId);
-            const lessonPay = Math.round((b.actualCost || 0) * (c ? c.payPerLesson : 800));
+            const lessonPay = lessonPayOf(b, c);
             sumCost += (b.actualCost || 0); sumPay += lessonPay;
             const tr = document.createElement('tr');
             tr.className = 'hover:bg-stone-50';
@@ -4077,7 +4092,7 @@
               <td class="p-2 font-bold">${esc(c ? c.name : '-')}</td>
               <td class="p-2">${esc(b.memberName)}</td>
               <td class="p-2 font-black text-amber-600">${esc(b.actualCost)} 堂</td>
-              <td class="p-2 font-bold text-emerald-700">NT$ ${lessonPay.toLocaleString()}</td>
+              <td class="p-2 font-bold text-emerald-700">NT$ ${lessonPay.toLocaleString()}${b.course === '體驗+20' ? `<div class="text-[10px] font-normal text-cyan-700">含體驗+20 加給 ${EXP20_BONUS}</div>` : ''}</td>
               <td class="p-2 text-stone-500 truncate max-w-[120px]">${esc(b.feedback || '-')}</td>
             `;
             tbody.appendChild(tr);
@@ -4612,7 +4627,7 @@
       
       let totalDeductions = 0;
       finished.forEach(b => { totalDeductions += (b.actualCost || 0); });
-      const totalSalary = Math.round(totalDeductions * coachObj.payPerLesson);
+      const totalSalary = finished.reduce((t, b) => t + lessonPayOf(b, coachObj), 0);
 
       document.getElementById('stat-title-deductions').textContent = '本月個人實扣';
       document.getElementById('stat-title-salary').textContent = '預估拆帳薪資';
@@ -4646,7 +4661,7 @@
       let totalOverallSalary = 0;
       finished.forEach(b => {
         const c = coaches.find(coach => coach.id === b.coachId);
-        totalOverallSalary += Math.round((b.actualCost || 0) * (c ? c.payPerLesson : 800));
+        totalOverallSalary += lessonPayOf(b, c);
       });
 
       document.getElementById('coach-stat-deductions').innerHTML = `${totalDeductions.toFixed(1)} <span class="text-xs font-normal text-stone-500">堂點</span>`;
@@ -7134,7 +7149,7 @@
       const flex = Math.max(0, Number(document.getElementById('booking-flex-extra')?.value || 0));
       let total = 0;
       if (selectedCourse === '馬主騎馬') total = 0;
-      else if (selectedCourse === '體驗課程') total = 1;
+      else if (selectedCourse === '體驗課程' || selectedCourse === '體驗+20') total = 1;
       else if (selectedCourse === '特殊活動') total = flex;
       else if (coach && horsePickOf(horseId)) { document.getElementById('estimated-cost-display').innerHTML = `教練 <span class="text-base sm:text-lg font-black">${(Number(coach.rate) + (level === '進階課程' ? 1 : 0) + flex).toFixed(1)}</span> 堂＋馬匹費率（選馬後計算）`; return; }
       else if (coach && horse) total = Number(coach.rate) + Number(horse.rate) + (level === '進階課程' ? 1 : 0) + flex;
