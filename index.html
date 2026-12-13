@@ -1429,7 +1429,7 @@
       <div class="w-full max-w-7xl mx-auto px-4 text-center space-y-1">
         <div>尼普頓馬術創藝園區 Neptune Equestrian | 新竹縣竹北市東海里東興路一段769巷66-1號</div>
         <div>預約專線：0983 666 676</div>
-        <div class="text-stone-500">版本：v55（新增「體驗+20」課程：學員固定扣 1 堂，教練拆帳另加 200 元；統計、薪資對帳一起更新）</div>
+        <div class="text-stone-500">版本：v56（請假防呆：同一天已請半天或時段，就不能再登記整天）</div>
       </div>
     </footer>
   </div>
@@ -6085,6 +6085,14 @@
       if (hoursMode && st >= en) { alert('結束時間要晚於開始時間！'); return; }
       if (coachLeaves.some(l => String(l.coachId) === String(coachId) && l.date === date)) { alert('這天已經登記整天請假了！'); return; }
       if ((mode === 'am' || mode === 'pm') && coachLeaveHours.some(l => String(l.coachId) === String(coachId) && l.date === date && halfKind(l) === mode)) { alert(`這天已經登記過${mode === 'am' ? '上午' : '下午'}半天了！`); return; }
+      // 先請了半天（或指定時段），又要改請整天：擋下來，避免同一天同時有整天和半天兩筆
+      if (mode === 'day') {
+        const part = coachLeaveHours.filter(l => String(l.coachId) === String(coachId) && l.date === date);
+        if (part.length) {
+          alert(`這天已經登記了「${part.map(leaveTimeLabel).join('、')}」，不能再登記整天。\n\n如果要改成請整天，請${currentUser.role === 'admin' ? '先到「教練請假」紀錄把這筆刪掉，再重新登記整天' : '聯絡最高權限把這筆刪掉，再重新登記整天'}。`);
+          return;
+        }
+      }
       const reason = document.getElementById('leave-reason').value.trim();
       const { error } = hoursMode
         ? await sb.rpc('add_leave_hours', { p_coach: coachId, p_date: date, p_start: st, p_end: en, p_reason: reason })
