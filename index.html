@@ -1012,6 +1012,7 @@
           <button onclick="switchAdminTab('leaves')" id="admin-tab-leaves" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-stone-600 border">🗓️ 教練請假</button>
           <button onclick="switchAdminTab('logs')" id="admin-tab-logs" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-stone-600 border">🔐 登入紀錄</button>
           <button onclick="switchAdminTab('devices')" id="admin-tab-devices" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-stone-600 border">🔔 裝置通知綁定</button>
+          <button onclick="switchAdminTab('accounts')" id="admin-tab-accounts" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-stone-600 border">🔑 報到／客服密碼</button>
         </div>
 
         <div id="admin-sec-pending" class="hidden space-y-3">
@@ -1282,6 +1283,20 @@
           <div id="logs-pager"></div>
         </div>
 
+        <div id="admin-sec-accounts" class="hidden space-y-3">
+          <div class="bg-white border border-stone-200 rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
+              <div>
+                <h4 class="font-bold text-sm text-stone-800">🔑 報到／客服帳號密碼</h4>
+                <p class="text-[11px] text-stone-500 mt-0.5">只能設定新密碼，看不到舊密碼。改完後，用這個帳號登入的裝置下次登入要用新密碼。</p>
+              </div>
+              <button type="button" onclick="loadStaffAccounts()" class="text-xs border rounded-lg px-2.5 py-1.5 font-bold text-stone-600 hover:bg-stone-50"><i class="fa-solid fa-rotate"></i> 重新整理</button>
+            </div>
+            <div id="staff-accounts-list" class="space-y-2"></div>
+            <div class="text-[11px] text-stone-400">教練的密碼請到「馬匹教練」頁的教練卡片按「重設密碼」。</div>
+          </div>
+        </div>
+
         <div id="admin-sec-devices" class="hidden space-y-3">
           <div class="bg-white border border-stone-200 rounded-xl p-3 space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1410,7 +1425,7 @@
       <div class="w-full max-w-7xl mx-auto px-4 text-center space-y-1">
         <div>尼普頓馬術創藝園區 Neptune Equestrian | 新竹縣竹北市東海里東興路一段769巷66-1號</div>
         <div>預約專線：0983 666 676</div>
-        <div class="text-stone-500">版本：v53（最高權限可以補扣上半、下半：教練假期表新增「上半調整」「下半調整」）</div>
+        <div class="text-stone-500">版本：v54（最高權限新增「報到／客服密碼」分頁，可以修改報到與客服帳號的密碼）</div>
       </div>
     </footer>
   </div>
@@ -2237,6 +2252,24 @@
         <button onclick="closeModal('modal-create-horse')" class="px-3 py-1.5 border rounded text-xs">取消</button>
         <button onclick="submitCreateHorse()" class="px-4 py-1.5 bg-stone-900 text-white rounded text-xs font-bold">新增</button>
       </div>
+    </div>
+  </div>
+
+  <div id="modal-staff-pwd" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3 hidden">
+    <div class="bg-white rounded-2xl w-full max-w-sm p-5 space-y-3 shadow-2xl">
+      <h3 class="font-bold text-sm sm:text-base text-stone-900 border-b pb-2">修改帳號密碼</h3>
+      <div class="text-xs space-y-2">
+        <div><span class="text-stone-500">帳號：</span><b id="staff-pwd-name"></b></div>
+        <div><label class="block font-bold text-stone-700 mb-0.5">新密碼</label>
+          <input type="password" id="staff-pwd-new" class="w-full border rounded p-2" placeholder="至少 8 個字元" autocomplete="new-password" maxlength="128"></div>
+        <div><label class="block font-bold text-stone-700 mb-0.5">再輸入一次</label>
+          <input type="password" id="staff-pwd-new2" class="w-full border rounded p-2" autocomplete="new-password" maxlength="128"></div>
+        <label class="flex items-center gap-1.5 text-stone-600"><input type="checkbox" id="staff-pwd-show" onchange="['staff-pwd-new','staff-pwd-new2'].forEach(i=&gt;document.getElementById(i).type=this.checked?'text':'password')"> 顯示密碼</label>
+        <div id="staff-pwd-err" class="hidden text-xs text-red-600 font-bold bg-red-50 border border-red-200 rounded-lg p-2"></div>
+        <div class="text-[11px] text-stone-500 leading-relaxed">報到平板、客服裝置改完後要用新密碼重新登入。請勿使用 12345678 這類簡單密碼。</div>
+      </div>
+      <div class="flex justify-end space-x-2 pt-2 border-t"><button onclick="closeModal('modal-staff-pwd')" class="px-3 py-1.5 border rounded text-xs">取消</button>
+        <button id="staff-pwd-btn" onclick="submitStaffPwd()" class="px-4 py-1.5 bg-stone-900 text-white rounded text-xs font-bold">儲存新密碼</button></div>
     </div>
   </div>
 
@@ -4073,7 +4106,7 @@
     function switchAdminTab(tabName) {
       currentAdminTab = tabName;
       renderCoachHorseToday('admin-horse-today');
-      ['pending', 'owner-log', 'schedule', 'members', 'horses-coaches', 'payroll', 'stats', 'export', 'incidents', 'cashflow', 'consents', 'leaves', 'logs', 'devices'].forEach(t => {
+      ['pending', 'owner-log', 'schedule', 'members', 'horses-coaches', 'payroll', 'stats', 'export', 'incidents', 'cashflow', 'consents', 'leaves', 'logs', 'devices', 'accounts'].forEach(t => {
         const sec = document.getElementById(`admin-sec-${t}`);
         const tabBtn = document.getElementById(`admin-tab-${t}`);
         if (sec) sec.classList.add('hidden');
@@ -4101,6 +4134,7 @@
       if (tabName === 'cashflow') renderCashflow('A');
       if (tabName === 'export') renderExportPage();
       if (tabName === 'devices') loadDeviceBindings();
+      if (tabName === 'accounts') loadStaffAccounts();
     }
 
     // 今日各馬匹預計上課堂數（教練／客服／報到／最高權限頁面最上方共用；可依馬匹分類篩選）
@@ -7764,6 +7798,59 @@
         ${body}`;
     }
 
+
+    // ---- 最高權限：修改報到／客服帳號密碼（透過 Edge Function reset-staff-password，前端拿不到也不需要舊密碼）----
+    let staffAccounts = [], staffPwdTarget = null;
+    async function loadStaffAccounts() {
+      const box = document.getElementById('staff-accounts-list'); if (!box) return;
+      if (!currentUser || currentUser.role !== 'admin') { box.innerHTML = ''; return; }
+      box.innerHTML = '<div class="text-xs text-stone-400 py-3 text-center">載入中…</div>';
+      const { data, error } = await sb.from('profiles').select('id, username, display_name, role').in('role', ['checkin', 'service']).order('role').order('username');
+      if (error) { box.innerHTML = `<div class="text-xs text-red-600">讀取帳號失敗：${esc(error.message)}</div>`; return; }
+      staffAccounts = data || [];
+      if (!staffAccounts.length) { box.innerHTML = '<div class="text-xs text-stone-400 py-3 text-center">目前沒有報到或客服帳號</div>'; return; }
+      const RL = { checkin: ['報到', 'bg-emerald-100 text-emerald-800'], service: ['客服', 'bg-sky-100 text-sky-800'] };
+      box.innerHTML = staffAccounts.map(a => {
+        const r = RL[a.role] || [a.role, 'bg-stone-100 text-stone-700'];
+        return `<div class="flex items-center justify-between gap-2 border rounded-xl px-3 py-2.5">
+          <div class="min-w-0"><span class="px-2 py-0.5 rounded text-[11px] font-bold ${r[1]}">${esc(r[0])}</span>
+            <b class="ml-1.5 text-sm text-stone-800">${esc(a.username || '-')}</b>${a.display_name ? `<span class="ml-1.5 text-xs text-stone-500">${esc(a.display_name)}</span>` : ''}</div>
+          <button type="button" onclick="openStaffPwdModal('${sid(a.id)}')" class="shrink-0 text-xs bg-stone-900 text-white px-3 py-1.5 rounded-lg font-bold"><i class="fa-solid fa-key mr-1"></i>修改密碼</button>
+        </div>`;
+      }).join('');
+    }
+    function openStaffPwdModal(userId) {
+      if (!requireRole('admin')) return;
+      const a = staffAccounts.find(x => sid(x.id) === userId); if (!a) return;
+      staffPwdTarget = a;
+      document.getElementById('staff-pwd-name').textContent = `${a.role === 'checkin' ? '報到' : '客服'}｜${a.username || ''}`;
+      ['staff-pwd-new', 'staff-pwd-new2'].forEach(id => { const el = document.getElementById(id); el.value = ''; el.type = 'password'; });
+      document.getElementById('staff-pwd-show').checked = false;
+      document.getElementById('staff-pwd-err').classList.add('hidden');
+      document.getElementById('modal-staff-pwd').classList.remove('hidden');
+      setTimeout(() => document.getElementById('staff-pwd-new').focus(), 50);
+    }
+    async function submitStaffPwd() {
+      if (!requireRole('admin')) return;
+      const a = staffPwdTarget; if (!a) return;
+      const err = document.getElementById('staff-pwd-err'), fail = m => { err.textContent = m; err.classList.remove('hidden'); };
+      err.classList.add('hidden');
+      const p1 = document.getElementById('staff-pwd-new').value, p2 = document.getElementById('staff-pwd-new2').value;
+      if (p1.length < 8 || p1.length > 128) { fail('密碼需 8–128 個字元。'); return; }
+      if (p1 !== p2) { fail('兩次輸入的密碼不一致。'); return; }
+      if (a.username && p1.toLowerCase() === String(a.username).toLowerCase()) { fail('密碼不可與帳號相同。'); return; }
+      const { error } = await sb.functions.invoke('reset-staff-password', { body: { user_id: a.id, password: p1 } });
+      if (error) {
+        let msg = error.message;
+        try { msg = (await error.context.json()).error || msg; } catch (e) {}
+        fail(/not found|404|Failed to send|FunctionsFetchError/i.test(msg) ? '請先在 Supabase 部署 reset-staff-password 這支 Edge Function。' : msg);
+        return;
+      }
+      ['staff-pwd-new', 'staff-pwd-new2'].forEach(id => { document.getElementById(id).value = ''; });
+      closeModal('modal-staff-pwd');
+      alert(`已重設「${a.username}」的密碼。請記得到報到平板／客服裝置用新密碼重新登入。`);
+    }
+
     // ---- 即時同步：任何裝置新增／修改／取消課程、排休、請假，其他已登入的裝置幾秒內自動更新 ----
     // 需要先在 Supabase 執行 enable_realtime.sql（把這幾張表加入即時同步）；沒執行的話不會出錯，只是不會自動更新
     let lastLoadStartAt = 0, liveChannel = null, livePending = 0, liveTimer = null;
@@ -7877,7 +7964,7 @@
         'submitIncident', 'confirmEditPackage', 'confirmAdminPointsChange', 'submitHorseRest', 'clearHorseRestRange',
         'saveHorseEdit', 'saveCoachEdit', 'submitCreateHorse', 'submitHorseHealth', 'saveNewTask', 'editMemberQuick',
         'openSignLinkModal', 'togglePushNotifications', 'sendTestPush', 'unbindDevice', 'publishConsent', 'deleteCashflowById',
-        'deleteStaffRide', 'deleteIncident', 'deleteHorseHealth', 'deleteCellNote', 'toggleSharedMember', 'unlinkLine', 'saveCoachLeaveQuota'];
+        'deleteStaffRide', 'deleteIncident', 'deleteHorseHealth', 'deleteCellNote', 'toggleSharedMember', 'unlinkLine', 'saveCoachLeaveQuota', 'submitStaffPwd'];
       names.forEach(n => {
         const f = window[n];
         if (typeof f !== 'function') return;
