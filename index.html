@@ -1030,6 +1030,7 @@
             <div class="flex flex-wrap items-center gap-1.5" id="owner-mode-bar">
               <button type="button" data-m="owner" onclick="setOwnerMode('owner')" class="om-btn">馬主騎馬</button>
               <button type="button" data-m="staff" onclick="setOwnerMode('staff')" class="om-btn">員工騎馬</button>
+              <button type="button" data-m="company" onclick="setOwnerMode('company')" class="om-btn">馬主騎公司馬</button>
               <button type="button" data-m="all" onclick="setOwnerMode('all')" class="om-btn">全部合併</button>
             </div>
             <div class="flex flex-wrap items-center gap-2">
@@ -1431,7 +1432,7 @@
       <div class="w-full max-w-7xl mx-auto px-4 text-center space-y-1">
         <div>尼普頓馬術創藝園區 Neptune Equestrian | 新竹縣竹北市東海里東興路一段769巷66-1號</div>
         <div>預約專線：0983 666 676</div>
-        <div class="text-stone-500">版本：v57（教練閒置 10 分鐘自動登出；請假改為請假／出差／比賽、30 分鐘為單位並顯示在各課表；馬主騎公司馬會員不扣堂、教練照計）</div>
+        <div class="text-stone-500">版本：v58（馬主簽課新增「馬主騎公司馬」分類，可查看明細；全部合併也會一起列出）</div>
       </div>
     </footer>
   </div>
@@ -6451,7 +6452,8 @@
       });
       const staff = ownerMode !== 'owner';
       const lb = document.getElementById('owner-horse-label'); if (lb) lb.textContent = staff ? '馬匹' : '馬主馬匹';
-      ['owner-type-filter', 'owner-q'].forEach(id => { const e = document.getElementById(id); if (e) e.classList.toggle('hidden', !staff); });
+      { const t = document.getElementById('owner-type-filter'); if (t) t.classList.toggle('hidden', !(ownerMode === 'staff' || ownerMode === 'all')); }
+      { const q = document.getElementById('owner-q'); if (q) { q.classList.toggle('hidden', !staff); q.placeholder = ownerMode === 'company' ? '搜尋會員／備註' : '搜尋騎乘者／備註'; } }
     }
     function setOwnerMode(m) { ownerMode = m; PAGE.ownerAdmin = 1; const sel = document.getElementById('owner-horse-filter'); if (sel) sel.value = ''; renderOwnerLog(); }
     function renderOwnerStaffMode() {
@@ -6463,25 +6465,36 @@
       const hid = select.value, type = document.getElementById('owner-type-filter').value, q = document.getElementById('owner-q').value.trim().toLowerCase();
       const { from, to } = getRange(key), hn = id => (horses.find(h => h.id === id) || {}).name || '';
       const rows = [];
-      staffRides.forEach(x => {
-        if (!inRange(x.date, from, to) || (hid && x.horseId !== hid) || (type && x.type !== type)) return;
+      const useType = ownerMode === 'staff' || ownerMode === 'all' ? type : '';
+      if (ownerMode !== 'company') staffRides.forEach(x => {
+        if (!inRange(x.date, from, to) || (hid && x.horseId !== hid) || (useType && x.type !== useType)) return;
         if (q && !(x.riderName + ' ' + x.note).toLowerCase().includes(q)) return;
         rows.push({ kind: '員工騎馬（' + x.type + '）', staff: x, date: x.date, time: x.time, who: x.riderName, horse: x.horseName, info: x.note });
       });
-      if (ownerMode === 'all' && !type) bookings.forEach(b => {
-        if (b.course !== '馬主騎馬' || !inRange(b.date, from, to)) return;
+      const wantOwner = ownerMode === 'all' && !useType, wantCompany = ownerMode === 'company' || (ownerMode === 'all' && !useType);
+      if (wantOwner || wantCompany) bookings.forEach(b => {
+        const isOwner = b.course === '馬主騎馬', isCompany = b.course === '馬主騎公司馬';
+        if (!((wantOwner && isOwner) || (wantCompany && isCompany)) || !inRange(b.date, from, to)) return;
+        if (isCompany && b.status === '已取消') return;   // 公司馬明細不列已取消
         const ids = b.horseIds && b.horseIds.length ? b.horseIds : [b.horseId];
         if (hid && !ids.includes(hid)) return;
         if (q && !(b.memberName + ' ' + (b.note || '')).toLowerCase().includes(q)) return;
-        rows.push({ kind: '馬主騎馬', date: b.date, time: b.slot, who: b.memberName, horse: ids.map(hn).filter(Boolean).join('、'), info: b.status + (b.note ? '｜' + b.note : '') });
+        const coachName = (coaches.find(c => c.id === b.coachId) || {}).name || '';
+        rows.push({ kind: isOwner ? '馬主騎馬' : '馬主騎公司馬', date: b.date, time: b.slot, who: b.memberName,
+          horse: ids.map(hn).filter(Boolean).join('、') || (b.horsePick ? b.horsePick : ''),
+          info: b.status + (isCompany && coachName ? '｜教練 ' + coachName : '') + (b.note ? '｜' + b.note : '') });
       });
       rows.sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
       const pg = paginate(key, rows);
-      const cnt = k => rows.filter(r => r.kind.startsWith(k)).length;
-      if (pager) pager.innerHTML = pagerHTML(key, pg, `（員工騎馬 ${cnt('員工')}${ownerMode === 'all' ? '／馬主騎馬 ' + cnt('馬主') : ''}）`);
+      const cntStaff = rows.filter(r => r.staff).length, cntKind = k => rows.filter(r => r.kind === k).length;
+      const parts = [];
+      if (ownerMode !== 'company') parts.push('員工騎馬 ' + cntStaff);
+      if (ownerMode === 'all') parts.push('馬主騎馬 ' + cntKind('馬主騎馬'));
+      if (ownerMode === 'company' || ownerMode === 'all') parts.push('馬主騎公司馬 ' + cntKind('馬主騎公司馬'));
+      if (pager) pager.innerHTML = pagerHTML(key, pg, `（${parts.join('／')}）`);
       thead.innerHTML = '<tr><th class="p-2">日期時間</th><th class="p-2">類別</th><th class="p-2">騎乘者</th><th class="p-2">馬匹</th><th class="p-2">備註／狀態</th><th class="p-2 text-right">操作</th></tr>';
-      body.innerHTML = pg.total ? pg.slice.map(r => `<tr class="border-t"><td class="p-2 whitespace-nowrap">${esc(r.date)} ${esc(r.time)}</td><td class="p-2"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${r.staff ? 'bg-amber-100 text-amber-800' : 'bg-sky-100 text-sky-800'}">${esc(r.kind)}</span></td><td class="p-2 font-bold">${esc(r.who)}</td><td class="p-2">${esc(r.horse)}</td><td class="p-2 text-stone-600 break-words max-w-[220px]">${esc(r.info)}</td><td class="p-2 text-right whitespace-nowrap">${r.staff ? `<button onclick="openStaffRideModal('${sid(r.staff.id)}')" class="px-2 py-0.5 bg-stone-800 text-white rounded text-[11px]">編輯</button> <button onclick="deleteStaffRide('${sid(r.staff.id)}')" class="px-2 py-0.5 border border-red-300 text-red-700 rounded text-[11px]">刪除</button>` : ''}</td></tr>`).join('')
-        : `<tr><td colspan="6" class="p-4 text-center text-stone-400">${staffRidesOk ? '沒有符合的紀錄' : '尚未啟用：請先執行 migration_v10_staff_rides_shared.sql'}</td></tr>`;
+      body.innerHTML = pg.total ? pg.slice.map(r => `<tr class="border-t"><td class="p-2 whitespace-nowrap">${esc(r.date)} ${esc(r.time)}</td><td class="p-2"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${r.staff ? 'bg-amber-100 text-amber-800' : r.kind === '馬主騎公司馬' ? 'bg-orange-100 text-orange-800' : 'bg-sky-100 text-sky-800'}">${esc(r.kind)}</span></td><td class="p-2 font-bold">${esc(r.who)}</td><td class="p-2">${esc(r.horse)}</td><td class="p-2 text-stone-600 break-words max-w-[220px]">${esc(r.info)}</td><td class="p-2 text-right whitespace-nowrap">${r.staff ? `<button onclick="openStaffRideModal('${sid(r.staff.id)}')" class="px-2 py-0.5 bg-stone-800 text-white rounded text-[11px]">編輯</button> <button onclick="deleteStaffRide('${sid(r.staff.id)}')" class="px-2 py-0.5 border border-red-300 text-red-700 rounded text-[11px]">刪除</button>` : ''}</td></tr>`).join('')
+        : `<tr><td colspan="6" class="p-4 text-center text-stone-400">${(staffRidesOk || ownerMode === 'company') ? '沒有符合的紀錄' : '尚未啟用：請先執行 migration_v10_staff_rides_shared.sql'}</td></tr>`;
     }
     async function toggleSharedMember(id) {
       if (!requireRole('admin')) return;
