@@ -1436,7 +1436,7 @@
       <div class="w-full max-w-7xl mx-auto px-4 text-center space-y-1">
         <div>尼普頓馬術創藝園區 Neptune Equestrian | 新竹縣竹北市東海里東興路一段769巷66-1號</div>
         <div>預約專線：0983 666 676</div>
-        <div class="text-stone-500">版本：v63（課程種類新增「其他」，邏輯同一般課程；統計頁一併加上「其他」欄位）</div>
+        <div class="text-stone-500">版本：v64（最高權限報表統計新增「會員扣堂」「體驗扣堂(無扣會員)」欄位；原「總扣堂數」改名「薪水堂數」，計算改用教練核薪公式）</div>
       </div>
     </footer>
   </div>
@@ -3271,31 +3271,38 @@
       const okStatus = st => mode === 'all' ? true : mode === 'done' ? st === '已結課' : mode === 'booked' ? st === '已預約' : (st === '已結課' || st === '已預約');
       const list = bookings.filter(b => inRange(b.date, from, to) && okStatus(b.status));
       const isAdv = b => b.courseLevel === '進階課程', isOther = b => b.courseLevel === '其他';
-      const cost = b => num(b.actualCost != null ? b.actualCost : b.estCost);
+      const NO_MEMBER_DEDUCT_COURSES = ['馬主騎公司馬', '特殊活動', '體驗課程', '體驗+20'];
+      const EXP_NO_DEDUCT_COURSES = ['特殊活動', '體驗課程', '體驗+20'];   // 體驗扣堂(無扣會員)：特殊活動＋體驗＋體驗+20
+      const cost = b => num(lessonCreditOf(b));   // 薪水堂數：教練核算薪資的堂數依據（即 lessonCreditOf，原「總扣堂數」改名，計算方式改用此公式）
+      const memberCost = b => NO_MEMBER_DEDUCT_COURSES.includes(b.course) ? 0 : num(b.actualCost != null ? b.actualCost : b.estCost);   // 會員扣堂：實際上課真正扣到會員的堂數
       const courseNames = [...COURSES, ...[...new Set(list.map(b => b.course))].filter(c => c && !COURSES.includes(c))];
 
-      const byCourse = {}; courseNames.forEach(c => { byCourse[c] = { normal: 0, adv: 0, other: 0, cost: 0, flexN: 0, flex: 0 }; });
+      const byCourse = {}; courseNames.forEach(c => { byCourse[c] = { normal: 0, adv: 0, other: 0, cost: 0, memberCost: 0, flexN: 0, flex: 0 }; });
       const flexOf = b => Math.max(0, num(b.flexExtra, 0));
       let flexNTotal = 0, flexTotal = 0;
       const byCoach = {};
       const members_ = new Set();
-      let advTotal = 0, otherTotal = 0, costTotal = 0;
+      let advTotal = 0, otherTotal = 0, costTotal = 0, memberCostTotal = 0, expNoDeductTotal = 0;
       list.forEach(b => {
-        const bc = byCourse[b.course] || (byCourse[b.course] = { normal: 0, adv: 0, other: 0, cost: 0, flexN: 0, flex: 0 });
+        const bc = byCourse[b.course] || (byCourse[b.course] = { normal: 0, adv: 0, other: 0, cost: 0, memberCost: 0, flexN: 0, flex: 0 });
         if (isAdv(b)) { bc.adv++; advTotal++; } else if (isOther(b)) { bc.other++; otherTotal++; } else bc.normal++;
         const fx = flexOf(b); if (fx > 0) { bc.flexN++; bc.flex += fx; flexNTotal++; flexTotal += fx; }
         const k = cost(b); bc.cost += k; costTotal += k;
+        const mk = memberCost(b); bc.memberCost += mk; memberCostTotal += mk;
+        if (EXP_NO_DEDUCT_COURSES.includes(b.course)) expNoDeductTotal += k;
         if (b.memberId) members_.add(b.memberId);
         const ids = [...new Set((b.coachIds && b.coachIds.length ? b.coachIds : [b.coachId]).filter(Boolean))];
         (ids.length ? ids : ['']).forEach(id => {
-          const o = byCoach[id] || (byCoach[id] = { total: 0, adv: 0, other: 0, by: {}, flexN: 0, flex: 0, cost: 0 });
+          const o = byCoach[id] || (byCoach[id] = { total: 0, adv: 0, other: 0, by: {}, flexN: 0, flex: 0, cost: 0, memberCost: 0, expNoDeduct: 0 });
           o.total++; if (isAdv(b)) o.adv++; if (isOther(b)) o.other++;
           o.cost += k;
+          o.memberCost += mk;
+          if (EXP_NO_DEDUCT_COURSES.includes(b.course)) o.expNoDeduct += k;
           if (fx > 0) { o.flexN++; o.flex += fx; }
           o.by[b.course] = (o.by[b.course] || 0) + 1;
         });
       });
-      coaches.forEach(c => { if (!byCoach[c.id]) byCoach[c.id] = { total: 0, adv: 0, other: 0, by: {}, flexN: 0, flex: 0, cost: 0 }; });
+      coaches.forEach(c => { if (!byCoach[c.id]) byCoach[c.id] = { total: 0, adv: 0, other: 0, by: {}, flexN: 0, flex: 0, cost: 0, memberCost: 0, expNoDeduct: 0 }; });
       const flexCell = (n, v, bold) => `<td class="p-2.5 text-right text-sky-700 ${bold ? 'font-black' : 'font-bold'}">${n}<span class="text-[10px] font-normal text-sky-600 ml-1">（+${round1(v).toFixed(1)} 堂）</span></td>`;
 
       const label = c => COURSE_SHORT[c] || c;
@@ -3309,29 +3316,31 @@
           ${card('總堂數', list.length, '一筆預約算 1 堂')}
           ${card('進階課程', advTotal, list.length ? `占 ${Math.round(advTotal / list.length * 100)}%` : '', 'text-purple-700')}
           ${card('其他', otherTotal, list.length ? `占 ${Math.round(otherTotal / list.length * 100)}%` : '', 'text-indigo-700')}
-          ${card('扣堂數合計', round1(costTotal).toFixed(1), '已結課用實扣；未結課用預估', 'text-amber-600')}
+          ${card('薪水堂數合計', round1(costTotal).toFixed(1), '教練核算薪資依據（已結課用實扣；未結課用預估）', 'text-amber-600')}
+          ${card('會員扣堂合計', round1(memberCostTotal).toFixed(1), '實際扣到會員的堂數', 'text-rose-600')}
+          ${card('體驗扣堂(無扣會員)', round1(expNoDeductTotal).toFixed(1), '特殊活動＋體驗＋體驗+20', 'text-blue-600')}
           ${card('彈性加課', flexNTotal + ' 堂', `共加 ${round1(flexTotal).toFixed(1)} 堂`, 'text-sky-700')}
           ${card('上課會員數', members_.size, '不重複人數')}
           <div id="stats-bonus-card" class="bg-white border border-stone-200 rounded-xl p-3"><div class="text-[11px] text-stone-500 font-bold">其中贈送堂數</div><div data-v class="text-2xl font-black text-emerald-600 mt-0.5">…</div><div data-s class="text-[10px] text-stone-400 mt-0.5"></div></div>
         </div>`;
 
       // 課程種類表
-      html += `<div class="bg-white rounded-xl shadow-sm border border-stone-200 overflow-hidden"><div class="px-3 py-2 border-b bg-stone-50 text-xs font-bold text-stone-700">依課程種類</div><div class="overflow-x-auto touch-scroll"><table class="w-full text-left text-xs min-w-[520px]"><thead class="bg-stone-50 text-stone-600 border-b"><tr><th class="p-2.5">課程種類</th><th class="p-2.5 text-right">堂數</th><th class="p-2.5 text-right">一般課程</th><th class="p-2.5 text-right">進階課程</th><th class="p-2.5 text-right text-indigo-700">其他</th><th class="p-2.5 text-right text-sky-700">彈性加課</th><th class="p-2.5 text-right">扣堂數</th><th class="p-2.5 w-40"></th></tr></thead><tbody class="divide-y divide-stone-100">`;
+      html += `<div class="bg-white rounded-xl shadow-sm border border-stone-200 overflow-hidden"><div class="px-3 py-2 border-b bg-stone-50 text-xs font-bold text-stone-700">依課程種類</div><div class="overflow-x-auto touch-scroll"><table class="w-full text-left text-xs min-w-[640px]"><thead class="bg-stone-50 text-stone-600 border-b"><tr><th class="p-2.5">課程種類</th><th class="p-2.5 text-right">堂數</th><th class="p-2.5 text-right">一般課程</th><th class="p-2.5 text-right">進階課程</th><th class="p-2.5 text-right text-indigo-700">其他</th><th class="p-2.5 text-right text-sky-700">彈性加課</th><th class="p-2.5 text-right text-amber-600">薪水堂數</th><th class="p-2.5 text-right text-rose-600">會員扣堂</th><th class="p-2.5 w-40"></th></tr></thead><tbody class="divide-y divide-stone-100">`;
       courseNames.forEach(c => {
         const v = byCourse[c], t = v.normal + v.adv + v.other;
-        html += `<tr class="${t ? '' : 'text-stone-300'}"><td class="p-2.5 font-bold">${esc(label(c))}</td><td class="p-2.5 text-right font-black">${t}</td><td class="p-2.5 text-right">${v.normal}</td><td class="p-2.5 text-right text-purple-700 font-bold">${v.adv}</td><td class="p-2.5 text-right text-indigo-700 font-bold">${v.other}</td>${flexCell(v.flexN, v.flex)}<td class="p-2.5 text-right text-amber-600">${round1(v.cost).toFixed(1)}</td><td class="p-2.5"><div class="h-2 bg-stone-100 rounded"><div class="h-2 bg-amber-500 rounded" style="width:${Math.round(t / maxCourse * 100)}%"></div></div></td></tr>`;
+        html += `<tr class="${t ? '' : 'text-stone-300'}"><td class="p-2.5 font-bold">${esc(label(c))}</td><td class="p-2.5 text-right font-black">${t}</td><td class="p-2.5 text-right">${v.normal}</td><td class="p-2.5 text-right text-purple-700 font-bold">${v.adv}</td><td class="p-2.5 text-right text-indigo-700 font-bold">${v.other}</td>${flexCell(v.flexN, v.flex)}<td class="p-2.5 text-right text-amber-600">${round1(v.cost).toFixed(1)}</td><td class="p-2.5 text-right text-rose-600">${round1(v.memberCost).toFixed(1)}</td><td class="p-2.5"><div class="h-2 bg-stone-100 rounded"><div class="h-2 bg-amber-500 rounded" style="width:${Math.round(t / maxCourse * 100)}%"></div></div></td></tr>`;
       });
-      html += `<tr class="bg-stone-50 font-black"><td class="p-2.5">合計</td><td class="p-2.5 text-right">${list.length}</td><td class="p-2.5 text-right">${list.length - advTotal - otherTotal}</td><td class="p-2.5 text-right text-purple-700">${advTotal}</td><td class="p-2.5 text-right text-indigo-700">${otherTotal}</td>${flexCell(flexNTotal, flexTotal, true)}<td class="p-2.5 text-right text-amber-600">${round1(costTotal).toFixed(1)}</td><td></td></tr></tbody></table></div></div>`;
+      html += `<tr class="bg-stone-50 font-black"><td class="p-2.5">合計</td><td class="p-2.5 text-right">${list.length}</td><td class="p-2.5 text-right">${list.length - advTotal - otherTotal}</td><td class="p-2.5 text-right text-purple-700">${advTotal}</td><td class="p-2.5 text-right text-indigo-700">${otherTotal}</td>${flexCell(flexNTotal, flexTotal, true)}<td class="p-2.5 text-right text-amber-600">${round1(costTotal).toFixed(1)}</td><td class="p-2.5 text-right text-rose-600">${round1(memberCostTotal).toFixed(1)}</td><td></td></tr></tbody></table></div><div class="px-3 py-2 text-[10px] text-stone-400 border-t">「薪水堂數」＝教練核算薪資依據（已結課用實扣、未結課用預估）。「會員扣堂」＝實際扣到會員餘額的堂數（馬主騎公司馬／特殊活動／體驗／體驗+20 一律不扣會員，固定為 0）。</div></div>`;
 
       // 教練表
       const coachIds = Object.keys(byCoach).sort((a, b) => byCoach[b].total - byCoach[a].total || coachRank(coaches.find(x => x.id === a)) - coachRank(coaches.find(x => x.id === b)));
-      html += `<div class="bg-white rounded-xl shadow-sm border border-stone-200 overflow-hidden"><div class="px-3 py-2 border-b bg-stone-50 text-xs font-bold text-stone-700">依教練（各教練上了幾堂）</div><div class="overflow-x-auto touch-scroll"><table class="w-full text-left text-xs min-w-[640px]"><thead class="bg-stone-50 text-stone-600 border-b"><tr><th class="p-2.5">教練</th><th class="p-2.5 text-right">總堂數</th><th class="p-2.5 text-right text-amber-600">總扣堂數</th>${courseNames.map(c => `<th class="p-2.5 text-right">${esc(label(c))}</th>`).join('')}<th class="p-2.5 text-right text-purple-700">進階課程</th><th class="p-2.5 text-right text-indigo-700">其他</th><th class="p-2.5 text-right text-sky-700">彈性加課</th></tr></thead><tbody class="divide-y divide-stone-100">`;
+      html += `<div class="bg-white rounded-xl shadow-sm border border-stone-200 overflow-hidden"><div class="px-3 py-2 border-b bg-stone-50 text-xs font-bold text-stone-700">依教練（各教練上了幾堂）</div><div class="overflow-x-auto touch-scroll"><table class="w-full text-left text-xs min-w-[640px]"><thead class="bg-stone-50 text-stone-600 border-b"><tr><th class="p-2.5">教練</th><th class="p-2.5 text-right">總堂數</th><th class="p-2.5 text-right text-amber-600">薪水堂數</th><th class="p-2.5 text-right text-rose-600">會員扣堂</th><th class="p-2.5 text-right text-blue-600">體驗扣堂(無扣會員)</th>${courseNames.map(c => `<th class="p-2.5 text-right">${esc(label(c))}</th>`).join('')}<th class="p-2.5 text-right text-purple-700">進階課程</th><th class="p-2.5 text-right text-indigo-700">其他</th><th class="p-2.5 text-right text-sky-700">彈性加課</th></tr></thead><tbody class="divide-y divide-stone-100">`;
       coachIds.forEach(id => {
         const o = byCoach[id], c = coaches.find(x => x.id === id);
         const name = id ? (c ? c.name : '（已刪除的教練）') : '（未指定教練）';
-        html += `<tr class="${o.total ? '' : 'text-stone-300'}"><td class="p-2.5 font-bold">${esc(name)}</td><td class="p-2.5 text-right font-black">${o.total}</td><td class="p-2.5 text-right font-black ${o.total ? 'text-amber-600' : ''}">${round1(o.cost).toFixed(1)}</td>${courseNames.map(cn => `<td class="p-2.5 text-right">${o.by[cn] || 0}</td>`).join('')}<td class="p-2.5 text-right text-purple-700 font-bold">${o.adv}</td><td class="p-2.5 text-right text-indigo-700 font-bold">${o.other}</td>${flexCell(o.flexN, o.flex)}</tr>`;
+        html += `<tr class="${o.total ? '' : 'text-stone-300'}"><td class="p-2.5 font-bold">${esc(name)}</td><td class="p-2.5 text-right font-black">${o.total}</td><td class="p-2.5 text-right font-black ${o.total ? 'text-amber-600' : ''}">${round1(o.cost).toFixed(1)}</td><td class="p-2.5 text-right font-black ${o.total ? 'text-rose-600' : ''}">${round1(o.memberCost).toFixed(1)}</td><td class="p-2.5 text-right font-black ${o.total ? 'text-blue-600' : ''}">${round1(o.expNoDeduct).toFixed(1)}</td>${courseNames.map(cn => `<td class="p-2.5 text-right">${o.by[cn] || 0}</td>`).join('')}<td class="p-2.5 text-right text-purple-700 font-bold">${o.adv}</td><td class="p-2.5 text-right text-indigo-700 font-bold">${o.other}</td>${flexCell(o.flexN, o.flex)}</tr>`;
       });
-      html += `</tbody></table></div><div class="px-3 py-2 text-[10px] text-stone-400 border-t">※ 特殊活動若有多位教練，每位教練各算 1 堂，所以教練堂數加總可能大於總堂數。「彈性加課」＝有加課的堂數（括號內為加了幾堂）。「總扣堂數」＝該教練課堂的扣堂合計（已結課用實扣、未結課用預估；多教練的特殊活動每位教練都計入整堂扣堂數）。</div></div>`;
+      html += `</tbody></table></div><div class="px-3 py-2 text-[10px] text-stone-400 border-t">※ 特殊活動若有多位教練，每位教練各算 1 堂，所以教練堂數加總可能大於總堂數。「彈性加課」＝有加課的堂數（括號內為加了幾堂）。「薪水堂數」＝該教練課堂的核薪堂數合計（已結課用實扣、未結課用預估；馬主騎公司馬／特殊活動／體驗／體驗+20 改用教練公式計算；多教練的特殊活動每位教練都計入整堂）。「會員扣堂」＝實際扣到會員餘額的堂數合計（馬主騎公司馬／特殊活動／體驗／體驗+20 一律不扣會員）。「體驗扣堂(無扣會員)」＝特殊活動＋體驗＋體驗+20 的薪水堂數合計。</div></div>`;
 
       root.innerHTML = html;
       fillStatsBonus(from, to);
