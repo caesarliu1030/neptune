@@ -618,7 +618,44 @@
     </div>
   </div>
 
-  <!-- ========================================== -->
+  <div id="modal-edit-leave" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3 hidden">
+    <div class="bg-white rounded-2xl w-full max-w-sm p-5 space-y-3 shadow-2xl">
+      <h3 class="font-bold text-sm sm:text-base text-stone-900 border-b pb-2">修改請假／出差紀錄（最高權限）</h3>
+      <div class="text-xs space-y-2.5">
+        <div>
+          <label class="block font-bold text-stone-700 mb-1">教練</label>
+          <select id="edit-leave-coach-select" class="w-full border rounded p-2"></select>
+        </div>
+        <div>
+          <label class="block font-bold text-stone-700 mb-1">日期</label>
+          <input type="date" id="edit-leave-date" class="w-full border rounded p-2">
+        </div>
+        <div>
+          <label class="block font-bold text-stone-700 mb-1">類別</label>
+          <select id="edit-leave-type" class="w-full border rounded p-2 font-bold"><option value="請假">請假</option><option value="出差">出差</option><option value="比賽">比賽</option></select>
+        </div>
+        <div>
+          <label class="block font-bold text-stone-700 mb-1">請假時間</label>
+          <select id="edit-leave-mode" onchange="updateEditLeaveMode()" class="w-full border rounded p-2 font-bold"><option value="day">整天</option><option value="am">上午半天（12:00 以前）</option><option value="pm">下午半天（12:00 以後）</option><option value="hours">指定時段（30 分鐘為單位）</option></select>
+          <div id="edit-leave-hours-row" class="hidden mt-1.5 flex items-center gap-2">
+            <select id="edit-leave-start" class="border rounded p-2 flex-1"></select>
+            <span class="font-bold text-stone-500">到</span>
+            <select id="edit-leave-end" class="border rounded p-2 flex-1"></select>
+          </div>
+        </div>
+        <div>
+          <label class="block font-bold text-stone-700 mb-1">事由</label>
+          <input type="text" id="edit-leave-reason" class="w-full border rounded p-2" placeholder="進修 / 個人特休">
+        </div>
+      </div>
+      <div class="flex justify-end space-x-2 pt-2">
+        <button onclick="closeModal('modal-edit-leave')" class="px-3 py-1.5 border rounded text-xs">取消</button>
+        <button onclick="submitEditLeave()" class="px-4 py-1.5 bg-stone-900 text-white rounded text-xs font-bold">確認修改</button>
+      </div>
+    </div>
+  </div>
+
+
   <!-- 登入後主介面 (APP WRAPPER) -->
   <!-- ========================================== -->
   <div id="app-authenticated-screen" class="hidden flex-1 w-full flex flex-col">
@@ -1436,7 +1473,7 @@
       <div class="w-full max-w-7xl mx-auto px-4 text-center space-y-1">
         <div>尼普頓馬術創藝園區 Neptune Equestrian | 新竹縣竹北市東海里東興路一段769巷66-1號</div>
         <div>預約專線：0983 666 676</div>
-        <div class="text-stone-500">版本：v64（最高權限報表統計新增「會員扣堂」「體驗扣堂(無扣會員)」欄位；原「總扣堂數」改名「薪水堂數」，計算改用教練核薪公式）</div>
+        <div class="text-stone-500">版本：v65（教練請假紀錄新增「修改」功能（僅最高權限）；請假可登記過去日期（需於 Supabase 執行 add_leave／add_leave_hours 移除過去日期限制的 SQL））</div>
       </div>
     </footer>
   </div>
@@ -3080,10 +3117,83 @@
           <td class="p-2.5">${esc(c ? c.name : '（已刪除的教練）')}</td>
           <td class="p-2.5 text-stone-600">${esc(leaveReasonText(l) || '-')}</td>
           <td class="p-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${tag[1]}">${tag[0]}</span></td>
-          <td class="p-2.5">${l.id ? `<button onclick="deleteLeave('${sid(l.id)}', ${l.start ? "'hours'" : "'day'"})" class="text-red-700 border border-red-200 bg-red-50 hover:bg-red-100 px-2 py-0.5 rounded text-[10px] font-bold">刪除</button>` : ''}</td>
+          <td class="p-2.5 space-x-1 whitespace-nowrap">${l.id ? `<button onclick="openEditLeaveModal('${sid(l.id)}', ${l.start ? "'hours'" : "'day'"})" class="text-stone-700 border border-stone-300 bg-stone-50 hover:bg-stone-100 px-2 py-0.5 rounded text-[10px] font-bold">修改</button> <button onclick="deleteLeave('${sid(l.id)}', ${l.start ? "'hours'" : "'day'"})" class="text-red-700 border border-red-200 bg-red-50 hover:bg-red-100 px-2 py-0.5 rounded text-[10px] font-bold">刪除</button>` : ''}</td>
         `;
         tbody.appendChild(tr);
       });
+    }
+
+    // 修改請假／出差紀錄（最高權限專用）：刪舊、建新，確保日期/類別/時段變動後資料一致
+    let editingLeave = null;   // { id, kind: 'day'|'hours' }
+    function openEditLeaveModal(id, kind) {
+      if (!requireRole('admin')) return;
+      const l = (kind === 'hours' ? coachLeaveHours : coachLeaves).find(x => x.id === id); if (!l) return;
+      editingLeave = { id, kind };
+      const sel = document.getElementById('edit-leave-coach-select');
+      sel.innerHTML = activeCoaches().map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+      sel.value = l.coachId;
+      document.getElementById('edit-leave-date').value = l.date;
+      document.getElementById('edit-leave-type').value = leaveTypeOf(l);
+      document.getElementById('edit-leave-reason').value = leaveReasonText(l);
+      const ts = []; for (let m = 7 * 60; m < 21 * 60; m += 30) ts.push(`${pad2(Math.floor(m / 60))}:${pad2(m % 60)}`);
+      const endOpts = [...ts.slice(1), '21:00'];
+      document.getElementById('edit-leave-start').innerHTML = ts.map(t => `<option value="${t}">${t}</option>`).join('');
+      document.getElementById('edit-leave-end').innerHTML = endOpts.map(t => `<option value="${t}">${t}</option>`).join('');
+      let mode = 'day';
+      if (kind === 'hours') {
+        const hk = halfKind(l);
+        mode = hk || 'hours';
+        if (hk) { document.getElementById('edit-leave-start').value = l.start; document.getElementById('edit-leave-end').value = l.end; }
+        else { document.getElementById('edit-leave-start').value = l.start; document.getElementById('edit-leave-end').value = l.end; }
+      }
+      document.getElementById('edit-leave-mode').value = mode;
+      updateEditLeaveMode();
+      document.getElementById('modal-edit-leave').classList.remove('hidden');
+    }
+    function updateEditLeaveMode() {
+      const mode = document.getElementById('edit-leave-mode').value;
+      document.getElementById('edit-leave-hours-row').classList.toggle('hidden', mode !== 'hours');
+    }
+    async function submitEditLeave() {
+      if (!requireRole('admin') || !editingLeave) return;
+      const coachId = document.getElementById('edit-leave-coach-select').value;
+      const date = document.getElementById('edit-leave-date').value;
+      if (!isValidDate(date)) { alert('請選擇正確的日期！'); return; }
+      const ltype = document.getElementById('edit-leave-type').value;
+      if (!LEAVE_TYPES.includes(ltype)) { alert('請選擇類別！'); return; }
+      const mode = document.getElementById('edit-leave-mode').value;
+      let st = document.getElementById('edit-leave-start').value, en = document.getElementById('edit-leave-end').value;
+      if (mode === 'am') { st = HALF_AM[0]; en = HALF_AM[1]; }
+      if (mode === 'pm') { st = HALF_PM[0]; en = HALF_PM[1]; }
+      if (mode !== 'day' && st >= en) { alert('結束時間要晚於開始時間！'); return; }
+      const reasonRaw = document.getElementById('edit-leave-reason').value.trim();
+      const reason = ltype === '請假' ? reasonRaw : `【${ltype}】${reasonRaw}`;
+      const { id, kind } = editingLeave;
+      // 直接以最高權限身分更新資料列（刪除／新增皆走同一張表，權限沿用既有的 admin-only RLS）
+      const oldTable = kind === 'hours' ? 'coach_leave_hours' : 'coach_leaves';
+      const newIsHours = mode !== 'day';
+      const newTable = newIsHours ? 'coach_leave_hours' : 'coach_leaves';
+      if (oldTable === newTable) {
+        const payload = newIsHours
+          ? { coach_id: coachId, leave_date: date, start_time: st, end_time: en, reason }
+          : { coach_id: coachId, leave_date: date, reason };
+        const { error } = await sb.from(newTable).update(payload).eq('id', id);
+        if (error) { alert('修改失敗：' + error.message); return; }
+      } else {
+        // 整天 ↔ 半天/時段 互換：類型表不同，用「新增後刪舊」確保資料結構正確
+        const insertPayload = newIsHours
+          ? { coach_id: coachId, leave_date: date, start_time: st, end_time: en, reason }
+          : { coach_id: coachId, leave_date: date, reason };
+        const { error: insErr } = await sb.from(newTable).insert(insertPayload);
+        if (insErr) { alert('修改失敗：' + insErr.message); return; }
+        const { error: delErr } = await sb.from(oldTable).delete().eq('id', id);
+        if (delErr) { alert('新資料已建立，但刪除舊資料失敗，請手動到紀錄列表刪除重複的舊紀錄：' + delErr.message); }
+      }
+      editingLeave = null;
+      await loadAll();
+      closeModal('modal-edit-leave');
+      renderAdminLeaves(); renderTimetableMatrix(); updateCoachAndHorseDropdowns();
+      alert('已修改這筆紀錄！');
     }
 
     // ==================================================
